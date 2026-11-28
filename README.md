@@ -43,6 +43,8 @@ AutoTarget will change your target to nearest enemy under the following conditio
 - You have no target
 - You have a target who is dead
 
+AutoTarget will only choose an enemy who is also in combat, so it will never pull adds.
+
 Neither AutoCast nor AutoTarget will function if you are mounted or stealthed.
 
 ### Druid Friendly
