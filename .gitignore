@@ -1,0 +1,4 @@
+reset.sh
+tools/sim/
+__pycache__/
+*.pyc

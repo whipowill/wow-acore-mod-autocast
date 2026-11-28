@@ -1,0 +1,357 @@
+[worldserver]
+
+#
+# AutoCast.Enable
+#     Description: Master switch. 0 = the module does nothing (the .autocast command says so).
+#     Default:     1
+#
+AutoCast.Enable = 1
+
+#
+# AutoCast.DefaultOn
+#     Description: Is the rotation on for a character that has never used `.autocast`? Players toggle it with `.autocast`; the choice is then remembered
+#                  per character between sessions (table autocast_settings).
+#     Default:     0
+#
+AutoCast.DefaultOn = 0
+
+#
+# AutoCast.TickMs
+#     Description: THE decision tick: how often the rotation decides what to cast, per player (milliseconds). It is also the pause between two actions (one decision per tick).
+#                  Lower = a cast follows the end of the global cooldown more closely (up to one tick late), more CPU. Higher = less CPU, slower rotation.
+#     Default:     250
+#
+AutoCast.TickMs = 250
+
+#
+# AutoCast.PlayerInputPauseMs
+#     Description: The PLAYER trumps AutoCast. Whenever you cast something by hand (a spell, an item, a form, a mount ...), AutoCast does nothing for this long,
+#                  so it never casts on top of you or fights you for the global cooldown. (Its own casts, procs and the repeating Auto Shot do not count;
+#                  you can also always just turn it off with .autocast off.)
+#     Default:     1000
+#
+AutoCast.PlayerInputPauseMs = 1000
+
+# AutoCast.HoldEarlyCasts
+#     Description: A spell you press while the global cooldown has only a moment left (or while AutoCast's own long cast is finishing) would be refused as
+#                  "not ready". With this on, the server HOLDS your cast and sends it again the instant the cooldown ends, before AutoCast's next spell,
+#                  so you do not have to time it or spam the key. Only the newest held press is kept; a held press is sent after 1 s at the latest.
+#     Default:     1
+#
+AutoCast.HoldEarlyCasts = 1
+
+# AutoCast.HoldEarlyCasts.MaxMs
+#     Description: Only presses that arrive with at most this many ms of global cooldown left are held; an earlier press is answered by the server as usual.
+#     Default:     700
+#
+AutoCast.HoldEarlyCasts.MaxMs = 700
+
+# AutoCast.InterruptOwnCastOnPress
+#     Description: When you press a spell while AutoCast is in the middle of one of ITS OWN cast-time spells (Wrath, Starfire, a heal ...), that cast is cancelled
+#                  and your spell goes in at once. Your own casts are never interrupted, and pressing the same spell that is being cast does not restart it.
+#                  0 = your press waits (held up to 1 s, then refused by the core if the cast is still going).
+#     Default:     1
+#
+AutoCast.InterruptOwnCastOnPress = 1
+
+#
+# AutoCast.RefreshMs
+#     Description: "Keep it up" for DoTs, HoTs and debuffs of yours (Rip, Rake, Moonfire, Insect Swarm, Shadow Word: Pain, Corruption, Renew,
+#                  Rejuvenation, ...): AutoCast recasts one when it is missing OR has less than this much time left, plus the spell's own cast time
+#                  (so a 2 s cast is started 2 s earlier than an instant one). Lower = less clipping of the last tick, higher = never any gap.
+#     Default:     1500
+#
+AutoCast.RefreshMs = 1500
+
+###########################################################################
+# RAGE USERS (warrior, bear druid)
+###########################################################################
+
+#
+# AutoCast.Rage.DumpAbove   (WARRIOR)
+#     Description: A warrior keeps its rage for the REACTIVE / PROC attacks (Victory Rush, Overpower after a dodge, Revenge after you dodged / parried /
+#                  blocked, Slam on Bloodsurge, Execute on Sudden Death). The rage dump (Heroic Strike) fires only above this much rage, "a ton", and never
+#                  while another next-swing ability is waiting.
+#     Default:     80
+#
+AutoCast.Rage.DumpAbove = 80
+
+#
+# AutoCast.Rage.BearDumpAbove   (BEAR)
+#     Description: A bear druid has no reactive attacks, so rage is spent as it comes in: Maul and the filler Swipe fire above this much rage
+#                  (default 0 = always, once Mangle, Lacerate and Faerie Fire have had their turn). With enough enemies in front of you (AutoCast.Aoe.MinEnemies)
+#                  the bear does nothing but Swipe (and Demoralizing Roar when it has run out) until fewer enemies are close.
+#     Default:     0
+#
+AutoCast.Rage.BearDumpAbove = 0
+
+#
+# AutoCast.Rage.StarvedBelow
+#     Description: Rage generators (Bloodrage) are used when rage is below this.
+#     Default:     15
+#
+AutoCast.Rage.StarvedBelow = 15
+
+###########################################################################
+# 1-MINUTE DEFENSIVES THAT AUTOCAST DOES CAST (everything else with a long cooldown stays yours)
+###########################################################################
+
+# AutoCast.Defensive.BarkskinBelowPct          druid: cast Barkskin (any form) when your health falls below this percent. Default 65
+AutoCast.Defensive.BarkskinBelowPct = 65
+# AutoCast.Defensive.ShamanisticRageHpBelowPct   shaman (Enhancement): cast Shamanistic Rage when your health falls below this percent. Default 50
+AutoCast.Defensive.ShamanisticRageHpBelowPct = 50
+# AutoCast.Defensive.ShamanisticRageManaBelowPct ... or when your mana falls below this percent. Default 20
+AutoCast.Defensive.ShamanisticRageManaBelowPct = 20
+# AutoCast.Defensive.DeathKnightBelowPct       death knight: Rune Tap and Vampiric Blood (Blood) when your health falls below this percent. Default 50
+AutoCast.Defensive.DeathKnightBelowPct = 50
+
+#
+# AutoCast.Aoe.MinEnemies / AutoCast.Aoe.Range
+#     Description: Feral druids switch to Swipe (Cat or Bear) when at least MinEnemies hostile, fighting enemies are within Range yards of YOU
+#                  and in front of you (a 120 degree cone). If ANY enemy near you has a crowd control that breaks on damage (polymorph, sap, trap...),
+#                  AutoCast never uses the AoE button. Other classes have no AoE rows yet.
+#     Default:     4 enemies, 8 yards
+#
+AutoCast.Aoe.MinEnemies = 4
+AutoCast.Aoe.Range = 8
+
+#
+# AutoCast.OnlyInCombat
+#     Description: 1 = AutoCast never opens a fight: it acts only once YOU are already in combat (you pull by hand, then it takes over).
+#                  Also applies to druid auto-shifting and healer pulses. 0 = it may also open on a selected hostile target.
+#     Default:     1
+#
+AutoCast.OnlyInCombat = 1
+
+#
+# AutoCast.DisengageRange
+#     Description: Disengaging. When you deselect your target, walk farther than this many yards from it, or the fight is over (the target died and nothing else is
+#                  fighting you), AutoCast stops: it ends the melee swing / Auto Shot it started (so no more "Target too far away") and casts nothing.
+#     Default:     40
+#
+AutoCast.DisengageRange = 40
+
+#
+# AutoCast.Blocklist
+#     Description: Spells AutoCast must NEVER cast, whatever the rotation lists say. A comma-separated list of spell NAMES (any rank) and / or spell IDS (the whole
+#                  rank chain), for example:  AutoCast.Blocklist = "Slam, Heroic Strike, 47475"
+#                  The rotation lists keep their rows (they follow the simulator); this is how you override one without editing them. Nothing is blocked by default (Slam was
+#                  blocked until 2026-11-27, when it was allowed again). Re-read with `.reload config`.
+#     Default:     "Slam"
+#
+AutoCast.Blocklist = "Slam"
+
+#
+# AutoCast.AutoAttack
+#     Description: While you are in the fight, keep melee auto-attack switched on and aimed at the selected hostile, like /startattack (melee profiles only; it
+#                  is started even out of range and never turned off by AutoCast).
+#     Default:     1
+#
+AutoCast.AutoAttack = 1
+
+# AutoCast.PauseInStealth
+#     Description: While you are stealthed (Stealth, Prowl, Shadowmeld) AutoCast does nothing at all, not even auto-attack, so it never breaks your
+#                  stealth or opens the fight for you. You make the first move; once the stealth is gone it takes over. (Mounted, dead and in flight
+#                  already pause it, always.)
+#     Default:     1
+#
+AutoCast.PauseInStealth = 1
+
+
+#
+# AutoCast.Retarget.Enable
+#     Description: In combat, when you have no target or a dead enemy selected, the server sends your client a small Lua payload through Warden
+#                  that selects the nearest enemy that is already in combat (or clears the target if there is none). Needs Warden.Enabled = 1,
+#                  Warden.NumLuaChecks >= 1, Warden.NumMemChecks = 0 and Warden.NumOtherChecks = 0 (the 500 byte packet cap), at least one Lua row in
+#                  warden_checks, and a client that answers Warden. Details: README.md "Auto retarget and its Warden requirements". A part of AutoCast: it only works while AutoCast.Enable = 1 and .autocast is on for that player.
+#     Default:     1
+#
+AutoCast.Retarget.Enable = 1
+
+# AutoCast.Retarget.IntervalMs
+#     Description: Minimum time between two retarget payloads per player (each one forces a Warden check cycle).
+#     Default:     1500
+#
+AutoCast.Retarget.IntervalMs = 1500
+
+# AutoCast.Retarget.StartAttack
+#     Description: Server side, no Warden needed for (2) and (3). (1) After retarget picked a new target, melee profiles also get /startattack sent to the client.
+#                  (2) A living hostile target that is IN COMBAT with anyone (whoever it is), even when you are not yet, counts as "engaged" for EVERY profile:
+#                  the rotation starts casting at once, so you do not have to pull one yourself to get things rolling.
+#                  (3) Melee profiles also get their melee swing started on such a target (casters and ranged never get a melee swing). A druid only in Cat / Bear Form,
+#                  never in stealth or on a mount. 0 = off.
+#     Default:     1
+#
+AutoCast.Retarget.StartAttack = 1
+
+# AutoCast.EngageWhenFriendInCombat
+#     Description: Healers: the friend you selected is in combat, even though you are not yet (you normally only enter combat by healing). Heals and AoE pulses then
+#                  start at once instead of waiting until you are pulled into the fight. Only the selected friend counts, not the rest of the group. 0 = they wait for
+#                  your own combat.
+#     Default:     1
+#
+AutoCast.EngageWhenFriendInCombat = 1
+
+#
+# AutoCast.Debug
+#     Description: Log every cast decision to the server log (category "module"). Noisy; for testing only. Also makes retarget print
+#                  "rt>NAME" (new target) or (nothing when no enemy in combat was found) in your chat frame and log each send.
+#     Default:     0
+#
+AutoCast.Debug = 0
+
+###########################################################################
+# DRUID: shapeshifting and energy/rage management (feral profile)
+# (modelled on NoShift-style addon macros; thresholds are the macro numbers, UNVALIDATED in the server-side form)
+###########################################################################
+
+#
+# AutoCast.Druid.AutoShift
+#     Description: 1 = a feral druid with a hostile target selected but in no form enters Cat Form (or Bear Form, see PreferBear).
+#                  0 = AutoCast never changes your form on its own: you shift yourself, and the Cat / Bear priorities only run while you are in that form.
+#                  (The two other form-changing options, Bearweave and PredatoryHeal, are also OFF by default.)
+#     Default:     0
+#
+AutoCast.Druid.AutoShift = 0
+
+# AutoCast.Druid.NoFormPauseMs
+#     Description: A druid that leaves its shapeshift form (for example to heal itself) gets NO AutoCast for this long: no balance spells, and AutoShift does not
+#                  put it straight back into form. Gives you time to cast what you want. 0 = off.
+#     Default:     1000
+#
+AutoCast.Druid.NoFormPauseMs = 1000
+
+# AutoCast.Druid.DuplicateFormMs
+#     Description: Casting the form you are already in CANCELS it. When AutoCast has just put you into a form and your own press of the same form (your key or macro)
+#                  arrives within this many milliseconds, the server drops your press instead of letting it cancel the form. 0 = off. (A macro line like
+#                  "/cast !Dire Bear Form" avoids the same problem on your side.)
+#     Default:     1000
+#
+AutoCast.Druid.DuplicateFormMs = 1000
+
+#
+# AutoCast.Druid.PreferBear
+#     Description: 1 = AutoShift enters Dire Bear Form instead of Cat Form (tanking).
+#     Default:     0
+#
+AutoCast.Druid.PreferBear = 0
+
+#
+# AutoCast.Druid.Bearweave
+#     Description: Cat <-> Bear weaving. In Cat Form at/below EnterEnergy, shift to Dire Bear; in Bear Form at/below LeaveRage, shift back to Cat.
+#                  A form is never left before MinFormMs (prevents flip-flopping). EXPERIMENTAL: needs tuning in play.
+#     Default:     0
+#
+AutoCast.Druid.Bearweave = 0
+AutoCast.Druid.Bearweave.EnterEnergy = 30
+AutoCast.Druid.Bearweave.LeaveRage = 15
+AutoCast.Druid.Bearweave.MinFormMs = 1500
+# AutoCast.Druid.Bearweave.WaitMs: bearweave only: how long a form is held before the weave shifts out of it (gives the Bear time to build rage so it does not switch
+# straight back out). MinFormMs above is the shorter hold that SnareShift uses.
+AutoCast.Druid.Bearweave.WaitMs = 3000
+
+#
+# AutoCast.Druid.PredatoryHeal
+#     Description: On a Predatory Swiftness proc, leave the form and cast an instant Healing Touch on yourself while health is below BelowPct
+#                  (the "Predatory Strikes" macro). The druid re-enters a form via AutoShift afterwards.
+#     Default:     0
+#
+AutoCast.Druid.PredatoryHeal = 0
+AutoCast.Druid.PredatoryHeal.BelowPct = 90
+
+# AutoCast.Druid.SnareShift
+#     Description: When you are ROOTED or SLOWED by one of the effects in the list in src/Snares.h and no stun / fear / polymorph from that list
+#                  is on you, AutoCast leaves the form you are in and enters THE SAME form again (Cat, Bear, Travel, Aquatic, Flight ... whatever you are in).
+#                  Entering a form removes roots and slows. Only in combat, at most once every 2.5 s, not while the form spell is on cooldown, and never
+#                  below AutoCast.Druid.ShiftMinManaPct of your mana. Switch it with  .autocast druid snareshift [on|off|toggle|default]
+#     Default:     0
+#
+AutoCast.Druid.SnareShift = 0
+
+# AutoCast.Druid.ShiftMinManaPct
+#     Description: SnareShift and bearweave stop working below this % of your MANA (forms cost mana). AutoShift has NO mana floor: it always tries to put you back
+#                  into form (the core still refuses a form you cannot pay for).
+#     Default:     33
+#
+AutoCast.Druid.ShiftMinManaPct = 33
+
+###########################################################################
+# HEALERS
+###########################################################################
+
+#
+# AutoCast.Heal.AoePulse
+#     Description: Healers pulse their AoE heal (Restoration Druid: Wild Growth, Holy Priest: Circle of Healing then Prayer of Healing, Discipline: Prayer of Healing,
+#                  Restoration Shaman: Chain Heal) AT ALL TIMES just by you being in combat, as often as the spell is ready (cooldown / mana / range). With a living
+#                  friend selected it pulses from him; with nothing (or an enemy) selected it pulses from yourself. It does not look at anyone's health.
+#     Default:     1
+#
+AutoCast.Heal.AoePulse = 1
+
+# AutoCast.Heal.SingleTarget
+#     Description: Healing builds heal ONLY the friendly player you have selected, sized to what they need (see the three health bands below):
+#                  a fast big heal in an emergency, the large efficient heal when badly hurt, HoTs / small heals for a top-up, and nothing at all
+#                  once they are above the top-up line. It never picks or changes your target, and (like everything) only works once you are in combat.
+#     Default:     0
+#
+AutoCast.Heal.SingleTarget = 0
+
+# AutoCast.Heal.EmergencyPct / BigPct / TopUpPct
+#     Description: The three health bands (percent of the selected target's health).
+#                    below EmergencyPct : fastest big heal, shield, instant "save" buttons
+#                    below BigPct       : the large efficient heals
+#                    below TopUpPct     : HoTs and small heals; at or above it nothing is cast (no overhealing a full target)
+#                  Raise them to heal earlier / more, lower them to heal later / less.
+#     Default:     40 / 70 / 90
+#
+AutoCast.Heal.EmergencyPct = 40
+AutoCast.Heal.BigPct = 70
+AutoCast.Heal.TopUpPct = 90
+
+###########################################################################
+# AUTO LOOT   (.autoloot)
+###########################################################################
+
+# AutoCast.AutoLoot.Enable
+#     Description: Master switch for auto loot on this server. 0 = the .autoloot command does nothing.
+#     Default:     1
+#
+AutoCast.AutoLoot.Enable = 1
+
+# AutoCast.AutoLoot.DefaultOn / Grey / Trade / All
+#     Description: What a character starts with (each player changes their own with the .autoloot commands; the choice is remembered per character, `default` goes
+#                  back to these). Auto loot (once a second, never while you are in combat or in stealth) takes the gold and the wanted items from corpses of mobs YOU killed (your
+#                  pet's / bots' kills too) once you are within normal loot distance of them, without opening the loot window; a kill is remembered for 2 minutes; whatever it does not take stays in the corpse. It uses the game's own loot code, so loot rights, group loot rules and gold splitting apply.
+#                    DefaultOn  the master switch (gold, plus the items switched on below)          .autoloot [on|off|toggle]
+#                    Grey       also grey (Poor quality) items                                         .autoloot grey [on|off|toggle|default]
+#                    Trade      also trade materials (trade goods and gems that stack: cloth, leather, herbs, ore, gems ...)   .autoloot trade ...
+#                    All        also EVERY other item                                                  .autoloot all ...
+#     Default:     1 / 1 / 1 / 0
+#
+AutoCast.AutoLoot.DefaultOn = 1
+AutoCast.AutoLoot.Grey = 1
+AutoCast.AutoLoot.Trade = 1
+AutoCast.AutoLoot.All = 0
+
+###########################################################################
+# AUTO FISHING   (.autofish [on|off])
+###########################################################################
+
+# AutoCast.Fish.AutoEngage      1 = when you cast Fishing yourself with a pole equipped, AutoCast takes over: collects each bite and recasts.
+#                              It stops when you move, unequip the pole, or cannot recast. `.autofish off` disables it for that player (remembered between sessions; fishing is ON for everyone by default). Default 1
+# AutoCast.Fish.GiveUpMs        an auto-started session ends after this long unable to recast (e.g. you turned away from the water). Default 10000
+# AutoCast.Fish.TickMs          how often fishing is evaluated per player (ms). Default 250
+# AutoCast.Fish.ReactMs         delay between the bobber bite and the automatic click (ms). Default 600
+# AutoCast.Fish.RecastDelayMs   wait after a catch before casting again (ms). Default 2000
+AutoCast.Fish.AutoEngage = 1
+AutoCast.Fish.GiveUpMs = 10000
+AutoCast.Fish.TickMs = 250
+AutoCast.Fish.ReactMs = 600
+
+#    AutoCast.Fish.AutoLoot
+#        Description: Take the catch (items and money) on the server and close the loot window, instead of relying on the game's own Auto Loot
+#                     (which does not trigger for a server-side bobber click). If the bags are full the window stays open.
+#        Default:     1
+
+AutoCast.Fish.AutoLoot = 1
+AutoCast.Fish.RecastDelayMs = 2000

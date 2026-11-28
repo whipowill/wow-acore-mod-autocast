@@ -1,0 +1,77 @@
+# Hunter: rotation priorities
+
+*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+
+Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
+
+- **Top to bottom, first row that can be cast wins**, once per tick. A row is skipped silently when its "Only when" is not true, the spell is not learned,
+  it is on cooldown or the global cooldown, or the core says it cannot be cast right now (out of range, not enough rage/energy/mana, wrong position...).
+- The spell id is the top rank; AutoCast casts the highest rank **you know**.
+- Cast-time spells are skipped while you are moving. The module never moves, turns or targets for you.
+
+**One list for every spec.** Distance decides: in melee reach it uses Mongoose Bite and Raptor Strike (and swings), out of reach Auto Shot and the shots. Talent shots (Explosive, Chimera, Silencing, Black Arrow) are skipped when not learned.
+
+## Hunter / any spec (melee reach and ranged)
+
+### Enemy selected
+
+| # | Spell | Target | Only when | Why / note |
+|---|---|---|---|---|
+| 1 | Auto Shot (75) | selected target | Auto Shot is not repeating<br>the target is NOT within melee reach | keep Auto Shot running (out of melee reach) |
+| 2 | Hunters Mark (53338) | selected target | Hunters Mark (53338) (from anyone) on the target missing or under 1.5s | keep Hunter's Mark on the target |
+| 3 | Mongoose Bite (53339) | selected target | the target is within melee reach | Mongoose Bite (the core only allows it right after a dodge) |
+| 4 | Raptor Strike (48996) | selected target | the target is within melee reach<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Raptor Strike (next swing) |
+| 5 | Kill Shot (61006) | selected target | always (if the spell is ready and castable) | Kill Shot (core limits it to <20% hp) |
+| 6 | Explosive Shot (60053) | selected target | your Explosive Shot (60053) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Explosive Shot when its DoT is down (Survival) |
+| 7 | Serpent Sting (49001) | selected target | your Serpent Sting (49001) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Serpent Sting |
+| 8 | Black Arrow (63672) | selected target | always (if the spell is ready and castable) | Black Arrow (Survival) |
+| 9 | Chimera Shot (53209) | selected target | always (if the spell is ready and castable) | Chimera Shot (Marksmanship) |
+| 10 | Silencing Shot (34490) | selected target | always (if the spell is ready and castable) | Silencing Shot (Marksmanship: the sim uses it on cooldown) |
+| 11 | Aimed Shot (49050) | selected target | always (if the spell is ready and castable) | Aimed Shot |
+| 12 | Multi Shot (49048) | selected target | always (if the spell is ready and castable) | Multi-Shot |
+| 13 | Arcane Shot (49045) | selected target | always (if the spell is ready and castable) | Arcane Shot |
+| 14 | Steady Shot (49052) | selected target | always (if the spell is ready and castable) | Steady Shot |
+
+## Never cast, category 1: big cooldowns (longer than a minute)
+
+Every spell below has a cooldown LONGER than a minute (a cast with a 1 minute cooldown or less is a rotation candidate: see the tables above, and the next category). **AutoCast never casts any of them**: they stay on your own bars, for you to press when the situation calls for it (burst windows, emergencies, group decisions). They are listed here so you know which buttons are still yours. (Casts with a cooldown of ONE MINUTE OR LESS are rotation candidates and are in the lists above where they make sense: for example Bloodrage, Enrage, Barkskin, Shamanistic Rage, Bash, Hammer of Justice, Shield Block, Bone Shield, Unbreakable Armor. The one long-cooldown exception is Lay on Hands (paladin, 20 minutes), cast as a last resort on a friend below 15% health.)
+| Spell | Id | Cooldown | Talent tree | What it is for |
+|---|---|---|---|---|
+| Bestial Wrath | 19574 | 2 min | Beast Mastery | offensive: your pet |
+| Rapid Fire | 3045 | 5 min | any | offensive burst |
+| Deterrence | 19263 | 90 s | any | defensive: dodge and parry |
+
+## Never cast, category 2: spells that are simply not in the rotation
+
+These are not big cooldowns. AutoCast does not cast them because they are not part of a damage or healing rotation (movement, control, buffs, interrupts, pets ...), or because they are not in the lists yet. The reason is in the right-hand column.
+
+| Spell | Why it is not in the rotation |
+|---|---|
+| Disengage | movement: the module never moves you |
+| Freezing Trap | trap: placed on the ground, your decision |
+| Frost Trap | trap: placed on the ground, your decision |
+| Snake Trap | trap: placed on the ground, your decision |
+| Immolation Trap | trap: placed on the ground, your decision |
+| Explosive Trap | trap: placed on the ground, your decision |
+| Concussive Shot | control: who to control, and when, is your decision (it can also break other crowd control) |
+| Scatter Shot | control: who to control, and when, is your decision (it can also break other crowd control) |
+| Wing Clip | control: who to control, and when, is your decision (it can also break other crowd control) |
+| Scare Beast | control: who to control, and when, is your decision (it can also break other crowd control) |
+| Distracting Shot | threat: forcing a target onto you is your decision (or threat transfer) |
+| Misdirection | threat: forcing a target onto you is your decision (or threat transfer) |
+| Aspect of the Hawk | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Dragonhawk | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Viper | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Monkey | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Pack | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Wild | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Trueshot Aura | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Mend Pet | pet / summon: set up before the fight |
+| Call Pet | pet / summon: set up before the fight |
+| Revive Pet | pet / summon: set up before the fight |
+| Dismiss Pet | pet / summon: set up before the fight |
+| Feign Death | utility (dispel, resurrection, travel ...): your decision |
+| Tranquilizing Shot | utility (dispel, resurrection, travel ...): your decision |
+| Flare | utility (dispel, resurrection, travel ...): your decision |
+| Volley | AoE: not part of the single-target rotation (only the feral druid's Swipe counts enemies so far) |
+| Kill Command | not in the lists yet: a candidate to add (a pet button) |
