@@ -1,16 +1,16 @@
 # AutoCast for Azerothcore
 
-An AzerothCore module that plays your combat rotation for you, server-side.
+A module for Azerothcore to automate combat rotations, performed on the server instead of the client.
 
 **This is experiemental and my ability to test all classes is limited. Any help is appreciated to fine-tune this module.**
 
-This gives limited automation abilities to all players on the server w/out anyone needing a hacked client to use it.
+Gives automation abilities to players w/out anyone needing a hacked client to use it.
 
 ## Features
 
-- **AutoCast** - let the game play for you as you manage movement and heals
+- **AutoCast** - let the game handle combat while you manage movement and heals
 - **AutoFish** - go afk for a while and let the game keep casting your reel
-- **AutoLoot** - fast loot bodies as you slay them without having to click them
+- **AutoLoot** - quick loot bodies as you slay them w/out having to click
 
 ## AutoCast
 
@@ -23,9 +23,9 @@ Will never move your character, never cast single-target healing spells, and nev
 .autocast help
 ```
 
-See the [documentation](docs/) for more information about class rotations. You can enable AutoCast for healers but I found it best to let them do their thing w/out it on.
+See the [documentation](docs/) for more information about class rotations. The config allows AutoCast for healers but I found it best to let them do their own thing w/out it turned on.
 
-**One potential problem for the player is that AutoCast will compete with them for submitting casts into the queue.** AutoCast handles this by saving what the player submits and inserting it immediately into the next queue slot.
+**One potential problem for players is AutoCast competing for submitting casts into the queue.** AutoCast handles this by saving what the player sends and inserting it immediately into the next queue slot.
 
 ### AutoTarget
 
@@ -57,7 +57,7 @@ Extra commands just for druids.
 
 ## AutoFish
 
-When you cast your rod server will keep casting, until you move.
+When you cast your rod the server will keep casting, until you move.
 
 ```
 .autofish
@@ -66,13 +66,13 @@ When you cast your rod server will keep casting, until you move.
 
 ## AutoLoot
 
-When you kill a creature server will loot it for you.
+When you kill a creature the server will loot it for you.
 
 ```
 .autoloot [on|off|toggle]
-.autoloot grey  [on|off|toggle|default] // also grey items (default on)
+.autoloot grey [on|off|toggle|default] // also grey items (default on)
 .autoloot trade [on|off|toggle|default] // also trade materials (default on)
-.autoloot all   [on|off|toggle|default] // also every other item (default off)
+.autoloot all [on|off|toggle|default] // also every other item (default off)
 ```
 
 ## Warden Requirements
