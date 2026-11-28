@@ -12,6 +12,8 @@ Gives automation abilities to players w/out anyone needing a hacked client to us
 - **AutoFish** - go afk for a while and let the game keep casting your reel
 - **AutoLoot** - quick loot bodies as you slay them w/out having to click
 
+All features are configurable both in server config and on a per-player chat command setting.
+
 ## AutoCast
 
 Will never move your character, never cast single-target healing spells, and never cast spells w/ cooldowns greater than 1 minute.
