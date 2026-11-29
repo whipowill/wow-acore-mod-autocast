@@ -51,6 +51,7 @@ namespace AutoCast
             W_SLAM = 47475, W_EXECUTE = 47471, W_REND = 47465, W_OVERPOWER = 7384, W_MORTAL_STRIKE = 47486,
             W_SHIELD_SLAM = 47488, W_REVENGE = 57823, W_DEVASTATE = 47498, W_THUNDER_CLAP = 47502,
             W_COMMANDING_SHOUT = 47440, W_DEMO_SHOUT = 25203, W_SUNDER_ARMOR = 47467, A_SUNDER_ARMOR_DEBUFF = 58567, W_VICTORY_RUSH = 34428, W_SHIELD_BLOCK = 2565, W_HEROIC_THROW = 57755,
+            W_PUMMEL = 6552, W_SHIELD_BASH = 72, W_SPELL_REFLECTION = 23920, W_BATTLE_SHOUT = 47436, W_CLEAVE = 47520, W_SWEEPING_STRIKES = 12328, W_BERSERKER_RAGE = 18499,
             A_BLOODSURGE = 46916, A_SUDDEN_DEATH = 52437, A_TASTE_FOR_BLOOD = 68051, A_DEMO_SHOUT_DEBUFF = 47437;
         // Druid
         constexpr uint32 D_SAVAGE_ROAR = 52610, D_RIP = 49800, D_FEROCIOUS_BITE = 48577, D_MANGLE_CAT = 48566, D_RAKE = 48574,
@@ -67,6 +68,7 @@ namespace AutoCast
             H_BLACK_ARROW = 63672;
         // Mage
         constexpr uint32 M_ARCANE_BLAST = 42897, M_ARCANE_MISSILES = 42846, M_PYROBLAST = 42891, M_LIVING_BOMB = 55360,
+            M_COUNTERSPELL = 2139 /*dbc*/, M_FIRE_BLAST = 42873 /*dbc*/, M_SCORCH = 42859 /*dbc*/, A_IMPROVED_SCORCH = 22959 /*dbc: the debuff*/, T_IMPROVED_SCORCH = 11095 /*dbc: the talent, rank 1*/,
             M_FIREBALL = 42833, M_FROSTBOLT = 42842, M_FROSTFIRE_BOLT = 47610, M_DEEP_FREEZE = 44572,
             A_ARCANE_BLAST_STACK = 36032, A_MISSILE_BARRAGE = 44401, A_HOT_STREAK = 48108, A_FINGERS_OF_FROST = 44544, A_BRAIN_FREEZE = 57761;   // the proc BUFFS (the talent ids 44448 / 44545 / 44549 are passive and always 'present')
         // Death Knight
@@ -87,7 +89,7 @@ namespace AutoCast
             PR_CIRCLE_OF_HEALING = 48089 /*dbc*/, PR_PRAYER_OF_HEALING = 48072 /*dbc*/, PR_PRAYER_OF_MENDING = 48113 /*dbc*/,
             PR_FLASH_HEAL = 48071 /*dbc*/, PR_GREATER_HEAL = 48063 /*dbc*/, PR_RENEW = 48068 /*dbc*/, PR_POWER_WORD_SHIELD = 48066 /*dbc*/,
             A_WEAKENED_SOUL = 6788 /*dbc*/,
-            PR_SMITE = 48123 /*dbc*/, PR_HOLY_FIRE = 48135 /*dbc*/, PR_PENANCE = 53007 /*dbc*/;
+            PR_SMITE = 48123 /*dbc*/, PR_HOLY_FIRE = 48135 /*dbc*/, PR_PENANCE = 53007 /*dbc*/, PR_SILENCE = 15487 /*dbc*/;
         // Shaman
         constexpr uint32 S_FLAME_SHOCK = 49233, S_EARTH_SHOCK = 49231, S_LAVA_BURST = 60043, S_LIGHTNING_BOLT = 49238, S_STORMSTRIKE = 17364,
             S_LAVA_LASH = 60103, S_SHAMANISTIC_RAGE = 30823, A_MAELSTROM_WEAPON = 53817, S_CHAIN_HEAL = 55459 /*dbc*/,
@@ -121,8 +123,13 @@ namespace AutoCast
             // ================================================================ WARRIOR: by STANCE (0 Battle, 1 Berserker, 2 Defensive). AutoCast never changes stance.
             P.push_back({ CLASS_WARRIOR, 0, "Warrior / Battle Stance", true,
               {
+                  { W_SHIELD_BASH,    Aim::Victim, { cond(C::TargetCasting) },                              "Shield Bash (12 s cooldown): interrupts a target that is casting (needs a shield: skipped without one)" },
+                  { W_SPELL_REFLECTION, Aim::Self, { cond(C::TargetCasting) },                              "Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready (needs a shield)" },
                   { W_VICTORY_RUSH,   Aim::Victim, {},                                                      "Victory Rush (reactive: only right after you killed something)" },
                   { W_BLOODRAGE,      Aim::Self,   { rageStarved },                                         "Bloodrage when rage is almost empty" },
+                  { W_BERSERKER_RAGE, Aim::Self,   { rageStarved },                                         "Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it)" },
+                  { W_BATTLE_SHOUT,   Aim::Self,   { cond(C::SelfAuraRemainingBelowMs, W_BATTLE_SHOUT, 3000) }, "keep Battle Shout up" },
+                  { W_SWEEPING_STRIKES, Aim::Self, { cond(C::EnemiesNearTargetAtLeast, 0, 2) },             "Sweeping Strikes (30 s cooldown) when 2 or more enemies are in front of you" },
                   { W_SUNDER_ARMOR,   Aim::Victim, { cond(C::TargetAuraStacksBelowMine, A_SUNDER_ARMOR_DEBUFF, 5) }, "Sunder Armor: build to 5 stacks" },
                   { W_SUNDER_ARMOR,   Aim::Victim, { cond(C::TargetAuraRemainingBelowMs, A_SUNDER_ARMOR_DEBUFF, 4000) }, "Sunder Armor: refresh before the stacks fall off" },
                   { W_OVERPOWER,      Aim::Victim, {},                                                      "Overpower (reactive: only right after the target dodged)" },
@@ -131,24 +138,32 @@ namespace AutoCast
                   { W_MORTAL_STRIKE,  Aim::Victim, {},                                                      "Mortal Strike" },
                   { W_EXECUTE,        Aim::Victim, { cond(C::TargetHpBelowPct, 0, 20) },                    "Execute (target under 20% health)" },
                   { W_SLAM,           Aim::Victim, { cond(C::PowerAtLeast, 0, 45) },                        "Slam, only with rage to spare (45 = Mortal Strike 30 + Slam 15)" },
+                  { W_CLEAVE,         Aim::Victim, { cond(C::EnemiesNearTargetAtLeast, 0, 2), rageDump, noQueued }, "Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage" },
                   { W_HEROIC_STRIKE,  Aim::Victim, { rageDump, noQueued },                                  "Heroic Strike: only with a ton of rage" },
               } });
             P.push_back({ CLASS_WARRIOR, 1, "Warrior / Berserker Stance", true,
               {
+                  { W_PUMMEL,         Aim::Victim, { cond(C::TargetCasting) },                              "Pummel (10 s cooldown): interrupts a target that is casting" },
                   { W_VICTORY_RUSH,   Aim::Victim, {},                                                      "Victory Rush (reactive: only right after you killed something)" },
                   { W_BLOODRAGE,      Aim::Self,   { rageStarved },                                         "Bloodrage when rage is almost empty" },
+                  { W_BERSERKER_RAGE, Aim::Self,   { rageStarved },                                         "Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready" },
+                  { W_BATTLE_SHOUT,   Aim::Self,   { cond(C::SelfAuraRemainingBelowMs, W_BATTLE_SHOUT, 3000) }, "keep Battle Shout up" },
                   { W_SUNDER_ARMOR,   Aim::Victim, { cond(C::TargetAuraStacksBelowMine, A_SUNDER_ARMOR_DEBUFF, 5) }, "Sunder Armor: build to 5 stacks" },
                   { W_SUNDER_ARMOR,   Aim::Victim, { cond(C::TargetAuraRemainingBelowMs, A_SUNDER_ARMOR_DEBUFF, 4000) }, "Sunder Armor: refresh before the stacks fall off" },
                   { W_BLOODTHIRST,    Aim::Victim, {},                                                      "Bloodthirst" },
                   { W_WHIRLWIND,      Aim::Victim, {},                                                      "Whirlwind" },
                   { W_SLAM,           Aim::Victim, { cond(C::SelfAuraPresent, A_BLOODSURGE) },              "Slam on a Bloodsurge proc" },
                   { W_EXECUTE,        Aim::Victim, { cond(C::TargetHpBelowPct, 0, 20) },                    "Execute (target under 20% health)" },
+                  { W_CLEAVE,         Aim::Victim, { cond(C::EnemiesNearTargetAtLeast, 0, 2), rageDump, noQueued }, "Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage" },
                   { W_HEROIC_STRIKE,  Aim::Victim, { rageDump, noQueued },                                  "Heroic Strike: only with a ton of rage" },
               } });
             P.push_back({ CLASS_WARRIOR, 2, "Warrior / Defensive Stance", true,
               {
+                  { W_SHIELD_BASH,    Aim::Victim, { cond(C::TargetCasting) },                              "Shield Bash (12 s cooldown): interrupts a target that is casting" },
+                  { W_SPELL_REFLECTION, Aim::Self, { cond(C::TargetCasting) },                              "Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready" },
                   { W_VICTORY_RUSH,   Aim::Victim, {},                                                      "Victory Rush (reactive: only right after you killed something)" },
                   { W_BLOODRAGE,      Aim::Self,   { rageStarved },                                         "Bloodrage when rage is almost empty (threat needs rage)" },
+                  { W_BERSERKER_RAGE, Aim::Self,   { rageStarved },                                         "Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it)" },
                   { W_REVENGE,        Aim::Victim, {},                                                      "Revenge (reactive: only right after you dodged / parried / blocked)" },
                   { W_SHIELD_SLAM,    Aim::Victim, {},                                                      "Shield Slam" },
                   { W_THUNDER_CLAP,   Aim::Victim, { cond(C::TargetAuraRemainingBelowMs, W_THUNDER_CLAP, 2000) }, "keep Thunder Clap up" },
@@ -158,6 +173,7 @@ namespace AutoCast
                   { W_HEROIC_THROW,   Aim::Victim, { cond(C::OutOfMeleeRange) },                            "Heroic Throw (60 s cooldown) at a target out of melee reach" },
                   { W_DEVASTATE,      Aim::Victim, {},                                                      "Devastate (talent: also builds Sunder Armor)" },
                   { W_SUNDER_ARMOR,   Aim::Victim, { cond(C::SpellUnknown, W_DEVASTATE), cond(C::TargetAuraStacksBelowMine, A_SUNDER_ARMOR_DEBUFF, 5) }, "Sunder Armor to 5 stacks (only without Devastate)" },
+                  { W_CLEAVE,         Aim::Victim, { cond(C::EnemiesNearTargetAtLeast, 0, 2), rageDump, noQueued }, "Cleave instead of Heroic Strike: 2 or more enemies in front of you, threat dump, only with a ton of rage" },
                   { W_HEROIC_STRIKE,  Aim::Victim, { rageDump, noQueued },                                  "Heroic Strike: threat dump, only with a ton of rage" },
               } });
 
@@ -190,12 +206,12 @@ namespace AutoCast
                 { D_SHRED,          Aim::Victim, {},                                                      "Shred (core rejects it when not behind)" },
                 { D_MANGLE_CAT,     Aim::Victim, {},                                                      "Mangle when Shred is not possible" },
             });
-            // Bear: with enough enemies in front of you (AutoCast.Aoe.MinEnemies, default 4) it is ONLY Swipe, Swipe, Swipe: Lacerate, Mangle, Maul and the
-            // rest wait until fewer enemies are close, then the single-target list below takes over. Rage is spent as it comes in (BearDumpAbove, default 0).
+            // Bear: with enough enemies in front of you (AutoCast.Aoe.MinEnemies, default 4) it is ONLY Swipe, Swipe, Swipe (plus Maul first: it has no global cooldown and, once queued, is skipped so Swipe follows on the next tick): Lacerate, Mangle and the rest wait until fewer enemies are close, then the single-target list below takes over. Rage is spent as it comes in (BearDumpAbove, default 0).
             // (Demoralizing Roar is the exception: it stays in force in Swipe mode, it hits every enemy in range and costs one GCD only when it has run out.)
             Acts feralBearAoe = gate(cond(C::InBearForm),
             {
                 { D_BASH,           Aim::Victim, { cond(C::TargetCasting) },                              "Bash (60 s cooldown): stuns a target that is casting a spell" },
+                { D_MAUL,           Aim::Victim, { rageDumpBear, noQueued },                              "Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick" },
                 { D_ENRAGE,         Aim::Self,   { rageStarved },                                         "Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode)" },
                 { D_DEMO_ROAR,      Aim::Self,   { cond(C::TargetAuraRemainingBelowAnyMs, D_DEMO_ROAR, 1500) }, "Demoralizing Roar upkeep (also in Swipe mode)" },
                 { D_SWIPE_BEAR,     Aim::Self,   { cfgc(C::EnemiesNearTargetAtLeast, CN_AOE_MIN_ENEMIES) }, "AoE: Swipe, Swipe, Swipe while enough enemies are in front of you" },
@@ -271,20 +287,26 @@ namespace AutoCast
             // (Evocation, a 4 minute cooldown, is not cast: see the big-cooldown tables.)
             P.push_back({ CLASS_MAGE, 0, "Mage / Arcane tree", false,
               {
+                  { M_COUNTERSPELL,   Aim::Victim, { cond(C::TargetCasting) },                              "Counterspell (24 s cooldown): interrupts a target that is casting" },
                   { M_ARCANE_BLAST,   Aim::Victim, { cond(C::SelfAuraStacksBelow, A_ARCANE_BLAST_STACK, 4) }, "build Arcane Blast stacks" },
                   { M_ARCANE_MISSILES,Aim::Victim, { cond(C::SelfAuraPresent, A_MISSILE_BARRAGE) },          "Missiles on Missile Barrage" },
                   { M_ARCANE_BLAST,   Aim::Victim, { cond(C::PowerPctAtLeast, 0, 26) },                     "Arcane Blast while mana lasts" },
                   { M_ARCANE_MISSILES,Aim::Victim, {},                                                      "Missiles when low on mana" },
               } });
-            // Fire: the sim's Improved Scorch refresh is left out (it would spam Scorch for a mage without that talent).
+            // Fire: Scorch keeps Improved Scorch up (5 stacks, refreshed under 5 s) ONLY for a mage who knows the talent, otherwise it would spam Scorch for nothing.
             P.push_back({ CLASS_MAGE, 1, "Mage / Fire tree", false,
               {
+                  { M_COUNTERSPELL,   Aim::Victim, { cond(C::TargetCasting) },                              "Counterspell (24 s cooldown): interrupts a target that is casting" },
                   { M_PYROBLAST,      Aim::Victim, { cond(C::SelfAuraPresent, A_HOT_STREAK) },              "Pyroblast on Hot Streak" },
+                  { M_SCORCH,         Aim::Victim, { cond(C::SpellKnown, T_IMPROVED_SCORCH), cond(C::TargetAuraRemainingBelowAnyMs, A_IMPROVED_SCORCH, 5000) }, "Scorch: Improved Scorch debuff missing or about to run out (only with the talent)" },
+                  { M_SCORCH,         Aim::Victim, { cond(C::SpellKnown, T_IMPROVED_SCORCH), cond(C::TargetAuraRemainingAtLeastMineMs, A_IMPROVED_SCORCH, 1), cond(C::TargetAuraStacksBelowMine, A_IMPROVED_SCORCH, 5) }, "Scorch: build my Improved Scorch to 5 stacks (only with the talent)" },
                   { M_LIVING_BOMB,    Aim::Victim, { cond(C::TargetAuraMissingMine, M_LIVING_BOMB) },       "Living Bomb" },
+                  { M_FIRE_BLAST,     Aim::Victim, {},                                                      "Fire Blast (8 s cooldown, instant) whenever it is ready" },
                   { M_FIREBALL,       Aim::Victim, {},                                                      "Fireball" },
               } });
             P.push_back({ CLASS_MAGE, 2, "Mage / Frost tree", false,
               {
+                  { M_COUNTERSPELL,   Aim::Victim, { cond(C::TargetCasting) },                              "Counterspell (24 s cooldown): interrupts a target that is casting" },
                   { M_DEEP_FREEZE,    Aim::Victim, { cond(C::SelfAuraPresent, A_FINGERS_OF_FROST) },        "Deep Freeze on Fingers of Frost" },
                   { M_FROSTFIRE_BOLT, Aim::Victim, { cond(C::SelfAuraPresent, A_BRAIN_FREEZE) },            "Frostfire Bolt on Brain Freeze" },
                   { M_FROSTBOLT,      Aim::Victim, {},                                                      "Frostbolt" },
@@ -357,6 +379,7 @@ namespace AutoCast
             // ================================================================ PRIEST: Shadowform -> the Shadow list; otherwise ONE damage + healing list for Discipline and Holy
             P.push_back({ CLASS_PRIEST, 0, "Priest / no form (damage on enemies, heals on friends)", false,
               {
+                  { PR_SILENCE,        Aim::Victim, { cond(C::TargetCasting) },                              "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting" },
                   { PR_SW_PAIN,       Aim::Victim, { cond(C::TargetAuraMissingMine, PR_SW_PAIN) },          "Shadow Word: Pain" },
                   { PR_HOLY_FIRE,     Aim::Victim, { cond(C::TargetAuraMissingMine, PR_HOLY_FIRE) },        "Holy Fire" },
                   { PR_PENANCE,       Aim::Victim, {},                                                      "Penance (Discipline)" },
@@ -376,6 +399,7 @@ namespace AutoCast
               } });
             P.push_back({ CLASS_PRIEST, 2, "Priest / Shadowform", false,
               {
+                  { PR_SILENCE,        Aim::Victim, { cond(C::TargetCasting) },                              "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting" },
                   { PR_SW_PAIN,       Aim::Victim, { cond(C::TargetAuraMissingMine, PR_SW_PAIN) },          "Shadow Word: Pain" },
                   { PR_VAMPIRIC_TOUCH,Aim::Victim, { cond(C::TargetAuraMissingMine, PR_VAMPIRIC_TOUCH) },   "Vampiric Touch (refreshed before it drops, allowing for its cast time)" },
                   { PR_DEVOURING_PLAGUE, Aim::Victim, { cond(C::TargetAuraMissingMine, PR_DEVOURING_PLAGUE) }, "Devouring Plague" },

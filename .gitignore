@@ -1,4 +1,5 @@
 reset.sh
+push.sh
 tools/sim/
 __pycache__/
 *.pyc

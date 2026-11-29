@@ -20,17 +20,23 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
-| 2 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
-| 3 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
-| 4 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
-| 5 | Overpower (7384) | selected target | always (if the spell is ready and castable) | Overpower (reactive: only right after the target dodged) |
-| 6 | Execute (47471) | selected target | you have Sudden Death (52437) | Execute on a Sudden Death proc (works above 20% health) |
-| 7 | Rend (47465) | selected target | your Rend (47465) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | keep Rend up |
-| 8 | Mortal Strike (47486) | selected target | always (if the spell is ready and castable) | Mortal Strike |
-| 9 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
-| 10 | Slam (47475) | selected target | rage/energy/mana at least 45 | Slam, only with rage to spare (45 = Mortal Strike 30 + Slam 15) **(BLOCKED by default: AutoCast.Blocklist)** |
-| 11 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: only with a ton of rage |
+| 1 | Shield Bash (72) | selected target | the target is casting a spell right now | Shield Bash (12 s cooldown): interrupts a target that is casting (needs a shield: skipped without one) |
+| 2 | Spell Reflection (23920) | yourself | the target is casting a spell right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready (needs a shield) |
+| 3 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
+| 4 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
+| 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |
+| 6 | Battle Shout (47436) | yourself | Battle Shout (47436) on you missing or under 3s | keep Battle Shout up |
+| 7 | Sweeping Strikes (12328) | yourself | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | Sweeping Strikes (30 s cooldown) when 2 or more enemies are in front of you |
+| 8 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
+| 9 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
+| 10 | Overpower (7384) | selected target | always (if the spell is ready and castable) | Overpower (reactive: only right after the target dodged) |
+| 11 | Execute (47471) | selected target | you have Sudden Death (52437) | Execute on a Sudden Death proc (works above 20% health) |
+| 12 | Rend (47465) | selected target | your Rend (47465) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | keep Rend up |
+| 13 | Mortal Strike (47486) | selected target | always (if the spell is ready and castable) | Mortal Strike |
+| 14 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
+| 15 | Slam (47475) | selected target | rage/energy/mana at least 45 | Slam, only with rage to spare (45 = Mortal Strike 30 + Slam 15) **(BLOCKED by default: AutoCast.Blocklist)** |
+| 16 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage |
+| 17 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: only with a ton of rage |
 
 ## Warrior / Berserker Stance
 
@@ -40,15 +46,19 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
-| 2 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
-| 3 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
-| 4 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
-| 5 | Bloodthirst (23881) | selected target | always (if the spell is ready and castable) | Bloodthirst |
-| 6 | Whirlwind (1680) | selected target | always (if the spell is ready and castable) | Whirlwind |
-| 7 | Slam (47475) | selected target | you have Bloodsurge (46916) | Slam on a Bloodsurge proc **(BLOCKED by default: AutoCast.Blocklist)** |
-| 8 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
-| 9 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: only with a ton of rage |
+| 1 | Pummel (6552) | selected target | the target is casting a spell right now | Pummel (10 s cooldown): interrupts a target that is casting |
+| 2 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
+| 3 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
+| 4 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready |
+| 5 | Battle Shout (47436) | yourself | Battle Shout (47436) on you missing or under 3s | keep Battle Shout up |
+| 6 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
+| 7 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
+| 8 | Bloodthirst (23881) | selected target | always (if the spell is ready and castable) | Bloodthirst |
+| 9 | Whirlwind (1680) | selected target | always (if the spell is ready and castable) | Whirlwind |
+| 10 | Slam (47475) | selected target | you have Bloodsurge (46916) | Slam on a Bloodsurge proc **(BLOCKED by default: AutoCast.Blocklist)** |
+| 11 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
+| 12 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage |
+| 13 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: only with a ton of rage |
 
 ## Warrior / Defensive Stance
 
@@ -58,18 +68,22 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
-| 2 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty (threat needs rage) |
-| 3 | Revenge (57823) | selected target | always (if the spell is ready and castable) | Revenge (reactive: only right after you dodged / parried / blocked) |
-| 4 | Shield Slam (47488) | selected target | always (if the spell is ready and castable) | Shield Slam |
-| 5 | Thunder Clap (47502) | selected target | your Thunder Clap (47502) on the target missing or under 2s | keep Thunder Clap up |
-| 6 | Demo Shout (25203) | selected target | Demo Shout Debuff (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
-| 7 | Commanding Shout (47440) | yourself | Commanding Shout (47440) on you missing or under 3s | keep Commanding Shout up |
-| 8 | Shield Block (2565) | yourself | always (if the spell is ready and castable) | Shield Block on its 60 s cooldown (more blocks: Revenge and block damage) |
-| 9 | Heroic Throw (57755) | selected target | the target is NOT within melee reach | Heroic Throw (60 s cooldown) at a target out of melee reach |
-| 10 | Devastate (47498) | selected target | always (if the spell is ready and castable) | Devastate (talent: also builds Sunder Armor) |
-| 11 | Sunder Armor (47467) | selected target | you have NOT learned Devastate (47498)<br>your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor to 5 stacks (only without Devastate) |
-| 12 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: threat dump, only with a ton of rage |
+| 1 | Shield Bash (72) | selected target | the target is casting a spell right now | Shield Bash (12 s cooldown): interrupts a target that is casting |
+| 2 | Spell Reflection (23920) | yourself | the target is casting a spell right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready |
+| 3 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
+| 4 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty (threat needs rage) |
+| 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |
+| 6 | Revenge (57823) | selected target | always (if the spell is ready and castable) | Revenge (reactive: only right after you dodged / parried / blocked) |
+| 7 | Shield Slam (47488) | selected target | always (if the spell is ready and castable) | Shield Slam |
+| 8 | Thunder Clap (47502) | selected target | your Thunder Clap (47502) on the target missing or under 2s | keep Thunder Clap up |
+| 9 | Demo Shout (25203) | selected target | Demo Shout Debuff (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
+| 10 | Commanding Shout (47440) | yourself | Commanding Shout (47440) on you missing or under 3s | keep Commanding Shout up |
+| 11 | Shield Block (2565) | yourself | always (if the spell is ready and castable) | Shield Block on its 60 s cooldown (more blocks: Revenge and block damage) |
+| 12 | Heroic Throw (57755) | selected target | the target is NOT within melee reach | Heroic Throw (60 s cooldown) at a target out of melee reach |
+| 13 | Devastate (47498) | selected target | always (if the spell is ready and castable) | Devastate (talent: also builds Sunder Armor) |
+| 14 | Sunder Armor (47467) | selected target | you have NOT learned Devastate (47498)<br>your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor to 5 stacks (only without Devastate) |
+| 15 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, threat dump, only with a ton of rage |
+| 16 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: threat dump, only with a ton of rage |
 
 ## Never cast, category 1: big cooldowns (longer than a minute)
 
@@ -99,11 +113,4 @@ These are not big cooldowns. AutoCast does not cast them because they are not pa
 | Hamstring | control: who to control, and when, is your decision (it can also break other crowd control) |
 | Piercing Howl | control: who to control, and when, is your decision (it can also break other crowd control) |
 | Taunt | threat: forcing a target onto you is your decision |
-| Pummel | interrupt: depends on what the enemy is casting, your decision |
-| Shield Bash | interrupt: depends on what the enemy is casting, your decision |
-| Battle Shout | buff / seal / aura: set up before the fight, not part of a rotation |
-| Cleave | AoE: not part of the single-target rotation (only the feral druid's Swipe counts enemies so far) |
-| Sweeping Strikes | AoE: not part of the single-target rotation (only the feral druid's Swipe counts enemies so far) |
-| Berserker Rage | rage tool: Bloodrage already covers rage |
 | Disarm | 1 minute cooldown but situational: only works on enemies that fight with weapons, so it stays yours |
-| Spell Reflection | defensive reaction to a spell: your decision |

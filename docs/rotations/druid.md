@@ -10,7 +10,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 - Cast-time spells are skipped while you are moving. The module never moves, turns or targets for you.
 
 **Chosen by FORM and TARGET, not by talent spec:** Cat or Bear Form gives the Feral list; Moonkin Form the first (Balance) list; Tree of Life the last (Restoration) list. In no form (or another form) an **enemy** selected gives the Balance list and a **friendly player** selected gives the Restoration list. With `AutoCast.Druid.AutoShift` on, a feral-spec druid out of form keeps the Feral list so its first rows can put you into Cat / Bear Form.
-**Bear Form:** with enough enemies in front of you (`AutoCast.Aoe.MinEnemies`, default 4) it is ONLY Swipe, Swipe, Swipe (plus Demoralizing Roar when it has run out): Lacerate, Mangle, Maul and the rest wait until fewer enemies are close, then the single-target list takes over. Bear has no reactive attacks, so rage is spent as it comes in (`AutoCast.Rage.BearDumpAbove`, default 0): Mangle, Lacerate and Faerie Fire first, then Swipe and Maul. **Movement is yours:** AutoCast never casts Feral Charge - Bear (16979) or Feral Charge - Cat (49376) (nor any other charge, leap or jump).
+**Bear Form:** with enough enemies in front of you (`AutoCast.Aoe.MinEnemies`, default 4) it is ONLY Swipe, Swipe, Swipe (plus Demoralizing Roar when it has run out, and Maul first, which has no global cooldown): Lacerate, Mangle and the rest wait until fewer enemies are close, then the single-target list takes over. Bear has no reactive attacks, so rage is spent as it comes in (`AutoCast.Rage.BearDumpAbove`, default 0): Mangle, Lacerate and Faerie Fire first, then Swipe and Maul. **Movement is yours:** AutoCast never casts Feral Charge - Bear (16979) or Feral Charge - Cat (49376) (nor any other charge, leap or jump).
 
 ## Cat Form
 
@@ -40,16 +40,17 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Bash (8983) | selected target | the target is casting a spell right now | Bash (60 s cooldown): stuns a target that is casting a spell |
-| 2 | Enrage (5229) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode) |
-| 3 | Demo Roar (48560) | yourself | Demo Roar (48560) (from anyone) on the target missing or under 1.5s | Demoralizing Roar upkeep (also in Swipe mode) |
-| 4 | Swipe Bear (48562) | yourself | at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe, Swipe, Swipe while enough enemies are in front of you |
-| 5 | Faerie Fire Feral (16857) | selected target | Faerie Fire Feral (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
-| 6 | Lacerate (48568) | selected target | your Lacerate (48568) on the target at 5+ stacks<br>your Lacerate (48568) on the target missing or under 3s | keep 5-stack Lacerate up (refresh before it falls off) |
-| 7 | Mangle Bear (48564) | selected target | always (if the spell is ready and castable) | Mangle (Bear) |
-| 8 | Lacerate (48568) | selected target | your Lacerate (48568) on the target below 5 stacks | build Lacerate stacks |
-| 9 | Lacerate (48568) | selected target | your Lacerate (48568) on the target missing or under 3s | keep Lacerate up at any stack count |
-| 10 | Swipe Bear (48562) | yourself | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in) | Swipe: filler, spends the rage as it comes in |
-| 11 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul: spends the rage as it comes in |
+| 2 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick |
+| 3 | Enrage (5229) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode) |
+| 4 | Demo Roar (48560) | yourself | Demo Roar (48560) (from anyone) on the target missing or under 1.5s | Demoralizing Roar upkeep (also in Swipe mode) |
+| 5 | Swipe Bear (48562) | yourself | at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe, Swipe, Swipe while enough enemies are in front of you |
+| 6 | Faerie Fire Feral (16857) | selected target | Faerie Fire Feral (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
+| 7 | Lacerate (48568) | selected target | your Lacerate (48568) on the target at 5+ stacks<br>your Lacerate (48568) on the target missing or under 3s | keep 5-stack Lacerate up (refresh before it falls off) |
+| 8 | Mangle Bear (48564) | selected target | always (if the spell is ready and castable) | Mangle (Bear) |
+| 9 | Lacerate (48568) | selected target | your Lacerate (48568) on the target below 5 stacks | build Lacerate stacks |
+| 10 | Lacerate (48568) | selected target | your Lacerate (48568) on the target missing or under 3s | keep Lacerate up at any stack count |
+| 11 | Swipe Bear (48562) | yourself | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in) | Swipe: filler, spends the rage as it comes in |
+| 12 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul: spends the rage as it comes in |
 
 ## Moonkin Form (or no form with an enemy selected)
 

@@ -68,7 +68,7 @@ namespace AutoCast
                 {
                     p->Attack(target, true);
                     st.ourSwing = true;                 // so the rotation's disengage ends this swing when the target is gone
-                    if (AC_OPT(bool, "AutoCast.Debug", false))
+                    if (AC_OPT(bool, "AutoCast.Debug.Retarget", false))
                         LOG_INFO("module", "AutoCast retarget: {} started attacking {} (it is in combat)", p->GetName(), target->GetName());
                 }
             }
@@ -89,7 +89,7 @@ namespace AutoCast
         if (sel && (sel->IsAlive() || p->IsFriendlyTo(sel)))
             return;                                     // a living enemy, or a friend the player picked on purpose: leave it
 
-        bool const dbg = AC_OPT(bool, "AutoCast.Debug", false);
+        bool const dbg = AC_OPT(bool, "AutoCast.Debug.Retarget", false);
         // why nothing was sent, logged once per change of reason (debug only), so a missed retarget can be explained from Server.log
         auto skip = [&](uint8 why, char const* text)
         {

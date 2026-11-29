@@ -35,4 +35,4 @@
 - "Does AutoCast block my own casts?": answered: works fine. The client sends a new cast mid-cast as an interrupt (it does not block it), and `InterruptOwnCastOnPress` / `HoldEarlyCasts` handle the server side. No /stopcasting macro or addon needed. Debug lines (HELD / SENT / INTERRUPTED / duplicate DROPPED) stay available with `AutoCast.Debug = 1`.
 - Healer pulse, duplicate-form guard, `.autoloot` (does the loot window flash?): untested.
 - Offered, not decided: retarget also when you are out of combat with a dead target selected; `AutoCast.PlayerInputPauseMs` 1000 -> ~400.
-- `AutoCast.Debug = 1` is noisy: leave it at 0 for normal play.
+- `AutoCast.Debug = 1` and `AutoCast.Debug.Retarget = 1` are noisy (retarget has its own switch): leave both at 0 for normal play.

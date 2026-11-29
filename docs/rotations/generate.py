@@ -304,22 +304,21 @@ R_FORM  = "form / stance / presence change: yours (the druid form options are of
 R_LATER = "not in the lists yet: a candidate to add"
 NOT_IN_ROTATION = {
     "WARRIOR": [(["Charge", "Intercept", "Heroic Leap", "Intervene"], R_MOVE), (["Hamstring", "Piercing Howl"], R_CTRL), (["Taunt"], R_TAUNT),
-                (["Pummel", "Shield Bash"], R_INT), (["Battle Shout"], R_BUFF), (["Cleave", "Sweeping Strikes"], R_AOE),
-                (["Berserker Rage"], "rage tool: Bloodrage already covers rage"), (["Disarm"], "1 minute cooldown but situational: only works on enemies that fight with weapons, so it stays yours"), (["Spell Reflection"], "defensive reaction to a spell: your decision")],
+                (["Disarm"], "1 minute cooldown but situational: only works on enemies that fight with weapons, so it stays yours")],
     "DRUID": [(["Feral Charge - Bear", "Feral Charge - Cat"], R_MOVE), (["Cyclone", "Entangling Roots", "Hibernate", "Soothe Animal", "Maim"], R_CTRL), (["Growl"], R_TAUNT),
               (["Cower"], "threat reduction: your decision"), (["Remove Curse", "Abolish Poison", "Cure Poison", "Revive"], R_UTIL),
               (["Mark of the Wild", "Gift of the Wild", "Thorns"], R_BUFF), (["Prowl", "Pounce", "Ravage"], R_STEALTH), (["Hurricane"], R_AOE),
               (["Typhoon"], "knockback: displaces enemies, your decision"), (["Nature's Grasp"], "1 minute cooldown, reactive: roots whoever hits you, your decision"), (["Travel Form", "Aquatic Form", "Moonkin Form", "Tree of Life"], R_FORM), (["Cat Form", "Dire Bear Form"], "form change: yours, except the optional AutoShift / Bearweave rows (listed under Form changes), which are OFF by default")],
-    "MAGE": [(["Blink"], R_MOVE), (["Polymorph", "Frost Nova", "Cone of Cold"], R_CTRL), (["Counterspell"], R_INT),
+    "MAGE": [(["Blink"], R_MOVE), (["Polymorph", "Frost Nova", "Cone of Cold"], R_CTRL),
              (["Arcane Intellect", "Arcane Brilliance", "Dalaran Brilliance", "Frost Armor", "Mage Armor", "Molten Armor", "Ice Barrier", "Mana Shield"], R_BUFF),
              (["Remove Curse", "Spellsteal", "Slow Fall", "Conjure Refreshment", "Ritual of Refreshment"], R_UTIL),
-             (["Arcane Explosion", "Blizzard", "Flamestrike"], R_AOE), (["Fire Blast", "Scorch", "Ice Lance", "Arcane Barrage"], R_LATER + " (filler or mover buttons that guides use in special cases)")],
+             (["Arcane Explosion", "Blizzard", "Flamestrike"], R_AOE), (["Ice Lance", "Arcane Barrage"], R_LATER + " (filler or mover buttons that guides use in special cases)")],
     "WARLOCK": [(["Demonic Circle: Summon"], R_MOVE), (["Fear", "Howl of Terror", "Banish", "Enslave Demon", "Death Coil", "Shadowfury"], R_CTRL),
                 (["Curse of Agony", "Curse of the Elements", "Curse of Tongues", "Curse of Weakness", "Curse of Doom"], "curse: one curse per target, and which one is your choice"),
                 (["Seed of Corruption", "Rain of Fire", "Hellfire"], R_AOE), (["Summon Imp", "Summon Voidwalker", "Summon Succubus", "Summon Felhunter", "Summon Felguard", "Ritual of Summoning", "Health Funnel"], R_PET),
                 (["Fel Armor", "Demon Armor", "Unending Breath", "Soul Link"], R_BUFF), (["Create Soulstone", "Create Healthstone"], R_UTIL),
                 (["Drain Life", "Drain Mana", "Shadowburn", "Searing Pain"], R_LATER)],
-    "PRIEST": [(["Psychic Scream", "Mind Control", "Shackle Undead"], R_CTRL), (["Silence"], R_INT + " (and control)"), (["Dispel Magic", "Cure Disease", "Abolish Disease", "Mass Dispel", "Levitate", "Mind Vision", "Resurrection"], R_UTIL),
+    "PRIEST": [(["Psychic Scream", "Mind Control", "Shackle Undead"], R_CTRL), (["Dispel Magic", "Cure Disease", "Abolish Disease", "Mass Dispel", "Levitate", "Mind Vision", "Resurrection"], R_UTIL),
                (["Fade"], "threat reduction: your decision"), (["Power Word: Fortitude", "Prayer of Fortitude", "Divine Spirit", "Prayer of Spirit", "Shadow Protection", "Prayer of Shadow Protection", "Inner Fire", "Fear Ward"], R_BUFF),
                (["Mind Sear", "Holy Nova"], R_AOE), (["Lightwell"], R_PET), (["Shadowform", "Vampiric Embrace"], R_FORM),
                (["Binding Heal"], "heals you and the target together: not in the single-target lists"), (["Shadow Word: Death"], R_LATER + " (a mover filler for Shadow)"), (["Shadowfiend"], "pet: your decision, 5 minute cooldown")],
@@ -409,7 +408,7 @@ CLASS_NOTES = {
     "DRUID": ["**Chosen by FORM and TARGET, not by talent spec:** Cat or Bear Form gives the Feral list; Moonkin Form the first (Balance) list; Tree of Life the last (Restoration) list. "
               "In no form (or another form) an **enemy** selected gives the Balance list and a **friendly player** selected gives the Restoration list. "
               "With `AutoCast.Druid.AutoShift` on, a feral-spec druid out of form keeps the Feral list so its first rows can put you into Cat / Bear Form.",
-              "**Bear Form:** with enough enemies in front of you (`AutoCast.Aoe.MinEnemies`, default 4) it is ONLY Swipe, Swipe, Swipe (plus Demoralizing Roar when it has run out): Lacerate, Mangle, Maul and the rest wait until fewer enemies "
+              "**Bear Form:** with enough enemies in front of you (`AutoCast.Aoe.MinEnemies`, default 4) it is ONLY Swipe, Swipe, Swipe (plus Demoralizing Roar when it has run out, and Maul first, which has no global cooldown): Lacerate, Mangle and the rest wait until fewer enemies "
               "are close, then the single-target list takes over. Bear has no reactive attacks, so rage is spent as it comes in (`AutoCast.Rage.BearDumpAbove`, default 0): Mangle, Lacerate and Faerie Fire first, then Swipe and Maul. "
               "**Movement is yours:** AutoCast never casts Feral Charge - Bear (16979) or Feral Charge - Cat (49376) (nor any other charge, leap or jump).", ""],
     "PRIEST": ["**Chosen by FORM:** Shadowform gives the Shadow list; otherwise one list serves Discipline and Holy (damage on an enemy, healing on a friend). "

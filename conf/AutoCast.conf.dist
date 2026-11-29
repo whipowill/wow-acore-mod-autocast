@@ -80,7 +80,8 @@ AutoCast.Rage.DumpAbove = 80
 # AutoCast.Rage.BearDumpAbove   (BEAR)
 #     Description: A bear druid has no reactive attacks, so rage is spent as it comes in: Maul and the filler Swipe fire above this much rage
 #                  (default 0 = always, once Mangle, Lacerate and Faerie Fire have had their turn). With enough enemies in front of you (AutoCast.Aoe.MinEnemies)
-#                  the bear does nothing but Swipe (and Demoralizing Roar when it has run out) until fewer enemies are close.
+#                  the bear does nothing but Swipe (and Demoralizing Roar when it has run out) until fewer enemies are close. Maul (no global cooldown) is also used in Swipe mode,
+#                  ahead of Swipe (above the same rage); once it is queued, Swipe follows on the next tick.
 #     Default:     0
 #
 AutoCast.Rage.BearDumpAbove = 0
@@ -194,11 +195,18 @@ AutoCast.EngageWhenFriendInCombat = 1
 
 #
 # AutoCast.Debug
-#     Description: Log every cast decision to the server log (category "module"). Noisy; for testing only. Also makes retarget print
-#                  "rt>NAME" (new target) or (nothing when no enemy in combat was found) in your chat frame and log each send.
+#     Description: Log every cast decision to the server log (category "module"). Noisy; for testing only. It does NOT cover retarget: see AutoCast.Debug.Retarget.
 #     Default:     0
 #
 AutoCast.Debug = 0
+
+#
+# AutoCast.Debug.Retarget
+#     Description: Retarget debugging, separate from AutoCast.Debug: makes the retarget script print "rt>NAME" (the new target; nothing when no enemy in combat
+#                  was found) in your chat frame, and logs each retarget send / skip and each swing started on a target already in combat.
+#     Default:     0
+#
+AutoCast.Debug.Retarget = 0
 
 ###########################################################################
 # DRUID: shapeshifting and energy/rage management (feral profile)

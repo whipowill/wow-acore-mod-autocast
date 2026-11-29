@@ -17,11 +17,12 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
-| 2 | Holy Fire (48135) | selected target | your Holy Fire (48135) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Holy Fire |
-| 3 | Penance (53007) | selected target | always (if the spell is ready and castable) | Penance (Discipline) |
-| 4 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |
-| 5 | Smite (48123) | selected target | always (if the spell is ready and castable) | Smite filler |
+| 1 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
+| 2 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
+| 3 | Holy Fire (48135) | selected target | your Holy Fire (48135) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Holy Fire |
+| 4 | Penance (53007) | selected target | always (if the spell is ready and castable) | Penance (Discipline) |
+| 5 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |
+| 6 | Smite (48123) | selected target | always (if the spell is ready and castable) | Smite filler |
 
 ### Friendly player selected (healing: only the target you selected)
 
@@ -43,11 +44,12 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
-| 2 | Vampiric Touch (48160) | selected target | your Vampiric Touch (48160) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Vampiric Touch (refreshed before it drops, allowing for its cast time) |
-| 3 | Devouring Plague (48300) | selected target | your Devouring Plague (48300) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Devouring Plague |
-| 4 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |
-| 5 | Mind Flay (48156) | selected target | always (if the spell is ready and castable) | Mind Flay |
+| 1 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
+| 2 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
+| 3 | Vampiric Touch (48160) | selected target | your Vampiric Touch (48160) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Vampiric Touch (refreshed before it drops, allowing for its cast time) |
+| 4 | Devouring Plague (48300) | selected target | your Devouring Plague (48300) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Devouring Plague |
+| 5 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |
+| 6 | Mind Flay (48156) | selected target | always (if the spell is ready and castable) | Mind Flay |
 
 ## Never cast, category 1: big cooldowns (longer than a minute)
 
@@ -68,7 +70,6 @@ These are not big cooldowns. AutoCast does not cast them because they are not pa
 | Psychic Scream | control: who to control, and when, is your decision (it can also break other crowd control) |
 | Mind Control | control: who to control, and when, is your decision (it can also break other crowd control) |
 | Shackle Undead | control: who to control, and when, is your decision (it can also break other crowd control) |
-| Silence | interrupt: depends on what the enemy is casting, your decision (and control) |
 | Dispel Magic | utility (dispel, resurrection, travel ...): your decision |
 | Cure Disease | utility (dispel, resurrection, travel ...): your decision |
 | Abolish Disease | utility (dispel, resurrection, travel ...): your decision |
