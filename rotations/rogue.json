@@ -1,0 +1,32 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "ROGUE",
+  "spells": {
+    "48657": "Backstab",
+    "57993": "Envenom",
+    "48668": "Eviscerate",
+    "48660": "Hemorrhage",
+    "48666": "Mutilate",
+    "48672": "Rupture",
+    "48638": "Sinister Strike",
+    "6774": "Slice and Dice"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Rogue / any spec",
+      "meleeAutoAttack": true,
+      "rotation": [
+        {"spell": 6774, "name": "Slice and Dice", "aim": "self", "when": [{"if": "ComboPointsAtLeast", "value": 1}, {"if": "SelfAuraRemainingBelowMs", "id": 6774, "name": "Slice and Dice", "value": 1000}], "note": "keep Slice and Dice up"},
+        {"spell": 57993, "name": "Envenom", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 4}, {"if": "SelfAuraMissing", "id": 57993, "name": "Envenom"}], "note": "Envenom, buff down (Assassination)"},
+        {"spell": 57993, "name": "Envenom", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 4}, {"if": "PowerAtLeast", "value": 85}], "note": "Envenom, energy capped (Assassination)"},
+        {"spell": 48672, "name": "Rupture", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "TargetAuraMissingMine", "id": 48672, "name": "Rupture"}, {"if": "SelfAuraRemainingAtLeastMs", "id": 6774, "name": "Slice and Dice", "value": 4000}], "note": "keep Rupture up at 5 points"},
+        {"spell": 48668, "name": "Eviscerate", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "SelfAuraRemainingAtLeastMs", "id": 6774, "name": "Slice and Dice", "value": 4000}], "note": "Eviscerate at 5 points"},
+        {"spell": 48666, "name": "Mutilate", "aim": "target", "when": [{"if": "ComboPointsBelow", "value": 4}], "note": "Mutilate (Assassination, two daggers)"},
+        {"spell": 48657, "name": "Backstab", "aim": "target", "when": [{"if": "ComboPointsBelow", "value": 5}], "note": "Backstab (dagger, from behind)"},
+        {"spell": 48660, "name": "Hemorrhage", "aim": "target", "when": [{"if": "ComboPointsBelow", "value": 5}], "note": "Hemorrhage (Subtlety, from the front)"},
+        {"spell": 48638, "name": "Sinister Strike", "aim": "target", "when": [{"if": "ComboPointsBelow", "value": 5}], "note": "Sinister Strike"}
+      ]
+    }
+  ]
+}

@@ -8,6 +8,15 @@
 AutoCast.Enable = 1
 
 #
+# AutoCast.Rotations.Path
+#     Description: Folder with the rotation files (one JSON file per class: warrior.json, druid.json, ...). Read ONCE, when the server starts.
+#                  Empty = the "rotations" folder of the module this server was compiled from. A file with an error is logged ("AutoCast rotations: ...") and
+#                  that class gets no rotation until it is fixed. How the files work: rotations/README.md in the module.
+#     Default:     ""
+#
+AutoCast.Rotations.Path = ""
+
+#
 # AutoCast.DefaultOn
 #     Description: Is the rotation on for a character that has never used `.autocast`? Players toggle it with `.autocast`; the choice is then remembered
 #                  per character between sessions (table autocast_settings).

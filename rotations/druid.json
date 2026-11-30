@@ -1,0 +1,129 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "DRUID",
+  "spells": {
+    "22812": "Barkskin",
+    "8983": "Bash",
+    "768": "Cat Form",
+    "48560": "Demoralizing Roar",
+    "9634": "Dire Bear Form",
+    "48518": "Eclipse (Lunar)",
+    "48517": "Eclipse (Solar)",
+    "5229": "Enrage",
+    "770": "Faerie Fire",
+    "16857": "Faerie Fire (Feral)",
+    "48577": "Ferocious Bite",
+    "48378": "Healing Touch",
+    "48468": "Insect Swarm",
+    "48568": "Lacerate",
+    "48451": "Lifebloom",
+    "48564": "Mangle (Bear)",
+    "48566": "Mangle (Cat)",
+    "48480": "Maul",
+    "48463": "Moonfire",
+    "53312": "Nature's Grasp",
+    "50464": "Nourish",
+    "69369": "Predator's Swiftness",
+    "48574": "Rake",
+    "48443": "Regrowth",
+    "48441": "Rejuvenation",
+    "49800": "Rip",
+    "52610": "Savage Roar",
+    "48572": "Shred",
+    "48465": "Starfire",
+    "18562": "Swiftmend",
+    "48562": "Swipe (Bear)",
+    "62078": "Swipe (Cat)",
+    "50213": "Tiger's Fury",
+    "53251": "Wild Growth",
+    "48461": "Wrath"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Moonkin Form (or no form with an enemy selected)",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
+        {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 770, "name": "Faerie Fire", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}], "note": "Faerie Fire ONLY when the target has neither Faerie Fire"},
+        {"spell": 48468, "name": "Insect Swarm", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48468, "name": "Insect Swarm"}], "note": "Insect Swarm"},
+        {"spell": 48463, "name": "Moonfire", "aim": "target", "when": [{"if": "SpellUnknown", "id": 48465, "name": "Starfire"}, {"if": "TargetAuraMissingMine", "id": 48463, "name": "Moonfire"}], "note": "Moonfire (low level: before Starfire is learned)"},
+        {"spell": 48465, "name": "Starfire", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 48518, "name": "Eclipse (Lunar)"}], "note": "Starfire in Lunar Eclipse"},
+        {"spell": 48461, "name": "Wrath", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 48517, "name": "Eclipse (Solar)"}], "note": "Wrath in Solar Eclipse"},
+        {"spell": 48461, "name": "Wrath", "aim": "target", "note": "Wrath filler"}
+      ]
+    },
+    {
+      "key": 1,
+      "name": "Druid / Cat Form + Bear Form",
+      "meleeAutoAttack": true,
+      "rotation": [
+        {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
+        {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 48378, "name": "Healing Touch", "aim": "self", "when": [{"if": "ConfigOn", "flag": "DRUID_PREDATORY_HEAL"}, {"if": "SelfAuraPresent", "id": 69369, "name": "Predator's Swiftness"}, {"if": "SelfHpBelowPct", "config": "PRED_HEAL_BELOW_PCT"}], "note": "Predatory Swiftness self-heal", "unshift": true},
+        {"spell": 768, "name": "Cat Form", "aim": "self", "when": [{"if": "ConfigOn", "flag": "DRUID_AUTOSHIFT"}, {"if": "NoForm"}, {"if": "ConfigOff", "flag": "DRUID_PREFER_BEAR"}], "note": "enter Cat Form"},
+        {"spell": 9634, "name": "Dire Bear Form", "aim": "self", "when": [{"if": "ConfigOn", "flag": "DRUID_AUTOSHIFT"}, {"if": "NoForm"}, {"if": "ConfigOn", "flag": "DRUID_PREFER_BEAR"}], "note": "enter Bear Form"},
+        { "when": [{"if": "InCatForm"}],
+          "rows": [
+            {"spell": 50213, "name": "Tiger's Fury", "aim": "self", "when": [{"if": "PowerBelow", "value": 40}], "note": "Tiger's Fury when energy is low"},
+            {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
+            {"spell": 52610, "name": "Savage Roar", "aim": "self", "when": [{"if": "ComboPointsAtLeast", "value": 1}, {"if": "SelfAuraRemainingBelowMs", "id": 52610, "name": "Savage Roar", "value": 2000}], "note": "keep Savage Roar"},
+            {"spell": 62078, "name": "Swipe (Cat)", "aim": "self", "when": [{"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe (Cat) when enough enemies are in front of you"},
+            {"spell": 49800, "name": "Rip", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "TargetAuraMissingMine", "id": 49800, "name": "Rip"}], "note": "Rip at 5 CP"},
+            {"spell": 48577, "name": "Ferocious Bite", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "PowerBelow", "value": 67}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 49800, "name": "Rip", "value": 4000}, {"if": "SelfAuraRemainingAtLeastMs", "id": 52610, "name": "Savage Roar", "value": 4000}], "note": "Bite when Rip and Roar are safe"},
+            {"spell": 48566, "name": "Mangle (Cat)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 48566, "name": "Mangle (Cat)", "value": 1000}], "note": "keep the Mangle debuff"},
+            {"spell": 48574, "name": "Rake", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48574, "name": "Rake"}], "note": "Rake"},
+            {"spell": 48572, "name": "Shred", "aim": "target", "note": "Shred (core rejects it when not behind)"},
+            {"spell": 48566, "name": "Mangle (Cat)", "aim": "target", "note": "Mangle when Shred is not possible"}
+          ] },
+        { "when": [{"if": "InBearForm"}],
+          "rows": [
+            {"spell": 8983, "name": "Bash", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Bash (60 s cooldown): stuns a target that is casting a spell"},
+            {"spell": 48480, "name": "Maul", "aim": "target", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}, {"if": "NoMeleeSpellQueued"}], "note": "Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick"},
+            {"spell": 5229, "name": "Enrage", "aim": "self", "when": [{"if": "PowerBelow", "config": "RAGE_STARVED"}], "note": "Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode)"},
+            {"spell": 48560, "name": "Demoralizing Roar", "aim": "self", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 48560, "name": "Demoralizing Roar", "value": 1500}], "note": "Demoralizing Roar upkeep (also in Swipe mode)"},
+            {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe, Swipe, Swipe while enough enemies are in front of you"}
+          ] },
+        { "when": [{"if": "InBearForm"}],
+          "rows": [
+            { "when": [{"if": "EnemiesNearTargetBelow", "config": "AOE_MIN_ENEMIES"}],
+              "rows": [
+                {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
+                {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraStacksAtLeastMine", "id": 48568, "name": "Lacerate", "value": 5}, {"if": "TargetAuraRemainingBelowMs", "id": 48568, "name": "Lacerate", "value": 3000}], "note": "keep 5-stack Lacerate up (refresh before it falls off)"},
+                {"spell": 48564, "name": "Mangle (Bear)", "aim": "target", "note": "Mangle (Bear)"},
+                {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraStacksBelowMine", "id": 48568, "name": "Lacerate", "value": 5}], "note": "build Lacerate stacks"},
+                {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 48568, "name": "Lacerate", "value": 3000}], "note": "keep Lacerate up at any stack count"},
+                {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}], "note": "Swipe: filler, spends the rage as it comes in"},
+                {"spell": 48480, "name": "Maul", "aim": "target", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}, {"if": "NoMeleeSpellQueued"}], "note": "Maul: spends the rage as it comes in"}
+              ] }
+          ] }
+      ]
+    },
+    {
+      "key": 2,
+      "name": "Tree of Life (or no form with a friend selected)",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
+        {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 770, "name": "Faerie Fire", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}], "note": "Faerie Fire ONLY when the target has neither Faerie Fire"},
+        {"spell": 48463, "name": "Moonfire", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48463, "name": "Moonfire"}], "note": "Moonfire"},
+        {"spell": 48468, "name": "Insect Swarm", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48468, "name": "Insect Swarm"}], "note": "Insect Swarm"},
+        {"spell": 48461, "name": "Wrath", "aim": "target", "note": "Wrath filler"}
+      ],
+      "friendly": [
+        {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
+        {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 53251, "name": "Wild Growth", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_AOE_PULSE"}], "note": "pulse Wild Growth (on cooldown, whatever the selected friend's health)"},
+        {"spell": 18562, "name": "Swiftmend", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_EMERGENCY_PCT"}], "note": "Swiftmend (needs a Rejuvenation / Regrowth on them)"},
+        {"spell": 48443, "name": "Regrowth", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_EMERGENCY_PCT"}, {"if": "TargetAuraMissingMine", "id": 48443, "name": "Regrowth"}], "note": "Regrowth: fast heal + HoT"},
+        {"spell": 48378, "name": "Healing Touch", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Healing Touch: big heal"},
+        {"spell": 50464, "name": "Nourish", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 48441, "name": "Rejuvenation", "value": 1}], "note": "Nourish (boosted by your Rejuvenation)"},
+        {"spell": 48451, "name": "Lifebloom", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraStacksBelowMine", "id": 48451, "name": "Lifebloom", "value": 3}], "note": "Lifebloom: build to 3 stacks"},
+        {"spell": 48451, "name": "Lifebloom", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraRemainingBelowMs", "id": 48451, "name": "Lifebloom", "value": 1500}], "note": "Lifebloom: refresh before it blooms"},
+        {"spell": 48441, "name": "Rejuvenation", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraMissingMine", "id": 48441, "name": "Rejuvenation"}], "note": "Rejuvenation"}
+      ]
+    }
+  ]
+}

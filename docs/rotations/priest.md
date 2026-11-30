@@ -1,6 +1,6 @@
 # Priest: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -18,7 +18,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
-| 2 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
+| 2 | Shadow Word: Pain (48125) | selected target | your Shadow Word: Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
 | 3 | Holy Fire (48135) | selected target | your Holy Fire (48135) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Holy Fire |
 | 4 | Penance (53007) | selected target | always (if the spell is ready and castable) | Penance (Discipline) |
 | 5 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |
@@ -28,13 +28,13 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Circle Of Healing (48089) | selected target | config `AutoCast.Heal.AoePulse` is ON | pulse Circle of Healing (Holy; on cooldown, whatever the selected friend's health) |
-| 2 | Prayer Of Healing (48072) | selected target | config `AutoCast.Heal.AoePulse` is ON | pulse Prayer of Healing (on cooldown / mana, whatever the selected friend's health) |
-| 3 | Power Word Shield (48066) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%)<br>Weakened Soul (6788) (from anyone) on the target missing or under 0.5s | Power Word: Shield (not while Weakened Soul) |
+| 1 | Circle of Healing (48089) | selected target | config `AutoCast.Heal.AoePulse` is ON | pulse Circle of Healing (Holy; on cooldown, whatever the selected friend's health) |
+| 2 | Prayer of Healing (48072) | selected target | config `AutoCast.Heal.AoePulse` is ON | pulse Prayer of Healing (on cooldown / mana, whatever the selected friend's health) |
+| 3 | Power Word: Shield (48066) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%)<br>Weakened Soul (6788) (from anyone) on the target missing or under 0.5s | Power Word: Shield (not while Weakened Soul) |
 | 4 | Penance (53007) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%) | Penance on a friend heals (Discipline) |
 | 5 | Flash Heal (48071) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.EmergencyPct` (default 40%) | Flash Heal: fast save |
 | 6 | Greater Heal (48063) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%) | Greater Heal: big efficient heal |
-| 7 | Prayer Of Mending (48113) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%) | Prayer of Mending (own cooldown) |
+| 7 | Prayer of Mending (48113) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%) | Prayer of Mending (own cooldown) |
 | 8 | Renew (48068) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%)<br>your Renew (48068) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Renew |
 | 9 | Flash Heal (48071) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%) | Flash Heal: small top-up |
 
@@ -45,7 +45,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
-| 2 | Sw Pain (48125) | selected target | your Sw Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
+| 2 | Shadow Word: Pain (48125) | selected target | your Shadow Word: Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
 | 3 | Vampiric Touch (48160) | selected target | your Vampiric Touch (48160) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Vampiric Touch (refreshed before it drops, allowing for its cast time) |
 | 4 | Devouring Plague (48300) | selected target | your Devouring Plague (48300) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Devouring Plague |
 | 5 | Mind Blast (48127) | selected target | always (if the spell is ready and castable) | Mind Blast |

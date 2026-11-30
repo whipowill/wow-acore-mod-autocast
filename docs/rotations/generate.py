@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Writes one markdown file per class in this folder from src/Profiles.cpp, so the documented priorities can never drift from the code.
+"""Writes one markdown file per class in this folder from the rotation JSON files (rotations/*.json), so the documented priorities can never drift
+from what the server really does.
 
     python3 docs/rotations/generate.py          (run from the module folder; rewrites docs/rotations/*.md)
 
-It reads the C++ source as text (no compiler needed): the spell constants, the named action lists (feral druid) and every
-P.push_back({ CLASS_X, tree, "name", melee, <hostile actions>, <friendly actions> }) profile.
+Run `python3 rotations/validate.py` first: this script assumes the files are valid.
 """
+import json
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "..", "src", "Profiles.cpp")
-text = open(SRC, encoding="utf-8").read()
+ROT = os.path.join(HERE, "..", "..", "rotations")
 
 CLASS_FILES = {
     "WARRIOR": "warrior", "PALADIN": "paladin", "HUNTER": "hunter", "ROGUE": "rogue", "PRIEST": "priest",
@@ -26,212 +25,123 @@ TREE_NAMES = {
     "DRUID": ["Balance", "Feral Combat", "Restoration"],
 }
 
-# ------------------------------------------------------------------ helpers
-def strip_comments(s):
-    """remove // comments (not inside strings); keep /*[mem]*/ style tags out of the way of the parser"""
-    out = []
-    for line in s.split("\n"):
-        in_str = False
-        i = 0
-        while i < len(line):
-            c = line[i]
-            if c == '"' and (i == 0 or line[i - 1] != "\\"):
-                in_str = not in_str
-            elif not in_str and line.startswith("//", i):
-                line = line[:i]
-                break
-            i += 1
-        out.append(line)
-    return "\n".join(out)
+# ------------------------------------------------------------------ spell names (from the "spells" list and the rules of the JSON files)
+NAMES = {}
 
-def match_close(s, i, open_c, close_c):
-    """index of the bracket closing the one at s[i] (string aware)"""
-    depth = 0
-    in_str = False
-    while i < len(s):
-        c = s[i]
-        if c == '"' and s[i - 1] != "\\":
-            in_str = not in_str
-        elif not in_str:
-            if c == open_c:
-                depth += 1
-            elif c == close_c:
-                depth -= 1
-                if depth == 0:
-                    return i
-        i += 1
-    raise ValueError("unbalanced")
+def pretty(spell_id):
+    return NAMES.get(spell_id, str(spell_id))
 
-def split_top(s):
-    """split on commas that are not inside (), {} or strings"""
-    parts, depth, cur, in_str = [], 0, [], False
-    for i, c in enumerate(s):
-        if c == '"' and (i == 0 or s[i - 1] != "\\"):
-            in_str = not in_str
-        if not in_str:
-            if c in "({":
-                depth += 1
-            elif c in ")}":
-                depth -= 1
-            elif c == "," and depth == 0:
-                parts.append("".join(cur).strip())
-                cur = []
-                continue
-        cur.append(c)
-    tail = "".join(cur).strip()
-    if tail:
-        parts.append(tail)
-    return parts
-
-src = strip_comments(text)
-
-# ------------------------------------------------------------------ spell constants (value + whether the source marks them as unverified)
-consts = {}
-for m in re.finditer(r"constexpr uint32\s+(.*?);", text, re.S):
-    body = m.group(1)
-    for cm in re.finditer(r"([A-Z][A-Z0-9_]*)\s*=\s*(\d+)\s*(/\*(.*?)\*/)?", body):
-        consts[cm.group(1)] = (int(cm.group(2)), (cm.group(4) or "").strip())
-
-def pretty(name):
-    base = name.split("_", 1)[1] if "_" in name else name
-    return " ".join(w.capitalize() for w in base.split("_"))
-
-def spell(name):
-    if name in consts:
-        v, tag = consts[name]
-        unv = " ⚠ unverified" if ("mem" in tag) else ""
-        return f"{pretty(name)} ({v}){unv}"
-    return name
+def spell(spell_id):
+    return f"{pretty(spell_id)} ({spell_id})"
 
 # ------------------------------------------------------------------ conditions in words
 CFG_FLAGS = {
-    "CF_DRUID_AUTOSHIFT": "config `AutoCast.Druid.AutoShift`", "CF_DRUID_PREFER_BEAR": "config `AutoCast.Druid.PreferBear`",
-    "CF_DRUID_BEARWEAVE": "config `AutoCast.Druid.Bearweave`", "CF_DRUID_PREDATORY_HEAL": "config `AutoCast.Druid.PredatoryHeal`",
-    "CF_HEAL_AOE_PULSE": "config `AutoCast.Heal.AoePulse`", "CF_HEAL_SINGLE": "config `AutoCast.Heal.SingleTarget`",
+    "DRUID_AUTOSHIFT": "config `AutoCast.Druid.AutoShift`", "DRUID_PREFER_BEAR": "config `AutoCast.Druid.PreferBear`",
+    "DRUID_BEARWEAVE": "config `AutoCast.Druid.Bearweave`", "DRUID_PREDATORY_HEAL": "config `AutoCast.Druid.PredatoryHeal`",
+    "HEAL_AOE_PULSE": "config `AutoCast.Heal.AoePulse`", "HEAL_SINGLE": "config `AutoCast.Heal.SingleTarget`",
+    "DRUID_SNARESHIFT": "config `AutoCast.Druid.SnareShift`",
 }
 CFG_NUMS = {
-    "CN_BEAR_ENTER_ENERGY": "`AutoCast.Druid.Bearweave.EnterEnergy`", "CN_BEAR_LEAVE_RAGE": "`AutoCast.Druid.Bearweave.LeaveRage`",
-    "CN_FORM_MIN_MS": "`AutoCast.Druid.Bearweave.MinFormMs`", "CN_PRED_HEAL_BELOW_PCT": "`AutoCast.Druid.PredatoryHeal.BelowPct`",
-    "CN_AOE_MIN_ENEMIES": "`AutoCast.Aoe.MinEnemies`", "CN_DK_DEF_PCT": "`AutoCast.Defensive.DeathKnightBelowPct` (default 50)", "CN_BARKSKIN_PCT": "`AutoCast.Defensive.BarkskinBelowPct` (default 65)", "CN_SHAMAN_RAGE_HP_PCT": "`AutoCast.Defensive.ShamanisticRageHpBelowPct` (default 50)", "CN_SHAMAN_RAGE_MANA_PCT": "`AutoCast.Defensive.ShamanisticRageManaBelowPct` (default 20)", "CN_HEAL_EMERGENCY_PCT": "`AutoCast.Heal.EmergencyPct`", "CN_HEAL_BIG_PCT": "`AutoCast.Heal.BigPct`", "CN_HEAL_TOPUP_PCT": "`AutoCast.Heal.TopUpPct`",
+    "BEAR_ENTER_ENERGY": "`AutoCast.Druid.Bearweave.EnterEnergy`", "BEAR_LEAVE_RAGE": "`AutoCast.Druid.Bearweave.LeaveRage`",
+    "FORM_MIN_MS": "`AutoCast.Druid.Bearweave.MinFormMs`", "PRED_HEAL_BELOW_PCT": "`AutoCast.Druid.PredatoryHeal.BelowPct`",
+    "AOE_MIN_ENEMIES": "`AutoCast.Aoe.MinEnemies`", "DK_DEF_PCT": "`AutoCast.Defensive.DeathKnightBelowPct` (default 50)", "BARKSKIN_PCT": "`AutoCast.Defensive.BarkskinBelowPct` (default 65)",
+    "SHAMAN_RAGE_HP_PCT": "`AutoCast.Defensive.ShamanisticRageHpBelowPct` (default 50)", "SHAMAN_RAGE_MANA_PCT": "`AutoCast.Defensive.ShamanisticRageManaBelowPct` (default 20)",
+    "HEAL_EMERGENCY_PCT": "`AutoCast.Heal.EmergencyPct`", "HEAL_BIG_PCT": "`AutoCast.Heal.BigPct`", "HEAL_TOPUP_PCT": "`AutoCast.Heal.TopUpPct`",
+}
+# conditions that read a config number get a fixed wording (same text the docs always had)
+CFG_PHRASES = {
+    ("TargetHpBelowPct", "HEAL_EMERGENCY_PCT"): "target health below `AutoCast.Heal.EmergencyPct` (default 40%)",
+    ("TargetHpBelowPct", "HEAL_BIG_PCT"): "target health below `AutoCast.Heal.BigPct` (default 70%)",
+    ("TargetHpBelowPct", "HEAL_TOPUP_PCT"): "target health below `AutoCast.Heal.TopUpPct` (default 90%)",
+    ("PowerAtLeast", "RAGE_DUMP"): "rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved",
+    ("PowerAtLeast", "RAGE_DUMP_BEAR"): "rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)",
+    ("PowerBelow", "RAGE_STARVED"): "rage below `AutoCast.Rage.StarvedBelow` (default 15)",
 }
 
 def secs(ms):
     return f"{int(ms) / 1000:g}s"
 
-def cond_text(call):
-    call = call.strip()
-    bands = {"emergency": "target health below `AutoCast.Heal.EmergencyPct` (default 40%)", "big": "target health below `AutoCast.Heal.BigPct` (default 70%)",
-             "topUp": "target health below `AutoCast.Heal.TopUpPct` (default 90%)",
-             "rageDump": "rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved", "rageDumpBear": "rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)",
-             "rageStarved": "rage below `AutoCast.Rage.StarvedBelow` (default 15)",
-             "noQueued": "no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting"}
-    if call in bands:
-        return bands[call]
-    m = re.match(r"(on|off)\((\w+)\)$", call)
-    if m:
-        word = "is ON" if m.group(1) == "on" else "is OFF"
-        return f"{CFG_FLAGS.get(m.group(2), m.group(2))} {word}"
-    m = re.match(r"(cond|cfgc)\(C::(\w+)\s*(?:,\s*(.*))?\)$", call, re.S)
-    if not m:
-        return call
-    kind, t, rest = m.group(1), m.group(2), m.group(3)
-    args = [a.strip() for a in split_top(rest)] if rest else []
-    if kind == "cfgc":
-        v = CFG_NUMS.get(args[0], args[0])
-        idv = ""
+def cond_text(c):
+    """c: a normalised condition dict {type, id, v, cfg, flag} -> the words shown in the "Only when" column"""
+    t = c["type"]
+    if t in ("ConfigOn", "ConfigOff"):
+        word = "is ON" if t == "ConfigOn" else "is OFF"
+        return f"{CFG_FLAGS.get(c['flag'], c['flag'])} {word}"
+    if t == "NoMeleeSpellQueued":
+        return "no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting"
+    if c["cfg"]:
+        if (t, c["cfg"]) in CFG_PHRASES:
+            return CFG_PHRASES[(t, c["cfg"])]
+        v = CFG_NUMS.get(c["cfg"], c["cfg"])
     else:
-        idv = args[0] if args else "0"
-        v = args[1] if len(args) > 1 else "0"
-    aura = spell(idv) if idv not in ("0", "") else ""
+        v = str(c["v"])
+    ms = (lambda x: secs(x) if x.lstrip("-").isdigit() else x)
+    aura = spell(c["id"]) if c["id"] else ""
     table = {
         "TargetHpBelowPct": f"target health below {v}%", "TargetHpAtLeastPct": f"target health at least {v}%", "SelfHpBelowPct": f"your health below {v}%",
         "PowerAtLeast": f"rage/energy/mana at least {v}", "PowerBelow": f"rage/energy/mana below {v}",
         "PowerPctAtLeast": f"power at least {v}%", "PowerPctBelow": f"power below {v}%",
         "SelfAuraMissing": f"you do NOT have {aura}", "SelfAuraPresent": f"you have {aura}",
         "SelfAuraStacksAtLeast": f"{aura} on you at {v}+ stacks", "SelfAuraStacksBelow": f"{aura} on you below {v} stacks",
-        "SelfAuraRemainingBelowMs": f"{aura} on you missing or under {secs(v) if v.lstrip('-').isdigit() else v}",
-        "SelfAuraRemainingAtLeastMs": f"{aura} on you with at least {secs(v) if v.lstrip('-').isdigit() else v} left",
+        "SelfAuraRemainingBelowMs": f"{aura} on you missing or under {ms(v)}",
+        "SelfAuraRemainingAtLeastMs": f"{aura} on you with at least {ms(v)} left",
         "TargetAuraMissingMine": f"your {aura} is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time)",
-        "TargetAuraRemainingBelowMs": f"your {aura} on the target missing or under {secs(v) if v.lstrip('-').isdigit() else v}",
-        "TargetAuraRemainingAtLeastMineMs": f"your {aura} on the target with at least {secs(v) if v.lstrip('-').isdigit() else v} left",
-        "TargetAuraRemainingBelowAnyMs": f"{aura} (from anyone) on the target missing or under {secs(v) if v.lstrip('-').isdigit() else v}",
+        "TargetAuraRemainingBelowMs": f"your {aura} on the target missing or under {ms(v)}",
+        "TargetAuraRemainingAtLeastMineMs": f"your {aura} on the target with at least {ms(v)} left",
+        "TargetAuraRemainingBelowAnyMs": f"{aura} (from anyone) on the target missing or under {ms(v)}",
         "TargetAuraStacksAtLeastMine": f"your {aura} on the target at {v}+ stacks", "TargetAuraStacksBelowMine": f"your {aura} on the target below {v} stacks",
         "ComboPointsAtLeast": f"{v}+ combo points", "ComboPointsBelow": f"fewer than {v} combo points",
-        "EnemiesNearTargetBelow": f"fewer than {v} enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)", "EnemiesNearTargetAtLeast": f"at least {v} enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)",
+        "EnemiesNearTargetBelow": f"fewer than {v} enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)",
+        "EnemiesNearTargetAtLeast": f"at least {v} enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)",
         "InCatForm": "in Cat Form", "InBearForm": "in Bear Form", "NoForm": "in no form",
         "FormHeldAtLeastMs": f"current form held at least {v}", "EnergyAtMost": f"energy at most {v}", "RageAtMost": f"rage at most {v}",
         "AutoShotIdle": "Auto Shot is not repeating",
         "TargetCasting": "the target is casting a spell right now", "InMeleeRange": "the target is within melee reach", "OutOfMeleeRange": "the target is NOT within melee reach",
-        "NoMeleeSpellQueued": "no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting",
+        "ManaPctAtLeast": f"mana at least {v}%",
         "SpellKnown": f"you have learned {aura}", "SpellUnknown": f"you have NOT learned {aura}",
     }
-    out = table.get(t, f"{t}({', '.join(args)})")
+    return table.get(t, f"{t}({c['id']}, {v})")
+
+# ------------------------------------------------------------------ the JSON files -> profiles
+def norm_cond(c):
+    if isinstance(c, str):
+        c = {"if": c}
+    return {"type": c["if"], "id": c.get("id", 0), "v": c.get("value", 0), "cfg": c.get("config"), "flag": c.get("flag")}
+
+def expand(rows, gate=()):
+    """rules and groups -> flat list of action dicts (a group's conditions go in front of the conditions of each rule in it)"""
+    out = []
+    for r in rows:
+        if "rows" in r:
+            out += expand(r["rows"], gate + tuple(norm_cond(c) for c in r.get("when", [])))
+            continue
+        if r.get("name"):
+            NAMES.setdefault(r["spell"], r["name"])
+        conds = list(gate) + [norm_cond(c) for c in r.get("when", [])]
+        out.append({"spell": r["spell"], "aim": "Self" if r.get("aim", "target") == "self" else "Victim", "conds": conds,
+                    "note": r.get("note", ""), "unshift": bool(r.get("unshift", False))})
     return out
 
-# ------------------------------------------------------------------ actions
-ACTION_RE = re.compile(r"\{\s*([A-Z][A-Z0-9_]*)\s*,\s*Aim::(\w+)\s*,\s*\{")
+def load_profiles():
+    files = []
+    for cls, f in CLASS_FILES.items():
+        data = json.load(open(os.path.join(ROT, f + ".json"), encoding="utf-8"))
+        for k, v in data.get("spells", {}).items():
+            NAMES[int(k)] = v
+        files.append((cls, data))
+    profs = []
+    for cls, data in files:
+        for p in data["profiles"]:
+            profs.append({"cls": cls, "tree": p["key"], "name": p["name"], "melee": bool(p.get("meleeAutoAttack", False)),
+                          "hostile": expand(p["rotation"]), "friendly": expand(p.get("friendly", []))})
+    # texts are made after ALL names are known (an aura id can be named in another profile)
+    for p in profs:
+        for l in (p["hostile"], p["friendly"]):
+            for a in l:
+                a["conds"] = [cond_text(c) for c in a["conds"]]
+    return profs
 
-def parse_actions(region, gate=None):
-    """-> list of dicts, in source order, for every action entry in `region` (a source substring)"""
-    acts = []
-    for m in ACTION_RE.finditer(region):
-        cs = m.end() - 1
-        ce = match_close(region, cs, "{", "}")
-        conds_src = region[cs + 1:ce]
-        rest = region[ce + 1:]
-        nm = re.match(r"\s*,\s*\"((?:[^\"\\]|\\.)*)\"\s*(,\s*true)?", rest)
-        note = nm.group(1) if nm else ""
-        unshift = bool(nm and nm.group(2))
-        conds = [cond_text(c) for c in split_top(conds_src) if c.strip()]
-        if gate:
-            conds = [cond_text(gate)] + conds
-        acts.append({"spell": m.group(1), "aim": m.group(2), "conds": conds, "note": note, "unshift": unshift, "pos": m.start()})
-    return acts
-
-# named lists:  Acts NAME = [gate(cond(...),] { ... } [)];
-named = {}
-for m in re.finditer(r"Acts\s+(\w+)\s*=\s*", src):
-    start = m.end()
-    gate = None
-    rest = src[start:]
-    gm = re.match(r"gate\(", rest)
-    if gm:
-        close = match_close(src, start + 3, "(", ")")
-        inner = src[start + 5:close]
-        parts = split_top(inner)
-        gate = parts[0]
-        region = ",".join(parts[1:])
-    else:
-        brace = src.index("{", start)
-        close = match_close(src, brace, "{", "}")
-        region = src[brace:close + 1]
-    named[m.group(1)] = parse_actions(region, gate)
-
-def list_from_arg(arg):
-    """an argument of P.push_back: literal { ... }, join({ a, { ... }, b }) or a name -> ordered actions"""
-    items = []
-    for a in parse_actions(arg):
-        items.append((a["pos"], [a]))
-    for name, acts in named.items():
-        for m in re.finditer(r"(?<![\w:])" + re.escape(name) + r"(?![\w(])", arg):
-            items.append((m.start(), acts))
-    items.sort(key=lambda t: t[0])
-    flat = []
-    for _, acts in items:
-        flat.extend(acts)
-    return flat
-
-profiles = []
-for m in re.finditer(r"P\.push_back\(\{", src):
-    open_i = m.end() - 1
-    close_i = match_close(src, open_i, "{", "}")
-    args = split_top(src[open_i + 1:close_i])
-    cm = re.match(r"CLASS_(\w+)", args[0])
-    profiles.append({
-        "cls": cm.group(1), "tree": int(args[1]), "name": args[2].strip('"'), "melee": args[3] == "true",
-        "hostile": list_from_arg(args[4]) if len(args) > 4 else [],
-        "friendly": list_from_arg(args[5]) if len(args) > 5 else [],
-    })
+profiles = load_profiles()
 
 
 # ------------------------------------------------------------------ big cooldowns: DOCUMENTATION ONLY
@@ -459,7 +369,7 @@ def write_class(cls):
     title = CLASS_TITLES[cls]
     notes = CLASS_NOTES.get(cls, [])
     out = [f"# {title}: rotation priorities", "",
-           "*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*", "", HEADER_TXT] + notes
+           "*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*", "", HEADER_TXT] + notes
     for p in ps:
         out += [f"## {p['name']}", ""]
         if p["melee"]:

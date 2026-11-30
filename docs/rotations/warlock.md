@@ -1,6 +1,6 @@
 # Warlock: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 

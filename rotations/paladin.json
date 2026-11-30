@@ -1,0 +1,52 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "PALADIN",
+  "spells": {
+    "53563": "Beacon of Light",
+    "48819": "Consecration",
+    "35395": "Crusader Strike",
+    "53385": "Divine Storm",
+    "48801": "Exorcism",
+    "48785": "Flash of Light",
+    "10308": "Hammer of Justice",
+    "48806": "Hammer of Wrath",
+    "53595": "Hammer of the Righteous",
+    "48782": "Holy Light",
+    "48952": "Holy Shield",
+    "48825": "Holy Shock",
+    "53408": "Judgement of Wisdom",
+    "48788": "Lay on Hands",
+    "61411": "Shield of Righteousness",
+    "53489": "The Art of War",
+    "59578": "The Art of War"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Paladin / any spec",
+      "meleeAutoAttack": true,
+      "rotation": [
+        {"spell": 10308, "name": "Hammer of Justice", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Hammer of Justice (60 s cooldown): stuns a target that is casting a spell"},
+        {"spell": 48952, "name": "Holy Shield", "aim": "self", "note": "Holy Shield (Protection)"},
+        {"spell": 61411, "name": "Shield of Righteousness", "aim": "target", "note": "Shield of Righteousness (needs a shield)"},
+        {"spell": 53595, "name": "Hammer of the Righteous", "aim": "target", "note": "Hammer of the Righteous (Protection)"},
+        {"spell": 48806, "name": "Hammer of Wrath", "aim": "target", "note": "Hammer of Wrath (core limits it to <20% hp)"},
+        {"spell": 53408, "name": "Judgement of Wisdom", "aim": "target", "note": "Judgement (needs a seal up)"},
+        {"spell": 35395, "name": "Crusader Strike", "aim": "target", "note": "Crusader Strike (Retribution)"},
+        {"spell": 53385, "name": "Divine Storm", "aim": "target", "note": "Divine Storm (Retribution)"},
+        {"spell": 48801, "name": "Exorcism", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 53489, "name": "The Art of War"}], "note": "Exorcism on an Art of War proc (talent rank 1)"},
+        {"spell": 48801, "name": "Exorcism", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 59578, "name": "The Art of War"}], "note": "Exorcism on an Art of War proc (talent rank 2)"},
+        {"spell": 48825, "name": "Holy Shock", "aim": "target", "note": "Holy Shock (damages an enemy; Holy)"},
+        {"spell": 48819, "name": "Consecration", "aim": "self", "note": "Consecration"}
+      ],
+      "friendly": [
+        {"spell": 48788, "name": "Lay on Hands", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "value": 15}], "note": "Lay on Hands: last resort (the core refuses it under Forbearance)"},
+        {"spell": 48825, "name": "Holy Shock", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Holy Shock: instant heal (own cooldown)"},
+        {"spell": 48785, "name": "Flash of Light", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_EMERGENCY_PCT"}], "note": "Flash of Light: fast save"},
+        {"spell": 48782, "name": "Holy Light", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Holy Light: big heal"},
+        {"spell": 53563, "name": "Beacon of Light", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraMissingMine", "id": 53563, "name": "Beacon of Light"}], "note": "Beacon of Light on the one you are healing"},
+        {"spell": 48785, "name": "Flash of Light", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}], "note": "Flash of Light: small top-up"}
+      ]
+    }
+  ]
+}

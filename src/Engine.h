@@ -195,7 +195,7 @@ namespace AutoCast
         uint8    fishDbg = 0;       // last fishing step that was written to the log (AutoCast.Debug), so each step is logged once
     };
 
-    // profiles (Profiles.cpp)
+    // profiles (Profiles.cpp loads them from rotations/*.json when the server starts)
     Profile const* FindProfile(uint8 classId, uint8 tree);
     uint8 DetectTree(Player* player);                 // 0..2, or 255 when no talents are spent
 

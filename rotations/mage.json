@@ -1,0 +1,63 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "MAGE",
+  "spells": {
+    "36032": "Arcane Blast",
+    "42897": "Arcane Blast",
+    "42846": "Arcane Missiles",
+    "2139": "Counterspell",
+    "44572": "Deep Freeze",
+    "44544": "Fingers of Frost",
+    "42873": "Fire Blast",
+    "42833": "Fireball",
+    "57761": "Fireball!",
+    "42842": "Frostbolt",
+    "47610": "Frostfire Bolt",
+    "48108": "Hot Streak",
+    "11095": "Improved Scorch",
+    "22959": "Improved Scorch",
+    "55360": "Living Bomb",
+    "44401": "Missile Barrage",
+    "42891": "Pyroblast",
+    "42859": "Scorch"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Mage / Arcane tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 2139, "name": "Counterspell", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Counterspell (24 s cooldown): interrupts a target that is casting"},
+        {"spell": 42897, "name": "Arcane Blast", "aim": "target", "when": [{"if": "SelfAuraStacksBelow", "id": 36032, "name": "Arcane Blast", "value": 4}], "note": "build Arcane Blast stacks"},
+        {"spell": 42846, "name": "Arcane Missiles", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 44401, "name": "Missile Barrage"}], "note": "Missiles on Missile Barrage"},
+        {"spell": 42897, "name": "Arcane Blast", "aim": "target", "when": [{"if": "PowerPctAtLeast", "value": 26}], "note": "Arcane Blast while mana lasts"},
+        {"spell": 42846, "name": "Arcane Missiles", "aim": "target", "note": "Missiles when low on mana"}
+      ]
+    },
+    {
+      "key": 1,
+      "name": "Mage / Fire tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 2139, "name": "Counterspell", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Counterspell (24 s cooldown): interrupts a target that is casting"},
+        {"spell": 42891, "name": "Pyroblast", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 48108, "name": "Hot Streak"}], "note": "Pyroblast on Hot Streak"},
+        {"spell": 42859, "name": "Scorch", "aim": "target", "when": [{"if": "SpellKnown", "id": 11095, "name": "Improved Scorch"}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 22959, "name": "Improved Scorch", "value": 5000}], "note": "Scorch: Improved Scorch debuff missing or about to run out (only with the talent)"},
+        {"spell": 42859, "name": "Scorch", "aim": "target", "when": [{"if": "SpellKnown", "id": 11095, "name": "Improved Scorch"}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 22959, "name": "Improved Scorch", "value": 1}, {"if": "TargetAuraStacksBelowMine", "id": 22959, "name": "Improved Scorch", "value": 5}], "note": "Scorch: build my Improved Scorch to 5 stacks (only with the talent)"},
+        {"spell": 55360, "name": "Living Bomb", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 55360, "name": "Living Bomb"}], "note": "Living Bomb"},
+        {"spell": 42873, "name": "Fire Blast", "aim": "target", "note": "Fire Blast (8 s cooldown, instant) whenever it is ready"},
+        {"spell": 42833, "name": "Fireball", "aim": "target", "note": "Fireball"}
+      ]
+    },
+    {
+      "key": 2,
+      "name": "Mage / Frost tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 2139, "name": "Counterspell", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Counterspell (24 s cooldown): interrupts a target that is casting"},
+        {"spell": 44572, "name": "Deep Freeze", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 44544, "name": "Fingers of Frost"}], "note": "Deep Freeze on Fingers of Frost"},
+        {"spell": 47610, "name": "Frostfire Bolt", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 57761, "name": "Fireball!"}], "note": "Frostfire Bolt on Brain Freeze"},
+        {"spell": 42842, "name": "Frostbolt", "aim": "target", "note": "Frostbolt"}
+      ]
+    }
+  ]
+}

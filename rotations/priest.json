@@ -1,0 +1,62 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "PRIEST",
+  "spells": {
+    "48089": "Circle of Healing",
+    "48300": "Devouring Plague",
+    "48071": "Flash Heal",
+    "48063": "Greater Heal",
+    "48135": "Holy Fire",
+    "48127": "Mind Blast",
+    "48156": "Mind Flay",
+    "53007": "Penance",
+    "48066": "Power Word: Shield",
+    "48072": "Prayer of Healing",
+    "48113": "Prayer of Mending",
+    "48068": "Renew",
+    "48125": "Shadow Word: Pain",
+    "15487": "Silence",
+    "48123": "Smite",
+    "48160": "Vampiric Touch",
+    "6788": "Weakened Soul"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Priest / no form (damage on enemies, heals on friends)",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 15487, "name": "Silence", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting"},
+        {"spell": 48125, "name": "Shadow Word: Pain", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48125, "name": "Shadow Word: Pain"}], "note": "Shadow Word: Pain"},
+        {"spell": 48135, "name": "Holy Fire", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48135, "name": "Holy Fire"}], "note": "Holy Fire"},
+        {"spell": 53007, "name": "Penance", "aim": "target", "note": "Penance (Discipline)"},
+        {"spell": 48127, "name": "Mind Blast", "aim": "target", "note": "Mind Blast"},
+        {"spell": 48123, "name": "Smite", "aim": "target", "note": "Smite filler"}
+      ],
+      "friendly": [
+        {"spell": 48089, "name": "Circle of Healing", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_AOE_PULSE"}], "note": "pulse Circle of Healing (Holy; on cooldown, whatever the selected friend's health)"},
+        {"spell": 48072, "name": "Prayer of Healing", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_AOE_PULSE"}], "note": "pulse Prayer of Healing (on cooldown / mana, whatever the selected friend's health)"},
+        {"spell": 48066, "name": "Power Word: Shield", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 6788, "name": "Weakened Soul", "value": 500}], "note": "Power Word: Shield (not while Weakened Soul)"},
+        {"spell": 53007, "name": "Penance", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Penance on a friend heals (Discipline)"},
+        {"spell": 48071, "name": "Flash Heal", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_EMERGENCY_PCT"}], "note": "Flash Heal: fast save"},
+        {"spell": 48063, "name": "Greater Heal", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Greater Heal: big efficient heal"},
+        {"spell": 48113, "name": "Prayer of Mending", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}], "note": "Prayer of Mending (own cooldown)"},
+        {"spell": 48068, "name": "Renew", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraMissingMine", "id": 48068, "name": "Renew"}], "note": "Renew"},
+        {"spell": 48071, "name": "Flash Heal", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}], "note": "Flash Heal: small top-up"}
+      ]
+    },
+    {
+      "key": 2,
+      "name": "Priest / Shadowform",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 15487, "name": "Silence", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting"},
+        {"spell": 48125, "name": "Shadow Word: Pain", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48125, "name": "Shadow Word: Pain"}], "note": "Shadow Word: Pain"},
+        {"spell": 48160, "name": "Vampiric Touch", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48160, "name": "Vampiric Touch"}], "note": "Vampiric Touch (refreshed before it drops, allowing for its cast time)"},
+        {"spell": 48300, "name": "Devouring Plague", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48300, "name": "Devouring Plague"}], "note": "Devouring Plague"},
+        {"spell": 48127, "name": "Mind Blast", "aim": "target", "note": "Mind Blast"},
+        {"spell": 48156, "name": "Mind Flay", "aim": "target", "note": "Mind Flay"}
+      ]
+    }
+  ]
+}

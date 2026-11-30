@@ -1,6 +1,6 @@
 # Warrior: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -27,8 +27,8 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |
 | 6 | Battle Shout (47436) | yourself | Battle Shout (47436) on you missing or under 3s | keep Battle Shout up |
 | 7 | Sweeping Strikes (12328) | yourself | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | Sweeping Strikes (30 s cooldown) when 2 or more enemies are in front of you |
-| 8 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
-| 9 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
+| 8 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
+| 9 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
 | 10 | Overpower (7384) | selected target | always (if the spell is ready and castable) | Overpower (reactive: only right after the target dodged) |
 | 11 | Execute (47471) | selected target | you have Sudden Death (52437) | Execute on a Sudden Death proc (works above 20% health) |
 | 12 | Rend (47465) | selected target | your Rend (47465) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | keep Rend up |
@@ -51,11 +51,11 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 3 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
 | 4 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready |
 | 5 | Battle Shout (47436) | yourself | Battle Shout (47436) on you missing or under 3s | keep Battle Shout up |
-| 6 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
-| 7 | Sunder Armor (47467) | selected target | your Sunder Armor Debuff (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
+| 6 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
+| 7 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
 | 8 | Bloodthirst (23881) | selected target | always (if the spell is ready and castable) | Bloodthirst |
 | 9 | Whirlwind (1680) | selected target | always (if the spell is ready and castable) | Whirlwind |
-| 10 | Slam (47475) | selected target | you have Bloodsurge (46916) | Slam on a Bloodsurge proc **(BLOCKED by default: AutoCast.Blocklist)** |
+| 10 | Slam (47475) | selected target | you have Slam! (46916) | Slam on a Bloodsurge proc **(BLOCKED by default: AutoCast.Blocklist)** |
 | 11 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
 | 12 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage |
 | 13 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: only with a ton of rage |
@@ -76,12 +76,12 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 6 | Revenge (57823) | selected target | always (if the spell is ready and castable) | Revenge (reactive: only right after you dodged / parried / blocked) |
 | 7 | Shield Slam (47488) | selected target | always (if the spell is ready and castable) | Shield Slam |
 | 8 | Thunder Clap (47502) | selected target | your Thunder Clap (47502) on the target missing or under 2s | keep Thunder Clap up |
-| 9 | Demo Shout (25203) | selected target | Demo Shout Debuff (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
+| 9 | Demoralizing Shout (25203) | selected target | Demoralizing Shout (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
 | 10 | Commanding Shout (47440) | yourself | Commanding Shout (47440) on you missing or under 3s | keep Commanding Shout up |
 | 11 | Shield Block (2565) | yourself | always (if the spell is ready and castable) | Shield Block on its 60 s cooldown (more blocks: Revenge and block damage) |
 | 12 | Heroic Throw (57755) | selected target | the target is NOT within melee reach | Heroic Throw (60 s cooldown) at a target out of melee reach |
 | 13 | Devastate (47498) | selected target | always (if the spell is ready and castable) | Devastate (talent: also builds Sunder Armor) |
-| 14 | Sunder Armor (47467) | selected target | you have NOT learned Devastate (47498)<br>your Sunder Armor Debuff (58567) on the target below 5 stacks | Sunder Armor to 5 stacks (only without Devastate) |
+| 14 | Sunder Armor (47467) | selected target | you have NOT learned Devastate (47498)<br>your Sunder Armor (58567) on the target below 5 stacks | Sunder Armor to 5 stacks (only without Devastate) |
 | 15 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, threat dump, only with a ton of rage |
 | 16 | Heroic Strike (47450) | selected target | rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Heroic Strike: threat dump, only with a ton of rage |
 

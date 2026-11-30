@@ -1,6 +1,6 @@
 # Rogue: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -19,11 +19,11 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Slice And Dice (6774) | yourself | 1+ combo points<br>Slice And Dice (6774) on you missing or under 1s | keep Slice and Dice up |
+| 1 | Slice and Dice (6774) | yourself | 1+ combo points<br>Slice and Dice (6774) on you missing or under 1s | keep Slice and Dice up |
 | 2 | Envenom (57993) | selected target | 4+ combo points<br>you do NOT have Envenom (57993) | Envenom, buff down (Assassination) |
 | 3 | Envenom (57993) | selected target | 4+ combo points<br>rage/energy/mana at least 85 | Envenom, energy capped (Assassination) |
-| 4 | Rupture (48672) | selected target | 5+ combo points<br>your Rupture (48672) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time)<br>Slice And Dice (6774) on you with at least 4s left | keep Rupture up at 5 points |
-| 5 | Eviscerate (48668) | selected target | 5+ combo points<br>Slice And Dice (6774) on you with at least 4s left | Eviscerate at 5 points |
+| 4 | Rupture (48672) | selected target | 5+ combo points<br>your Rupture (48672) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time)<br>Slice and Dice (6774) on you with at least 4s left | keep Rupture up at 5 points |
+| 5 | Eviscerate (48668) | selected target | 5+ combo points<br>Slice and Dice (6774) on you with at least 4s left | Eviscerate at 5 points |
 | 6 | Mutilate (48666) | selected target | fewer than 4 combo points | Mutilate (Assassination, two daggers) |
 | 7 | Backstab (48657) | selected target | fewer than 5 combo points | Backstab (dagger, from behind) |
 | 8 | Hemorrhage (48660) | selected target | fewer than 5 combo points | Hemorrhage (Subtlety, from the front) |

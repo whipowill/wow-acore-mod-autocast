@@ -1,6 +1,6 @@
 # Hunter: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -18,7 +18,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Auto Shot (75) | selected target | Auto Shot is not repeating<br>the target is NOT within melee reach | keep Auto Shot running (out of melee reach) |
-| 2 | Hunters Mark (53338) | selected target | Hunters Mark (53338) (from anyone) on the target missing or under 1.5s | keep Hunter's Mark on the target |
+| 2 | Hunter's Mark (53338) | selected target | Hunter's Mark (53338) (from anyone) on the target missing or under 1.5s | keep Hunter's Mark on the target |
 | 3 | Mongoose Bite (53339) | selected target | the target is within melee reach | Mongoose Bite (the core only allows it right after a dodge) |
 | 4 | Raptor Strike (48996) | selected target | the target is within melee reach<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Raptor Strike (next swing) |
 | 5 | Kill Shot (61006) | selected target | always (if the spell is ready and castable) | Kill Shot (core limits it to <20% hp) |
@@ -28,7 +28,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | 9 | Chimera Shot (53209) | selected target | always (if the spell is ready and castable) | Chimera Shot (Marksmanship) |
 | 10 | Silencing Shot (34490) | selected target | always (if the spell is ready and castable) | Silencing Shot (Marksmanship: the sim uses it on cooldown) |
 | 11 | Aimed Shot (49050) | selected target | always (if the spell is ready and castable) | Aimed Shot |
-| 12 | Multi Shot (49048) | selected target | always (if the spell is ready and castable) | Multi-Shot |
+| 12 | Multi-Shot (49048) | selected target | always (if the spell is ready and castable) | Multi-Shot |
 | 13 | Arcane Shot (49045) | selected target | always (if the spell is ready and castable) | Arcane Shot |
 | 14 | Steady Shot (49052) | selected target | always (if the spell is ready and castable) | Steady Shot |
 

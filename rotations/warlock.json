@@ -1,0 +1,59 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "WARLOCK",
+  "spells": {
+    "59172": "Chaos Bolt",
+    "17962": "Conflagrate",
+    "47813": "Corruption",
+    "63167": "Decimation",
+    "47855": "Drain Soul",
+    "59164": "Haunt",
+    "47811": "Immolate",
+    "47838": "Incinerate",
+    "57946": "Life Tap",
+    "71165": "Molten Core",
+    "47809": "Shadow Bolt",
+    "47825": "Soul Fire",
+    "47843": "Unstable Affliction"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Warlock / Affliction tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 57946, "name": "Life Tap", "aim": "self", "when": [{"if": "PowerPctBelow", "value": 27}], "note": "Life Tap when low on mana"},
+        {"spell": 59164, "name": "Haunt", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 59164, "name": "Haunt", "value": 3000}], "note": "Haunt"},
+        {"spell": 47813, "name": "Corruption", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47813, "name": "Corruption"}], "note": "Corruption"},
+        {"spell": 47843, "name": "Unstable Affliction", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47843, "name": "Unstable Affliction"}], "note": "Unstable Affliction"},
+        {"spell": 47855, "name": "Drain Soul", "aim": "target", "when": [{"if": "TargetHpBelowPct", "value": 25}], "note": "Drain Soul in the execute phase"},
+        {"spell": 47809, "name": "Shadow Bolt", "aim": "target", "note": "Shadow Bolt"}
+      ]
+    },
+    {
+      "key": 1,
+      "name": "Warlock / Demonology tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 57946, "name": "Life Tap", "aim": "self", "when": [{"if": "PowerPctBelow", "value": 20}], "note": "Life Tap when low on mana"},
+        {"spell": 47813, "name": "Corruption", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47813, "name": "Corruption"}], "note": "Corruption"},
+        {"spell": 47811, "name": "Immolate", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47811, "name": "Immolate"}], "note": "Immolate"},
+        {"spell": 47825, "name": "Soul Fire", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 63167, "name": "Decimation"}], "note": "Soul Fire on Decimation"},
+        {"spell": 47838, "name": "Incinerate", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 71165, "name": "Molten Core"}], "note": "Incinerate on Molten Core"},
+        {"spell": 47809, "name": "Shadow Bolt", "aim": "target", "note": "Shadow Bolt"}
+      ]
+    },
+    {
+      "key": 2,
+      "name": "Warlock / Destruction tree",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 57946, "name": "Life Tap", "aim": "self", "when": [{"if": "PowerPctBelow", "value": 20}], "note": "Life Tap when low on mana"},
+        {"spell": 47811, "name": "Immolate", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47811, "name": "Immolate"}], "note": "Immolate"},
+        {"spell": 17962, "name": "Conflagrate", "aim": "target", "note": "Conflagrate"},
+        {"spell": 59172, "name": "Chaos Bolt", "aim": "target", "note": "Chaos Bolt"},
+        {"spell": 47838, "name": "Incinerate", "aim": "target", "note": "Incinerate"}
+      ]
+    }
+  ]
+}

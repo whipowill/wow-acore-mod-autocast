@@ -1,0 +1,43 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "HUNTER",
+  "spells": {
+    "49050": "Aimed Shot",
+    "49045": "Arcane Shot",
+    "75": "Auto Shot",
+    "63672": "Black Arrow",
+    "53209": "Chimera Shot",
+    "60053": "Explosive Shot",
+    "53338": "Hunter's Mark",
+    "61006": "Kill Shot",
+    "53339": "Mongoose Bite",
+    "49048": "Multi-Shot",
+    "48996": "Raptor Strike",
+    "49001": "Serpent Sting",
+    "34490": "Silencing Shot",
+    "49052": "Steady Shot"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Hunter / any spec (melee reach and ranged)",
+      "meleeAutoAttack": false,
+      "rotation": [
+        {"spell": 75, "name": "Auto Shot", "aim": "target", "when": [{"if": "AutoShotIdle"}, {"if": "OutOfMeleeRange"}], "note": "keep Auto Shot running (out of melee reach)"},
+        {"spell": 53338, "name": "Hunter's Mark", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 53338, "name": "Hunter's Mark", "value": 1500}], "note": "keep Hunter's Mark on the target"},
+        {"spell": 53339, "name": "Mongoose Bite", "aim": "target", "when": [{"if": "InMeleeRange"}], "note": "Mongoose Bite (the core only allows it right after a dodge)"},
+        {"spell": 48996, "name": "Raptor Strike", "aim": "target", "when": [{"if": "InMeleeRange"}, {"if": "NoMeleeSpellQueued"}], "note": "Raptor Strike (next swing)"},
+        {"spell": 61006, "name": "Kill Shot", "aim": "target", "note": "Kill Shot (core limits it to <20% hp)"},
+        {"spell": 60053, "name": "Explosive Shot", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 60053, "name": "Explosive Shot"}], "note": "Explosive Shot when its DoT is down (Survival)"},
+        {"spell": 49001, "name": "Serpent Sting", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 49001, "name": "Serpent Sting"}], "note": "Serpent Sting"},
+        {"spell": 63672, "name": "Black Arrow", "aim": "target", "note": "Black Arrow (Survival)"},
+        {"spell": 53209, "name": "Chimera Shot", "aim": "target", "note": "Chimera Shot (Marksmanship)"},
+        {"spell": 34490, "name": "Silencing Shot", "aim": "target", "note": "Silencing Shot (Marksmanship: the sim uses it on cooldown)"},
+        {"spell": 49050, "name": "Aimed Shot", "aim": "target", "note": "Aimed Shot"},
+        {"spell": 49048, "name": "Multi-Shot", "aim": "target", "note": "Multi-Shot"},
+        {"spell": 49045, "name": "Arcane Shot", "aim": "target", "note": "Arcane Shot"},
+        {"spell": 49052, "name": "Steady Shot", "aim": "target", "note": "Steady Shot"}
+      ]
+    }
+  ]
+}

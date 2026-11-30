@@ -5,7 +5,7 @@
 ## Workflow
 - Never commit or push.
 - `conf/AutoCast.conf.dist` is the documented config; keep it in step with the `AC_OPT` / `NumOpt` keys in `src/`.
-- After a profile change run `python3 docs/rotations/generate.py` (from `docs/rotations`) to regenerate the per-class docs.
+- **The rotations are data, not code:** `rotations/<class>.json` (read by `src/Profiles.cpp` at server start, no compile needed; format in `rotations/README.md`). Edit those, not C++. After a change run `python3 rotations/validate.py` (must say 0 errors) and `python3 docs/rotations/generate.py` (regenerates the per-class pages in `docs/rotations/`). Adding a new `Cond` / `CfgFlag` / `CfgNum` in `Engine.h` also needs its name added to the tables at the top of `Profiles.cpp` (a `static_assert` fails the build if you forget) and to `rotations/validate.py`.
 - Edit with small scripts that assert each anchor text occurs exactly once; check brace / paren balance after editing a .cpp. Relative paths: run from this folder.
 - Changes are only known to work once compiled and played: do not claim a change works from reading the code.
 
@@ -20,6 +20,7 @@
 ## Gotchas
 - `CfgFlag` (Engine.h) numbers are stored in the characters DB (`autocast_flags.flag`): ONLY APPEND, never delete or reorder (0 AutoShift, 1 PreferBear, 2 Bearweave, 3 PredatoryHeal, 4 AoePulse, 5 SingleTarget, 6 SnareShift, 7-10 AutoLoot master / grey / trade / all). The `FLAGS` table in Engine.cpp must match entry for entry; same for `CfgNum` and the `NUMS` table.
 - `AC_OPT(T, "key", def)` is a lambda with a static: the key must be a literal. For a runtime key use `sConfigMgr->GetOption<T>(key, def)`.
+- Decided against a `.retarget` chat command (2026-11-28, owner: a design mistake): it would run through Warden, so it cannot be instant, and a client macro does the same job faster. Do not add it back.
 - Retarget.cpp has TWO parts: a server-side `p->Attack()` swing start (250 ms, needs no Warden) and the Warden Lua pick (only alive + in combat + no target / dead enemy). See `docs/DESIGN.md` §5e. `AutoCast.Retarget.Enable` is the master switch for both.
 - Healing is mostly OFF by default: `AutoCast.Heal.SingleTarget = 0` and `Druid.PredatoryHeal = 0`; only `Heal.AoePulse = 1` is on. The README must not say "never heals": healer lists exist, they are config-gated.
 - Warden payload (Retarget.cpp): at most 255 bytes (one-byte length, see WardenWin.cpp), a packet is capped at 500 bytes and a cycle that starts with carried-over checks does not load queued payloads, hence `Warden.NumMemChecks = 0`, `Warden.NumOtherChecks = 0`. Needs `Warden.Enabled = 1`, `NumLuaChecks >= 1`, a Lua row in `warden_checks`.

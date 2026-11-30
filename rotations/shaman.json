@@ -1,0 +1,49 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "SHAMAN",
+  "spells": {
+    "55459": "Chain Heal",
+    "49284": "Earth Shield",
+    "49231": "Earth Shock",
+    "49233": "Flame Shock",
+    "49273": "Healing Wave",
+    "60043": "Lava Burst",
+    "60103": "Lava Lash",
+    "49276": "Lesser Healing Wave",
+    "49238": "Lightning Bolt",
+    "53817": "Maelstrom Weapon",
+    "61301": "Riptide",
+    "30823": "Shamanistic Rage",
+    "17364": "Stormstrike"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Shaman / any spec (damage on enemies, heals on friends)",
+      "meleeAutoAttack": true,
+      "rotation": [
+        {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "SHAMAN_RAGE_HP_PCT"}], "note": "Shamanistic Rage when your health is low (Enhancement)"},
+        {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "PowerPctBelow", "config": "SHAMAN_RAGE_MANA_PCT"}], "note": "Shamanistic Rage when your mana is low (Enhancement)"},
+        {"spell": 49233, "name": "Flame Shock", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 49233, "name": "Flame Shock"}], "note": "keep Flame Shock up"},
+        {"spell": 60043, "name": "Lava Burst", "aim": "target", "when": [{"if": "TargetAuraRemainingAtLeastMineMs", "id": 49233, "name": "Flame Shock", "value": 2000}], "note": "Lava Burst while Flame Shock is up (Elemental)"},
+        {"spell": 49238, "name": "Lightning Bolt", "aim": "target", "when": [{"if": "SelfAuraStacksAtLeast", "id": 53817, "name": "Maelstrom Weapon", "value": 5}], "note": "Lightning Bolt at 5 Maelstrom stacks (Enhancement)"},
+        {"spell": 17364, "name": "Stormstrike", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 17364, "name": "Stormstrike"}], "note": "Stormstrike to apply its debuff (Enhancement)"},
+        {"spell": 49231, "name": "Earth Shock", "aim": "target", "when": [{"if": "SpellKnown", "id": 17364, "name": "Stormstrike"}], "note": "Earth Shock (Enhancement)"},
+        {"spell": 17364, "name": "Stormstrike", "aim": "target", "note": "Stormstrike (Enhancement)"},
+        {"spell": 60103, "name": "Lava Lash", "aim": "target", "note": "Lava Lash (Enhancement)"},
+        {"spell": 49238, "name": "Lightning Bolt", "aim": "target", "when": [{"if": "SpellUnknown", "id": 17364, "name": "Stormstrike"}], "note": "Lightning Bolt filler (without Stormstrike)"},
+        {"spell": 49238, "name": "Lightning Bolt", "aim": "target", "when": [{"if": "OutOfMeleeRange"}], "note": "Lightning Bolt filler when out of melee reach"}
+      ],
+      "friendly": [
+        {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "SHAMAN_RAGE_HP_PCT"}], "note": "Shamanistic Rage when your health is low (Enhancement)"},
+        {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "PowerPctBelow", "config": "SHAMAN_RAGE_MANA_PCT"}], "note": "Shamanistic Rage when your mana is low (Enhancement)"},
+        {"spell": 55459, "name": "Chain Heal", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_AOE_PULSE"}], "note": "pulse Chain Heal (whatever the selected friend's health)"},
+        {"spell": 49276, "name": "Lesser Healing Wave", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_EMERGENCY_PCT"}], "note": "Lesser Healing Wave: fast save"},
+        {"spell": 49273, "name": "Healing Wave", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_BIG_PCT"}], "note": "Healing Wave: big heal"},
+        {"spell": 61301, "name": "Riptide", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}], "note": "Riptide (instant heal + HoT, own cooldown)"},
+        {"spell": 49284, "name": "Earth Shield", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}, {"if": "TargetAuraMissingMine", "id": 49284, "name": "Earth Shield"}], "note": "Earth Shield"},
+        {"spell": 49276, "name": "Lesser Healing Wave", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "config": "HEAL_TOPUP_PCT"}], "note": "Lesser Healing Wave: small top-up"}
+      ]
+    }
+  ]
+}

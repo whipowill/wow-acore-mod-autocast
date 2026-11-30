@@ -1,6 +1,6 @@
 # Death Knight: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -36,7 +36,7 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 15 | Blood Strike (49930) | selected target | always (if the spell is ready and castable) | Blood Strike |
 | 16 | Frost Strike (55268) | selected target | your Frost Fever (55095) on the target with at least 3s left | Frost Strike filler (Frost) |
 | 17 | Death Coil (49895) | selected target | you have NOT learned Frost Strike (55268)<br>rage/energy/mana at least 40 | Death Coil: runic power spender (anyone without Frost Strike) |
-| 18 | Horn Of Winter (57623) | yourself | you do NOT have Horn Of Winter (57623) | keep Horn of Winter |
+| 18 | Horn of Winter (57623) | yourself | you do NOT have Horn of Winter (57623) | keep Horn of Winter |
 
 ## Never cast, category 1: big cooldowns (longer than a minute)
 

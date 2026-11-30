@@ -1,6 +1,6 @@
 # Paladin: rotation priorities
 
-*Generated from `src/Profiles.cpp` by `docs/rotations/generate.py`: do not edit by hand, change the code and run the script.*
+*Generated from `rotations/*.json` by `docs/rotations/generate.py`: do not edit by hand, change the JSON and run the script.*
 
 Rules that apply to every row below (see `README.md` in this folder and `docs/DESIGN.md`):
 
@@ -19,16 +19,16 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Hammer Of Justice (10308) | selected target | the target is casting a spell right now | Hammer of Justice (60 s cooldown): stuns a target that is casting a spell |
+| 1 | Hammer of Justice (10308) | selected target | the target is casting a spell right now | Hammer of Justice (60 s cooldown): stuns a target that is casting a spell |
 | 2 | Holy Shield (48952) | yourself | always (if the spell is ready and castable) | Holy Shield (Protection) |
-| 3 | Shield Of Righteousness (61411) | selected target | always (if the spell is ready and castable) | Shield of Righteousness (needs a shield) |
-| 4 | Hammer Of The Righteous (53595) | selected target | always (if the spell is ready and castable) | Hammer of the Righteous (Protection) |
-| 5 | Hammer Of Wrath (48806) | selected target | always (if the spell is ready and castable) | Hammer of Wrath (core limits it to <20% hp) |
-| 6 | Judgement Of Wisdom (53408) | selected target | always (if the spell is ready and castable) | Judgement (needs a seal up) |
+| 3 | Shield of Righteousness (61411) | selected target | always (if the spell is ready and castable) | Shield of Righteousness (needs a shield) |
+| 4 | Hammer of the Righteous (53595) | selected target | always (if the spell is ready and castable) | Hammer of the Righteous (Protection) |
+| 5 | Hammer of Wrath (48806) | selected target | always (if the spell is ready and castable) | Hammer of Wrath (core limits it to <20% hp) |
+| 6 | Judgement of Wisdom (53408) | selected target | always (if the spell is ready and castable) | Judgement (needs a seal up) |
 | 7 | Crusader Strike (35395) | selected target | always (if the spell is ready and castable) | Crusader Strike (Retribution) |
 | 8 | Divine Storm (53385) | selected target | always (if the spell is ready and castable) | Divine Storm (Retribution) |
-| 9 | Exorcism (48801) | selected target | you have Art Of War (53489) | Exorcism on an Art of War proc (talent rank 1) |
-| 10 | Exorcism (48801) | selected target | you have Art Of War 2 (59578) | Exorcism on an Art of War proc (talent rank 2) |
+| 9 | Exorcism (48801) | selected target | you have The Art of War (53489) | Exorcism on an Art of War proc (talent rank 1) |
+| 10 | Exorcism (48801) | selected target | you have The Art of War (59578) | Exorcism on an Art of War proc (talent rank 2) |
 | 11 | Holy Shock (48825) | selected target | always (if the spell is ready and castable) | Holy Shock (damages an enemy; Holy) |
 | 12 | Consecration (48819) | yourself | always (if the spell is ready and castable) | Consecration |
 
@@ -36,12 +36,12 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Lay On Hands (48788) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below 15% | Lay on Hands: last resort (the core refuses it under Forbearance) |
+| 1 | Lay on Hands (48788) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below 15% | Lay on Hands: last resort (the core refuses it under Forbearance) |
 | 2 | Holy Shock (48825) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%) | Holy Shock: instant heal (own cooldown) |
-| 3 | Flash Of Light (48785) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.EmergencyPct` (default 40%) | Flash of Light: fast save |
+| 3 | Flash of Light (48785) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.EmergencyPct` (default 40%) | Flash of Light: fast save |
 | 4 | Holy Light (48782) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.BigPct` (default 70%) | Holy Light: big heal |
-| 5 | Beacon Of Light (53563) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%)<br>your Beacon Of Light (53563) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Beacon of Light on the one you are healing |
-| 6 | Flash Of Light (48785) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%) | Flash of Light: small top-up |
+| 5 | Beacon of Light (53563) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%)<br>your Beacon of Light (53563) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Beacon of Light on the one you are healing |
+| 6 | Flash of Light (48785) | selected target | config `AutoCast.Heal.SingleTarget` is ON<br>target health below `AutoCast.Heal.TopUpPct` (default 90%) | Flash of Light: small top-up |
 
 ## Never cast, category 1: big cooldowns (longer than a minute)
 

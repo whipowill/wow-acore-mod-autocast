@@ -1,0 +1,52 @@
+{
+  "_help": "How to edit this file: rotations/README.md. Check your edit with: python3 rotations/validate.py",
+  "class": "DEATH_KNIGHT",
+  "spells": {
+    "55078": "Blood Plague",
+    "49930": "Blood Strike",
+    "49222": "Bone Shield",
+    "49895": "Death Coil",
+    "49924": "Death Strike",
+    "59052": "Freezing Fog",
+    "55095": "Frost Fever",
+    "55268": "Frost Strike",
+    "55262": "Heart Strike",
+    "57623": "Horn of Winter",
+    "51411": "Howling Blast",
+    "59131": "Icy Touch",
+    "51425": "Obliterate",
+    "50842": "Pestilence",
+    "49921": "Plague Strike",
+    "48982": "Rune Tap",
+    "55271": "Scourge Strike",
+    "51271": "Unbreakable Armor",
+    "55233": "Vampiric Blood"
+  },
+  "profiles": [
+    {
+      "key": 0,
+      "name": "Death Knight / any spec",
+      "meleeAutoAttack": true,
+      "rotation": [
+        {"spell": 59131, "name": "Icy Touch", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 55095, "name": "Frost Fever"}], "note": "keep Frost Fever up"},
+        {"spell": 49921, "name": "Plague Strike", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 55078, "name": "Blood Plague"}], "note": "keep Blood Plague up"},
+        {"spell": 50842, "name": "Pestilence", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 55095, "name": "Frost Fever", "value": 4000}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 55078, "name": "Blood Plague", "value": 1}], "note": "Pestilence: refresh the diseases"},
+        {"spell": 50842, "name": "Pestilence", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 55078, "name": "Blood Plague", "value": 4000}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 55095, "name": "Frost Fever", "value": 1}], "note": "Pestilence: refresh the diseases"},
+        {"spell": 51271, "name": "Unbreakable Armor", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 51271, "name": "Unbreakable Armor"}], "note": "Unbreakable Armor on its 60 s cooldown (Frost)"},
+        {"spell": 49222, "name": "Bone Shield", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 49222, "name": "Bone Shield"}], "note": "Bone Shield (60 s cooldown) whenever it is down (Blood / Unholy)"},
+        {"spell": 48982, "name": "Rune Tap", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "DK_DEF_PCT"}], "note": "Rune Tap (60 s cooldown) when your health is low (Blood)"},
+        {"spell": 55233, "name": "Vampiric Blood", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "DK_DEF_PCT"}], "note": "Vampiric Blood (60 s cooldown) when your health is low (Blood)"},
+        {"spell": 55268, "name": "Frost Strike", "aim": "target", "when": [{"if": "PowerAtLeast", "value": 100}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 55095, "name": "Frost Fever", "value": 3000}], "note": "Frost Strike: runic power dump at the cap (Frost)"},
+        {"spell": 51411, "name": "Howling Blast", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 59052, "name": "Freezing Fog"}], "note": "Howling Blast on Freezing Fog (Frost)"},
+        {"spell": 51425, "name": "Obliterate", "aim": "target", "when": [{"if": "TargetAuraRemainingAtLeastMineMs", "id": 55095, "name": "Frost Fever", "value": 1500}], "note": "Obliterate (Frost)"},
+        {"spell": 55271, "name": "Scourge Strike", "aim": "target", "note": "Scourge Strike (Unholy)"},
+        {"spell": 55262, "name": "Heart Strike", "aim": "target", "note": "Heart Strike (Blood)"},
+        {"spell": 49924, "name": "Death Strike", "aim": "target", "note": "Death Strike"},
+        {"spell": 49930, "name": "Blood Strike", "aim": "target", "note": "Blood Strike"},
+        {"spell": 55268, "name": "Frost Strike", "aim": "target", "when": [{"if": "TargetAuraRemainingAtLeastMineMs", "id": 55095, "name": "Frost Fever", "value": 3000}], "note": "Frost Strike filler (Frost)"},
+        {"spell": 49895, "name": "Death Coil", "aim": "target", "when": [{"if": "SpellUnknown", "id": 55268, "name": "Frost Strike"}, {"if": "PowerAtLeast", "value": 40}], "note": "Death Coil: runic power spender (anyone without Frost Strike)"},
+        {"spell": 57623, "name": "Horn of Winter", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 57623, "name": "Horn of Winter"}], "note": "keep Horn of Winter"}
+      ]
+    }
+  ]
+}

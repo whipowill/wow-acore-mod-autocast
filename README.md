@@ -1,10 +1,10 @@
 # AutoCast for Azerothcore
 
-A module for Azerothcore to automate combat rotations, performed on the server instead of the client.
+A module for AzerothCore to automate combat rotations, performed on the server instead of the client.
 
 **This is experiemental and my ability to test all classes is limited. Any help is appreciated to fine-tune this module.**
 
-Gives automation abilities to players w/out anyone needing a hacked client to use it.
+Provides server-blessed automation abilities to players w/out anyone needing a hacked client to use it.
 
 ## Features
 
@@ -16,7 +16,7 @@ All features are configurable both in server config and on a per-player chat com
 
 ## AutoCast
 
-Will never move your character, never cast single-target healing spells, and never cast spells w/ cooldowns greater than 1 minute.
+AutoCast will never move your character, it's meant for combat rotation casting only. The config allows for casting heals but I find it best to leave that off (off by default).
 
 ```
 .autocast
@@ -25,13 +25,13 @@ Will never move your character, never cast single-target healing spells, and nev
 .autocast help
 ```
 
-See the [documentation](docs/) for more information about class rotations. The config allows AutoCast for healers but I found it best to let them do their own thing w/out it turned on.
+One potential frustration for players is AutoCast competing for submitting casts into the queue (log jam). AutoCast handles this by saving what the player sends and inserting it immediately into the next queue slot.
 
-**One potential problem for players is AutoCast competing for submitting casts into the queue.** AutoCast handles this by saving what the player sends and inserting it immediately into the next queue slot.
+See the [documentation](docs/) for more information about class rotations. **If you want to help improve the rotations, you can edit the JSON files in ``rotations/*`` to change the priority sequence.**
 
 ### AutoTarget
 
-AutoCast will engage under any of the following conditions:
+AutoCast will engage under the following conditions:
 
 - You are in combat
 - You select an enemy who is in combat
