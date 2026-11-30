@@ -1,10 +1,10 @@
-# AutoCast for Azerothcore
+# AutoCast for AzerothCore
 
 A module for AzerothCore to automate combat rotations, performed on the server instead of the client.
 
 **This is experiemental and my ability to test all classes is limited. Any help is appreciated to fine-tune this module.**
 
-Provides server-blessed automation abilities to players w/out anyone needing a hacked client to use it.
+Provides automation abilities to players w/out anyone needing a hacked client to use it.
 
 ## Features
 
