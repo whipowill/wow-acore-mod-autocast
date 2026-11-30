@@ -127,6 +127,30 @@ namespace AutoCast
             return nullptr;
         }
 
+        // ---- NO-REPEAT helpers. A "keep it up" row is one with a TargetAuraMissingMine / TargetAuraRemainingBelowMs / TargetAuraRemainingBelowAnyMs condition: it fires
+        // whenever the aura it names is not on the target. If the target can never carry it (immune, a boss rule, a mob that always resists) the row would fire for ever.
+        bool IsRefreshCond(Condition const& c)
+        {
+            return c.id && (c.type == Cond::TargetAuraMissingMine || c.type == Cond::TargetAuraRemainingBelowMs || c.type == Cond::TargetAuraRemainingBelowAnyMs);
+        }
+
+        bool IsRefreshRow(Action const& a)
+        {
+            for (Condition const& c : a.conds)
+                if (IsRefreshCond(c))
+                    return true;
+            return false;
+        }
+
+        // is any aura this row keeps up on the target right now (the same lookup the conditions use, ranks included)
+        bool RowAuraPresent(Player* p, Unit* target, Action const& a)
+        {
+            for (Condition const& c : a.conds)
+                if (IsRefreshCond(c) && FindAura(target, c.id, c.type == Cond::TargetAuraRemainingBelowAnyMs ? ObjectGuid::Empty : p->GetGUID()))
+                    return true;
+            return false;
+        }
+
         // How many enemies an AoE button would hit right now: alive, hostile, fighting, within AutoCast.Aoe.Range of the player and in a 120 degree
         // cone in front. Returns 0 (= "do not AoE") if ANY enemy near the player has a crowd control that breaks on damage, so a Swipe never frees a
         // polymorphed / trapped / sapped mob.
@@ -658,6 +682,20 @@ namespace AutoCast
             }
         }
 
+        // NO-REPEAT bookkeeping (AutoCast.NoRepeat.Enable): forget old tries, and note which of the remembered casts have shown their aura on the selected target
+        bool const noRepeat = AC_OPT(bool, "AutoCast.NoRepeat.Enable", true);
+        uint32 const nowMs = uint32(GameTime::GetGameTimeMS().count());
+        uint32 const holdBase = std::max<uint32>(500, AC_OPT(uint32, "AutoCast.NoRepeat.HoldMs", 6000));
+        uint32 const holdMax = std::max<uint32>(holdBase, AC_OPT(uint32, "AutoCast.NoRepeat.MaxMs", 60000));
+        if (noRepeat)
+        {
+            auto& tries = st.refreshTries;
+            tries.erase(std::remove_if(tries.begin(), tries.end(), [&](State::RefreshTry const& t) { return nowMs - t.atMs > holdMax + 10000; }), tries.end());
+            for (State::RefreshTry& t : tries)
+                if (!t.seen && t.target == sel->GetGUID() && RowAuraPresent(p, sel, *t.row))
+                    t.seen = true;
+        }
+
         for (Action const& a : list)
         {
             Unit* target = (a.aim == Aim::Self) ? static_cast<Unit*>(p) : sel;
@@ -667,6 +705,21 @@ namespace AutoCast
                 if (!Holds(p, sel, st, c)) { ok = false; break; }
             if (!ok)
                 continue;
+
+            // NO-REPEAT: this row already fired at this target and its aura never showed: wait (holdBase, then double each time, up to holdMax) before trying again
+            State::RefreshTry* tried = nullptr;
+            bool const refreshRow = noRepeat && IsRefreshRow(a);
+            if (refreshRow)
+            {
+                for (State::RefreshTry& t : st.refreshTries)
+                    if (t.row == &a && t.target == sel->GetGUID())
+                    {
+                        tried = &t;
+                        break;
+                    }
+                if (tried && !tried->seen && nowMs - tried->atMs < std::min<uint32>(holdMax, holdBase << std::min<uint8>(tried->fails, 8)))
+                    continue;
+            }
 
             uint32 spellId = ResolveRank(p, st, a.spellId);
             if (!spellId)
@@ -709,6 +762,25 @@ namespace AutoCast
             }
             if (r == SPELL_CAST_OK && info->Id == 75)
                 st.ourSwing = true;                      // we started Auto Shot
+            if (r == SPELL_CAST_OK && refreshRow)
+            {
+                // remember this cast: the aura must show on the target; if it does not before this row comes up again, the next wait is twice as long
+                if (!tried)
+                {
+                    if (st.refreshTries.size() >= 32)
+                        st.refreshTries.erase(st.refreshTries.begin());
+                    st.refreshTries.push_back(State::RefreshTry{});
+                    tried = &st.refreshTries.back();
+                    tried->target = sel->GetGUID();
+                    tried->row = &a;
+                }
+                else
+                    tried->fails = tried->seen ? 0 : uint8(std::min<int>(tried->fails + 1, 8));
+                tried->atMs = nowMs;
+                tried->seen = false;
+                if (debug && tried->fails)
+                    LOG_INFO("module", "AutoCast: {} {} did not land on {} {} time(s) in a row: waiting longer before the next try", p->GetName(), spellId, sel->GetName(), uint32(tried->fails));
+            }
             if (r == SPELL_CAST_OK)
             {
                 return;                              // one decision per tick; the next tick sees the new GCD

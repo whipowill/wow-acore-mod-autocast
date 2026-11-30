@@ -33,6 +33,30 @@ AutoCast.DefaultOn = 0
 AutoCast.TickMs = 250
 
 #
+# AutoCast.NoRepeat.Enable
+#     Description: A row that keeps a debuff / DoT up (Demoralizing Roar, Faerie Fire, Rend, Sunder Armor ...) fires whenever the aura is not on the target. If a mob can
+#                  never carry it (immune, resists it every time), the row would fire for ever and eat every global cooldown. With this on, a cast whose aura does NOT show on
+#                  the target waits before that row tries that target again: AutoCast.NoRepeat.HoldMs first, then twice as long each time, up to AutoCast.NoRepeat.MaxMs.
+#                  As soon as the aura is seen on the target the wait is forgotten (a normal refresh is never delayed). Per target, so the next mob gets a fresh try.
+#     Default:     1
+#
+AutoCast.NoRepeat.Enable = 1
+
+#
+# AutoCast.NoRepeat.HoldMs
+#     Description: How long a row waits after a cast whose aura did not show (also the time the aura has to appear after a cast). Doubles with every further miss.
+#     Default:     6000
+#
+AutoCast.NoRepeat.HoldMs = 6000
+
+#
+# AutoCast.NoRepeat.MaxMs
+#     Description: The longest wait of the doubling above.
+#     Default:     60000
+#
+AutoCast.NoRepeat.MaxMs = 60000
+
+#
 # AutoCast.PlayerInputPauseMs
 #     Description: The PLAYER trumps AutoCast. Whenever you cast something by hand (a spell, an item, a form, a mount ...), AutoCast does nothing for this long,
 #                  so it never casts on top of you or fights you for the global cooldown. (Its own casts, procs and the repeating Auto Shot do not count;

@@ -1,6 +1,6 @@
 # AutoCast for AzerothCore
 
-A module for AzerothCore to automate combat rotations, performed on the server instead of the client.
+An AzerothCore module for automating player combat rotations, fishing, and looting -- performed on the server instead of the client.
 
 **This is experiemental and my ability to test all classes is limited. Any help is appreciated to fine-tune this module.**
 
@@ -9,7 +9,7 @@ Provides automation abilities to players w/out anyone needing a hacked client to
 ## Features
 
 - **AutoCast** - let the game handle combat while you manage movement and heals
-- **AutoFish** - go afk for a while and let the game keep casting your reel
+- **AutoFish** - go AFK for a while and let the game keep casting your reel
 - **AutoLoot** - quick loot bodies as you slay them w/out having to click
 
 All features are configurable both in server config and on a per-player chat command setting.

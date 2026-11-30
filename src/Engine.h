@@ -193,6 +193,17 @@ namespace AutoCast
         uint32   retargetAtkMs = 0; // throttle of the start-attack-on-a-fighting-target check (Retarget.cpp)
         uint32   retargetMs = 0;    // time since the last retarget payload was sent (Retarget.cpp)
         uint8    fishDbg = 0;       // last fishing step that was written to the log (AutoCast.Debug), so each step is logged once
+        // NO-REPEAT: a "keep it up" row (a debuff / DoT the target should carry) that fired at a target and did NOT produce its aura (immune, resisted, cannot be applied
+        // there) waits longer each time before it fires at that target again (AutoCast.NoRepeat.*, Engine.cpp). Cleared as soon as the aura is seen on the target.
+        struct RefreshTry
+        {
+            ObjectGuid target;
+            Action const* row = nullptr;
+            uint32 atMs = 0;       // game time of the last cast
+            uint8  fails = 0;      // casts in a row after which the aura never showed
+            bool   seen = false;   // the aura was seen on the target after the last cast
+        };
+        std::vector<RefreshTry> refreshTries;
     };
 
     // profiles (Profiles.cpp loads them from rotations/*.json when the server starts)
