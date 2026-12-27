@@ -7,6 +7,7 @@
     "768": "Cat Form",
     "48560": "Demoralizing Roar",
     "9634": "Dire Bear Form",
+    "6795": "Growl",
     "48518": "Eclipse (Lunar)",
     "48517": "Eclipse (Solar)",
     "5229": "Enrage",
@@ -46,6 +47,8 @@
       "rotation": [
         {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
         {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 48465, "name": "Starfire", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Starfire"},
+        {"spell": 48461, "name": "Wrath", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Wrath, until Starfire is learned"},
         {"spell": 770, "name": "Faerie Fire", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}], "note": "Faerie Fire ONLY when the target has neither Faerie Fire"},
         {"spell": 48468, "name": "Insect Swarm", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48468, "name": "Insect Swarm"}], "note": "Insect Swarm"},
         {"spell": 48463, "name": "Moonfire", "aim": "target", "when": [{"if": "SpellUnknown", "id": 48465, "name": "Starfire"}, {"if": "TargetAuraMissingMine", "id": 48463, "name": "Moonfire"}], "note": "Moonfire (low level: before Starfire is learned)"},
@@ -67,9 +70,9 @@
         { "when": [{"if": "InCatForm"}],
           "rows": [
             {"spell": 50213, "name": "Tiger's Fury", "aim": "self", "when": [{"if": "PowerBelow", "value": 40}], "note": "Tiger's Fury when energy is low"},
-            {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
+            {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": ["DebuffWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
             {"spell": 52610, "name": "Savage Roar", "aim": "self", "when": [{"if": "ComboPointsAtLeast", "value": 1}, {"if": "SelfAuraRemainingBelowMs", "id": 52610, "name": "Savage Roar", "value": 2000}], "note": "keep Savage Roar"},
-            {"spell": 62078, "name": "Swipe (Cat)", "aim": "self", "when": [{"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe (Cat) when enough enemies are in front of you"},
+            {"spell": 62078, "name": "Swipe (Cat)", "aim": "self", "when": [{"if": "InMeleeRange"}, {"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe (Cat) when enough enemies are in front of you"},
             {"spell": 49800, "name": "Rip", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "TargetAuraMissingMine", "id": 49800, "name": "Rip"}], "note": "Rip at 5 CP"},
             {"spell": 48577, "name": "Ferocious Bite", "aim": "target", "when": [{"if": "ComboPointsAtLeast", "value": 5}, {"if": "PowerBelow", "value": 67}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 49800, "name": "Rip", "value": 4000}, {"if": "SelfAuraRemainingAtLeastMs", "id": 52610, "name": "Savage Roar", "value": 4000}], "note": "Bite when Rip and Roar are safe"},
             {"spell": 48566, "name": "Mangle (Cat)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 48566, "name": "Mangle (Cat)", "value": 1000}], "note": "keep the Mangle debuff"},
@@ -79,22 +82,23 @@
           ] },
         { "when": [{"if": "InBearForm"}],
           "rows": [
+            {"spell": 6795, "name": "Growl", "aim": "target", "when": [{"if": "TargetAttackingOther"}, {"if": "NotInBattleground"}], "note": "Growl (taunt, 10 s cooldown, no global cooldown) when the target is on someone else; never in a battleground or arena"},
             {"spell": 8983, "name": "Bash", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Bash (60 s cooldown): stuns a target that is casting a spell"},
             {"spell": 48480, "name": "Maul", "aim": "target", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}, {"if": "NoMeleeSpellQueued"}], "note": "Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick"},
             {"spell": 5229, "name": "Enrage", "aim": "self", "when": [{"if": "PowerBelow", "config": "RAGE_STARVED"}], "note": "Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode)"},
-            {"spell": 48560, "name": "Demoralizing Roar", "aim": "self", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 48560, "name": "Demoralizing Roar", "value": 1500}], "note": "Demoralizing Roar upkeep (also in Swipe mode)"},
-            {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe, Swipe, Swipe while enough enemies are in front of you"}
+            {"spell": 48560, "name": "Demoralizing Roar", "aim": "self", "when": [{"if": "InMeleeRange"}, "DebuffWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 48560, "name": "Demoralizing Roar", "value": 1500}], "note": "Demoralizing Roar upkeep (also in Swipe mode)"},
+            {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "InMeleeRange"}, {"if": "EnemiesNearTargetAtLeast", "config": "AOE_MIN_ENEMIES"}], "note": "AoE: Swipe, Swipe, Swipe while enough enemies are in front of you"}
           ] },
         { "when": [{"if": "InBearForm"}],
           "rows": [
             { "when": [{"if": "EnemiesNearTargetBelow", "config": "AOE_MIN_ENEMIES"}],
               "rows": [
-                {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
+                {"spell": 16857, "name": "Faerie Fire (Feral)", "aim": "target", "when": ["DebuffWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}], "note": "Faerie Fire (Feral) ONLY when the target has neither Faerie Fire"},
                 {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraStacksAtLeastMine", "id": 48568, "name": "Lacerate", "value": 5}, {"if": "TargetAuraRemainingBelowMs", "id": 48568, "name": "Lacerate", "value": 3000}], "note": "keep 5-stack Lacerate up (refresh before it falls off)"},
                 {"spell": 48564, "name": "Mangle (Bear)", "aim": "target", "note": "Mangle (Bear)"},
                 {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraStacksBelowMine", "id": 48568, "name": "Lacerate", "value": 5}], "note": "build Lacerate stacks"},
                 {"spell": 48568, "name": "Lacerate", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 48568, "name": "Lacerate", "value": 3000}], "note": "keep Lacerate up at any stack count"},
-                {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}], "note": "Swipe: filler, spends the rage as it comes in"},
+                {"spell": 48562, "name": "Swipe (Bear)", "aim": "self", "when": [{"if": "InMeleeRange"}, {"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}], "note": "Swipe: filler, spends the rage as it comes in"},
                 {"spell": 48480, "name": "Maul", "aim": "target", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}, {"if": "NoMeleeSpellQueued"}], "note": "Maul: spends the rage as it comes in"}
               ] }
           ] }
@@ -107,6 +111,7 @@
       "rotation": [
         {"spell": 22812, "name": "Barkskin", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "BARKSKIN_PCT"}], "note": "Barkskin when your health is low (works in any form)"},
         {"spell": 53312, "name": "Nature's Grasp", "aim": "self", "when": [{"if": "SelfAuraMissing", "id": 53312, "name": "Nature's Grasp"}], "note": "Nature's Grasp on yourself whenever it is missing (works in any form)"},
+        {"spell": 48461, "name": "Wrath", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Wrath"},
         {"spell": 770, "name": "Faerie Fire", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 770, "name": "Faerie Fire", "value": 0}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 16857, "name": "Faerie Fire (Feral)", "value": 0}], "note": "Faerie Fire ONLY when the target has neither Faerie Fire"},
         {"spell": 48463, "name": "Moonfire", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48463, "name": "Moonfire"}], "note": "Moonfire"},
         {"spell": 48468, "name": "Insect Swarm", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48468, "name": "Insect Swarm"}], "note": "Insect Swarm"},

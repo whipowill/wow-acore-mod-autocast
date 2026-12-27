@@ -54,7 +54,7 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 6 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target below 5 stacks | Sunder Armor: build to 5 stacks |
 | 7 | Sunder Armor (47467) | selected target | your Sunder Armor (58567) on the target missing or under 4s | Sunder Armor: refresh before the stacks fall off |
 | 8 | Bloodthirst (23881) | selected target | always (if the spell is ready and castable) | Bloodthirst |
-| 9 | Whirlwind (1680) | selected target | always (if the spell is ready and castable) | Whirlwind |
+| 9 | Whirlwind (1680) | selected target | the target is within melee reach | Whirlwind |
 | 10 | Slam (47475) | selected target | you have Slam! (46916) | Slam on a Bloodsurge proc **(BLOCKED by default: AutoCast.Blocklist)** |
 | 11 | Execute (47471) | selected target | target health below 20% | Execute (target under 20% health) |
 | 12 | Cleave (47520) | selected target | at least 2 enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control)<br>rage at least `AutoCast.Rage.DumpAbove` (default 80): a ton of rage, so reactive attacks are never starved<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Cleave instead of Heroic Strike: 2 or more enemies in front of you, only with a ton of rage |
@@ -75,8 +75,8 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |
 | 6 | Revenge (57823) | selected target | always (if the spell is ready and castable) | Revenge (reactive: only right after you dodged / parried / blocked) |
 | 7 | Shield Slam (47488) | selected target | always (if the spell is ready and castable) | Shield Slam |
-| 8 | Thunder Clap (47502) | selected target | your Thunder Clap (47502) on the target missing or under 2s | keep Thunder Clap up |
-| 9 | Demoralizing Shout (25203) | selected target | Demoralizing Shout (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
+| 8 | Thunder Clap (47502) | selected target | the target is within melee reach<br>the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>your Thunder Clap (47502) on the target missing or under 2s | keep Thunder Clap up |
+| 9 | Demoralizing Shout (25203) | selected target | the target is within melee reach<br>the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>Demoralizing Shout (47437) (from anyone) on the target missing or under 2s | keep Demoralizing Shout up |
 | 10 | Commanding Shout (47440) | yourself | Commanding Shout (47440) on you missing or under 3s | keep Commanding Shout up |
 | 11 | Shield Block (2565) | yourself | always (if the spell is ready and castable) | Shield Block on its 60 s cooldown (more blocks: Revenge and block damage) |
 | 12 | Heroic Throw (57755) | selected target | the target is NOT within melee reach | Heroic Throw (60 s cooldown) at a target out of melee reach |

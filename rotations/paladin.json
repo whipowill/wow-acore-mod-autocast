@@ -27,6 +27,7 @@
       "meleeAutoAttack": true,
       "rotation": [
         {"spell": 10308, "name": "Hammer of Justice", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Hammer of Justice (60 s cooldown): stuns a target that is casting a spell"},
+        {"spell": 48801, "name": "Exorcism", "aim": "target", "when": [{"if": "Opening"}, {"if": "OutOfMeleeRange"}], "note": "OPENER (before the enemy reacts): Exorcism from range; skipped while you are running in"},
         {"spell": 48952, "name": "Holy Shield", "aim": "self", "note": "Holy Shield (Protection)"},
         {"spell": 61411, "name": "Shield of Righteousness", "aim": "target", "note": "Shield of Righteousness (needs a shield)"},
         {"spell": 53595, "name": "Hammer of the Righteous", "aim": "target", "note": "Hammer of the Righteous (Protection)"},
@@ -37,7 +38,7 @@
         {"spell": 48801, "name": "Exorcism", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 53489, "name": "The Art of War"}], "note": "Exorcism on an Art of War proc (talent rank 1)"},
         {"spell": 48801, "name": "Exorcism", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 59578, "name": "The Art of War"}], "note": "Exorcism on an Art of War proc (talent rank 2)"},
         {"spell": 48825, "name": "Holy Shock", "aim": "target", "note": "Holy Shock (damages an enemy; Holy)"},
-        {"spell": 48819, "name": "Consecration", "aim": "self", "note": "Consecration"}
+        {"spell": 48819, "name": "Consecration", "aim": "self", "when": [{"if": "InMeleeRange"}], "note": "Consecration"}
       ],
       "friendly": [
         {"spell": 48788, "name": "Lay on Hands", "aim": "target", "when": [{"if": "ConfigOn", "flag": "HEAL_SINGLE"}, {"if": "TargetHpBelowPct", "value": 15}], "note": "Lay on Hands: last resort (the core refuses it under Forbearance)"},

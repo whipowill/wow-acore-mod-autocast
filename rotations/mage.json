@@ -41,6 +41,8 @@
       "rotation": [
         {"spell": 2139, "name": "Counterspell", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Counterspell (24 s cooldown): interrupts a target that is casting"},
         {"spell": 42891, "name": "Pyroblast", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 48108, "name": "Hot Streak"}], "note": "Pyroblast on Hot Streak"},
+        {"spell": 42891, "name": "Pyroblast", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Pyroblast by hand (talent), the only time its long cast costs nothing"},
+        {"spell": 42833, "name": "Fireball", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Fireball without the talent"},
         {"spell": 42859, "name": "Scorch", "aim": "target", "when": [{"if": "SpellKnown", "id": 11095, "name": "Improved Scorch"}, {"if": "TargetAuraRemainingBelowAnyMs", "id": 22959, "name": "Improved Scorch", "value": 5000}], "note": "Scorch: Improved Scorch debuff missing or about to run out (only with the talent)"},
         {"spell": 42859, "name": "Scorch", "aim": "target", "when": [{"if": "SpellKnown", "id": 11095, "name": "Improved Scorch"}, {"if": "TargetAuraRemainingAtLeastMineMs", "id": 22959, "name": "Improved Scorch", "value": 1}, {"if": "TargetAuraStacksBelowMine", "id": 22959, "name": "Improved Scorch", "value": 5}], "note": "Scorch: build my Improved Scorch to 5 stacks (only with the talent)"},
         {"spell": 55360, "name": "Living Bomb", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 55360, "name": "Living Bomb"}], "note": "Living Bomb"},

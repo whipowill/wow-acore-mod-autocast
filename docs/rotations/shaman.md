@@ -21,15 +21,16 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 |---|---|---|---|---|
 | 1 | Shamanistic Rage (30823) | yourself | your health below `AutoCast.Defensive.ShamanisticRageHpBelowPct` (default 50)% | Shamanistic Rage when your health is low (Enhancement) |
 | 2 | Shamanistic Rage (30823) | yourself | power below `AutoCast.Defensive.ShamanisticRageManaBelowPct` (default 20)% | Shamanistic Rage when your mana is low (Enhancement) |
-| 3 | Flame Shock (49233) | selected target | your Flame Shock (49233) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | keep Flame Shock up |
-| 4 | Lava Burst (60043) | selected target | your Flame Shock (49233) on the target with at least 2s left | Lava Burst while Flame Shock is up (Elemental) |
-| 5 | Lightning Bolt (49238) | selected target | Maelstrom Weapon (53817) on you at 5+ stacks | Lightning Bolt at 5 Maelstrom stacks (Enhancement) |
-| 6 | Stormstrike (17364) | selected target | your Stormstrike (17364) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Stormstrike to apply its debuff (Enhancement) |
-| 7 | Earth Shock (49231) | selected target | you have learned Stormstrike (17364) | Earth Shock (Enhancement) |
-| 8 | Stormstrike (17364) | selected target | always (if the spell is ready and castable) | Stormstrike (Enhancement) |
-| 9 | Lava Lash (60103) | selected target | always (if the spell is ready and castable) | Lava Lash (Enhancement) |
-| 10 | Lightning Bolt (49238) | selected target | you have NOT learned Stormstrike (17364) | Lightning Bolt filler (without Stormstrike) |
-| 11 | Lightning Bolt (49238) | selected target | the target is NOT within melee reach | Lightning Bolt filler when out of melee reach |
+| 3 | Lightning Bolt (49238) | selected target | the pull: nobody is in combat yet<br>you have NOT learned Stormstrike (17364)<br>the target is NOT within melee reach | OPENER (before the enemy reacts): Lightning Bolt from range; not for Enhancement, which runs in |
+| 4 | Flame Shock (49233) | selected target | your Flame Shock (49233) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | keep Flame Shock up |
+| 5 | Lava Burst (60043) | selected target | your Flame Shock (49233) on the target with at least 2s left | Lava Burst while Flame Shock is up (Elemental) |
+| 6 | Lightning Bolt (49238) | selected target | Maelstrom Weapon (53817) on you at 5+ stacks | Lightning Bolt at 5 Maelstrom stacks (Enhancement) |
+| 7 | Stormstrike (17364) | selected target | your Stormstrike (17364) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Stormstrike to apply its debuff (Enhancement) |
+| 8 | Earth Shock (49231) | selected target | you have learned Stormstrike (17364) | Earth Shock (Enhancement) |
+| 9 | Stormstrike (17364) | selected target | always (if the spell is ready and castable) | Stormstrike (Enhancement) |
+| 10 | Lava Lash (60103) | selected target | always (if the spell is ready and castable) | Lava Lash (Enhancement) |
+| 11 | Lightning Bolt (49238) | selected target | you have NOT learned Stormstrike (17364) | Lightning Bolt filler (without Stormstrike) |
+| 12 | Lightning Bolt (49238) | selected target | the target is NOT within melee reach | Lightning Bolt filler when out of melee reach |
 
 ### Friendly player selected (healing: only the target you selected)
 

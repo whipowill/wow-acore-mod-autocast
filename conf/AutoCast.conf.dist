@@ -33,6 +33,14 @@ AutoCast.DefaultOn = 0
 AutoCast.TickMs = 250
 
 #
+# AutoCast.SkipImmune.Enable
+#     Description: Before casting at an enemy, ask whether it is immune to the spell (Serpent Sting on a mob that can not be poisoned, Frostbolt on a frost elemental ...) and
+#                  if so skip that row and go on with the next one. All classes and attack spells; area spells still go off when another enemy is near. 0 = cast anyway.
+#     Default:     1
+#
+AutoCast.SkipImmune.Enable = 1
+
+#
 # AutoCast.NoRepeat.Enable
 #     Description: A row that keeps a debuff / DoT up (Demoralizing Roar, Faerie Fire, Rend, Sunder Armor ...) fires whenever the aura is not on the target. If a mob can
 #                  never carry it (immune, resists it every time), the row would fire for ever and eat every global cooldown. With this on, a cast whose aura does NOT show on
@@ -138,6 +146,9 @@ AutoCast.Defensive.ShamanisticRageHpBelowPct = 50
 AutoCast.Defensive.ShamanisticRageManaBelowPct = 20
 # AutoCast.Defensive.DeathKnightBelowPct       death knight: Rune Tap and Vampiric Blood (Blood) when your health falls below this percent. Default 50
 AutoCast.Defensive.DeathKnightBelowPct = 50
+# AutoCast.Defensive.PowerWordShieldBelowPct   priest (also in Shadowform): cast Power Word: Shield on yourself when your health falls below this percent, unless you
+#                                              are already shielded or have Weakened Soul. 0 = never. Default 65
+AutoCast.Defensive.PowerWordShieldBelowPct = 65
 
 #
 # AutoCast.Aoe.MinEnemies / AutoCast.Aoe.Range
@@ -148,6 +159,23 @@ AutoCast.Defensive.DeathKnightBelowPct = 50
 #
 AutoCast.Aoe.MinEnemies = 4
 AutoCast.Aoe.Range = 8
+
+#
+# AutoCast.Debuff.SkipCasters / MinTargetHpPct / TrivialLevels / EnemiesAlways
+#     Description: Demoralizing Roar (druid bear), Demoralizing Shout and Thunder Clap (warrior) only weaken MELEE attacks, so they are not worth their rage on every
+#                  target. They are skipped when the target is
+#                    - a caster: a mage, priest or warlock class creature / player (SkipCasters = 1; 0 = do not check),
+#                    - nearly dead: below MinTargetHpPct percent health (0 = do not check),
+#                    - trivial: TrivialLevels or more levels below you (0 = do not check).
+#                  The checks do not apply when at least EnemiesAlways enemies are in combat around you (same count as the Swipe rule, AutoCast.Aoe.Range): the
+#                  debuff hits them all (0 = the checks always apply). The creature "class" is a database field and not perfect: a few melee mobs are filed as mages.
+#                  Hunter's Mark (hunter) uses MinTargetHpPct and TrivialLevels only: it helps against casters too, and marks a single target.
+#     Default:     SkipCasters 1, MinTargetHpPct 25, TrivialLevels 5, EnemiesAlways 2
+#
+AutoCast.Debuff.SkipCasters = 1
+AutoCast.Debuff.MinTargetHpPct = 25
+AutoCast.Debuff.TrivialLevels = 5
+AutoCast.Debuff.EnemiesAlways = 2
 
 #
 # AutoCast.OnlyInCombat
@@ -217,6 +245,14 @@ AutoCast.Retarget.IntervalMs = 1500
 #     Default:     1
 #
 AutoCast.Retarget.StartAttack = 1
+
+# AutoCast.Opener.Enable
+#     Description: The pull: when you start attacking an enemy and neither of you is in combat yet, casters open with a spell that has a cast time (Holy Fire, Pyroblast,
+#                  Shadow Bolt, Starfire ...) instead of an instant one, because the enemy does not react until it lands. With the enemy already fighting somebody (a group)
+#                  the normal order is used. The spells are the "Opening" rules in rotations/*.json. 0 = off.
+#     Default:     1
+#
+AutoCast.Opener.Enable = 1
 
 # AutoCast.EngageWhenFriendInCombat
 #     Description: Healers: the friend you selected is in combat, even though you are not yet (you normally only enter combat by healing). Heals and AoE pulses then

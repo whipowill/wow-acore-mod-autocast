@@ -23,6 +23,8 @@
       "meleeAutoAttack": false,
       "rotation": [
         {"spell": 57946, "name": "Life Tap", "aim": "self", "when": [{"if": "PowerPctBelow", "value": 27}], "note": "Life Tap when low on mana"},
+        {"spell": 59164, "name": "Haunt", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Haunt (talent)"},
+        {"spell": 47809, "name": "Shadow Bolt", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Shadow Bolt without Haunt"},
         {"spell": 59164, "name": "Haunt", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowMs", "id": 59164, "name": "Haunt", "value": 3000}], "note": "Haunt"},
         {"spell": 47813, "name": "Corruption", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47813, "name": "Corruption"}], "note": "Corruption"},
         {"spell": 47843, "name": "Unstable Affliction", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47843, "name": "Unstable Affliction"}], "note": "Unstable Affliction"},
@@ -36,6 +38,7 @@
       "meleeAutoAttack": false,
       "rotation": [
         {"spell": 57946, "name": "Life Tap", "aim": "self", "when": [{"if": "PowerPctBelow", "value": 20}], "note": "Life Tap when low on mana"},
+        {"spell": 47809, "name": "Shadow Bolt", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Shadow Bolt"},
         {"spell": 47813, "name": "Corruption", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47813, "name": "Corruption"}], "note": "Corruption"},
         {"spell": 47811, "name": "Immolate", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 47811, "name": "Immolate"}], "note": "Immolate"},
         {"spell": 47825, "name": "Soul Fire", "aim": "target", "when": [{"if": "SelfAuraPresent", "id": 63167, "name": "Decimation"}], "note": "Soul Fire on Decimation"},

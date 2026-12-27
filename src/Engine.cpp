@@ -65,6 +65,11 @@ namespace AutoCast
             { "AutoCast.Defensive.DeathKnightBelowPct",  50   },   // CN_DK_DEF_PCT
             { "AutoCast.Druid.ShiftMinManaPct",             33   },   // CN_SHIFT_MIN_MANA_PCT
             { "AutoCast.Druid.Bearweave.WaitMs",         3000 },   // CN_WEAVE_WAIT_MS
+            { "AutoCast.Debuff.SkipCasters",             1    },   // CN_DEBUFF_SKIP_CASTERS
+            { "AutoCast.Debuff.MinTargetHpPct",          25   },   // CN_DEBUFF_MIN_HP_PCT
+            { "AutoCast.Debuff.TrivialLevels",           5    },   // CN_DEBUFF_TRIVIAL_LEVELS
+            { "AutoCast.Debuff.EnemiesAlways",           2    },   // CN_DEBUFF_ENEMIES
+            { "AutoCast.Defensive.PowerWordShieldBelowPct", 65 },  // CN_PRIEST_SHIELD_PCT
         };
 
         // cached like AC_OPT (one entry per switch / number, re-read after `.reload config`)
@@ -151,6 +156,52 @@ namespace AutoCast
             return false;
         }
 
+        // IMMUNE: would this spell do nothing useful to the target? The core's own test (school, poison / magic / ... type, mechanic, effects), plus: a row that keeps an aura up
+        // is useless when all its auras are refused, and a pure damage spell when the target takes no damage of that kind. Changes with the target's own buffs, so it is asked
+        // every time and never remembered.
+        bool TargetIsImmune(Player const* p, Unit const* target, SpellInfo const* info, bool refreshRow)
+        {
+            if (target->IsImmunedToSpell(info))
+                return true;
+
+            bool hasAura = false, auraLands = false, hasDamage = false, onlyDamage = true;
+            for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+            {
+                SpellEffectInfo const& e = info->Effects[i];
+                if (!e.IsEffect())
+                    continue;
+                if (e.ApplyAuraName)
+                {
+                    hasAura = true;
+                    if (!target->IsImmunedToSpellEffect(info, i))
+                        auraLands = true;
+                }
+                switch (e.Effect)
+                {
+                    case SPELL_EFFECT_SCHOOL_DAMAGE:
+                    case SPELL_EFFECT_HEALTH_LEECH:
+                    case SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL:
+                    case SPELL_EFFECT_WEAPON_PERCENT_DAMAGE:
+                    case SPELL_EFFECT_WEAPON_DAMAGE:
+                    case SPELL_EFFECT_NORMALIZED_WEAPON_DMG:
+                        hasDamage = true;
+                        break;
+                    case SPELL_EFFECT_ADD_COMBO_POINTS:
+                    case SPELL_EFFECT_DUMMY:
+                        break;                           // goes with a strike, worth nothing on its own
+                    default:
+                        if (e.ApplyAuraName == SPELL_AURA_PERIODIC_DAMAGE || e.ApplyAuraName == SPELL_AURA_PERIODIC_LEECH)
+                            hasDamage = true;
+                        else
+                            onlyDamage = false;
+                        break;
+                }
+            }
+            if (refreshRow && hasAura && !auraLands)
+                return true;
+            return hasDamage && onlyDamage && target->IsImmunedToDamage(p, info);
+        }
+
         // How many enemies an AoE button would hit right now: alive, hostile, fighting, within AutoCast.Aoe.Range of the player and in a 120 degree
         // cone in front. Returns 0 (= "do not AoE") if ANY enemy near the player has a crowd control that breaks on damage, so a Swipe never frees a
         // polymorphed / trapped / sapped mob.
@@ -183,6 +234,51 @@ namespace AutoCast
         {
             uint32 raw = p->GetPower(pw);
             return (pw == POWER_RAGE || pw == POWER_RUNIC_POWER) ? raw / 10 : raw;
+        }
+
+        // Is this row wasted because of an immunity? Everything harmful the lists cast: at the target, or around the player (Consecration). An area spell still goes off when other
+        // enemies are around. Auto Shot / Shoot are left alone: they cost no global cooldown, and a wand's school is not the spell's.
+        bool WastedOnImmune(Player* p, Unit* sel, State const& st, Action const& a, SpellInfo const* info)
+        {
+            if (info->IsPositive() || info->IsAutoRepeatRangedSpell() || !TargetIsImmune(p, sel, info, IsRefreshRow(a)))
+                return false;
+            return !info->IsAffectingArea() || AoeEnemyCount(p, st) < 2;
+        }
+
+        // Is the target worth a debuff at all: not about to die, not trivial. For those that help against any target (Hunter's Mark).
+        bool TargetWorthIt(Player* p, Unit* victim)
+        {
+            if (!victim)
+                return false;
+            int32 const minHp = NumOpt(CN_DEBUFF_MIN_HP_PCT).Get();
+            if (minHp > 0 && victim->GetHealthPct() < float(minHp))
+                return false;
+            int32 const trivial = NumOpt(CN_DEBUFF_TRIVIAL_LEVELS).Get();
+            if (trivial > 0 && int32(p->GetLevel()) - int32(victim->GetLevel()) >= trivial)
+                return false;
+            return true;
+        }
+
+        // Demoralizing Roar / Shout cut MELEE attack power and Thunder Clap slows MELEE attacks: worth their rage unless the target is a caster, is about to die, or
+        // is trivial. When several enemies are around the debuff hits them all, so it is always worth it then. Settings: AutoCast.Debuff.* (AutoCast.conf.dist).
+        bool DebuffWorthIt(Player* p, Unit* victim, State const& st)
+        {
+            if (!victim)
+                return false;
+            int32 const crowd = NumOpt(CN_DEBUFF_ENEMIES).Get();
+            if (crowd > 0 && AoeEnemyCount(p, st) >= uint32(crowd))
+                return true;
+            if (NumOpt(CN_DEBUFF_SKIP_CASTERS).Get() > 0)
+            {
+                uint32 cls = 0;
+                if (Player* tp = victim->ToPlayer())
+                    cls = tp->getClass();
+                else if (Creature* cr = victim->ToCreature())
+                    cls = cr->GetCreatureTemplate()->unit_class;   // the creature's "class" (mage / priest / warlock = a caster)
+                if (cls == CLASS_MAGE || cls == CLASS_PRIEST || cls == CLASS_WARLOCK)
+                    return false;
+            }
+            return TargetWorthIt(p, victim);
         }
 
         bool Holds(Player* p, Unit* victim, State const& st, Condition const& c)
@@ -305,6 +401,20 @@ namespace AutoCast
                 case Cond::InMeleeRange:         return victim && p->IsWithinMeleeRange(victim);
                 case Cond::OutOfMeleeRange:      return victim && !p->IsWithinMeleeRange(victim);
                 case Cond::NoMeleeSpellQueued:   return p->GetCurrentSpell(CURRENT_MELEE_SPELL) == nullptr;
+                case Cond::TargetAttackingOther:
+                {
+                    Unit* tv = victim ? victim->GetVictim() : nullptr;
+                    return tv && tv != p;
+                }
+                case Cond::NotInBattleground:    return !p->GetMap() || !p->GetMap()->IsBattlegroundOrArena();
+                case Cond::DebuffWorthIt:        return DebuffWorthIt(p, victim, st);
+                case Cond::TargetWorthIt:        return TargetWorthIt(p, victim);
+                case Cond::SpecIs:               return st.tree == uint8(v);
+                case Cond::SpecIsNot:            return st.tree != uint8(v);
+                case Cond::Opening:
+                    // one free cast before the enemy reacts; not again while the first one is still flying at it (8 s)
+                    return AC_OPT(bool, "AutoCast.Opener.Enable", true) && victim && !p->IsInCombat() && !victim->IsInCombat() &&
+                        !(st.openedTarget == victim->GetGUID() && uint32(GameTime::GetGameTimeMS().count()) - st.openedAtMs < 8000);
                 case Cond::SpellKnown:           return ResolveRank(p, st, c.id) != 0;
                 case Cond::SpellUnknown:         return ResolveRank(p, st, c.id) == 0;
                 case Cond::AutoShotIdle:         return p->GetCurrentSpell(CURRENT_AUTOREPEAT_SPELL) == nullptr;
@@ -684,6 +794,7 @@ namespace AutoCast
 
         // NO-REPEAT bookkeeping (AutoCast.NoRepeat.Enable): forget old tries, and note which of the remembered casts have shown their aura on the selected target
         bool const noRepeat = AC_OPT(bool, "AutoCast.NoRepeat.Enable", true);
+        bool const skipImmune = AC_OPT(bool, "AutoCast.SkipImmune.Enable", true);
         uint32 const nowMs = uint32(GameTime::GetGameTimeMS().count());
         uint32 const holdBase = std::max<uint32>(500, AC_OPT(uint32, "AutoCast.NoRepeat.HoldMs", 6000));
         uint32 const holdMax = std::max<uint32>(holdBase, AC_OPT(uint32, "AutoCast.NoRepeat.MaxMs", 60000));
@@ -729,6 +840,8 @@ namespace AutoCast
                 continue;
             if (IsPlayerOnlyMovement(info) || IsBlocked(info))
                 continue;                                // Charge, Intercept, Feral Charge, Heroic Leap ...: movement stays the player's (hard rule, whatever a profile says)
+            if (skipImmune && hostile && WastedOnImmune(p, sel, st, a, info))
+                continue;                                // the target is immune to it: do not waste the global cooldown, go on with the next row
 
             if (a.unshift)
             {
@@ -750,6 +863,11 @@ namespace AutoCast
                 if (!cur || cur->GetSpellInfo()->Id != spellId)
                     cur = p->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
                 st.ownSpell = (cur && cur->GetSpellInfo()->Id == spellId) ? cur : nullptr;
+                if (!st.ownSpell && hostile && target == sel)
+                {
+                    st.openedTarget = sel->GetGUID();    // an instant: the pull is over (a cast-time spell is noted when it completes, AutoCast.cpp)
+                    st.openedAtMs = nowMs;
+                }
             }
             if (debug)
                 LOG_INFO("module", "AutoCast: {} cast {} ({}) -> result {}", p->GetName(), spellId, a.note, uint32(r));

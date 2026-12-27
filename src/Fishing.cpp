@@ -4,7 +4,8 @@
 // The chat command only enables/disables the feature:  .autocast fish on | off
 // It never moves, turns, or targets. The bite is the bobber's loot state READY, the same moment the splash plays; the click is
 // GameObject::Use, identical to the client's right-click.
-// The catch is collected server side (AutoCast.Fish.AutoLoot, default on), so the game's own Auto Loot setting does not matter.
+// The catch is collected server side (AutoCast.Fish.AutoLoot, default on), so the game's own Auto Loot setting does not matter. This includes catches from
+// fish pools (schools), whose loot window belongs to the pool, not the bobber.
 // Config: AutoCast.Fish.* (see AutoCast.conf.dist).
 #include "Engine.h"
 #include "Config.h"
@@ -76,16 +77,20 @@ namespace AutoCast
         // The loot window the bobber opens is only auto-looted by the game client when the CLIENT started the click (its Auto Loot option is tied to its own
         // click), so a server-side click leaves the catch sitting in the window. Do what the client would do: take every item and the money, then close it.
         // If the bags are full the window stays open (and fishing waits) so nothing is lost.
-        void AutoLootBobber(Player* p, ObjectGuid bobberGuid)
+        // The window is NOT always the bobber's: when the bobber lands on a fish pool (school) the core opens the loot of the POOL object instead (Firefin Snapper
+        // School, ...). So take whatever fishing object the player's open loot window belongs to.
+        void AutoLootBobber(Player* p)
         {
-            if (p->GetLootGUID() != bobberGuid)
-                return;                                  // no loot window (missed bite / fish pool): nothing to take
-            GameObject* go = ObjectAccessor::GetGameObject(*p, bobberGuid);
+            ObjectGuid const lootGuid = p->GetLootGUID();
+            if (!lootGuid || !lootGuid.IsGameObject())
+                return;                                  // no loot window (missed bite): nothing to take
+            GameObject* go = ObjectAccessor::GetGameObject(*p, lootGuid);
             WorldSession* ses = p->GetSession();
-            if (!go || !ses)
+            if (!go || !ses || (go->GetGoType() != GAMEOBJECT_TYPE_FISHINGNODE && go->GetGoType() != GAMEOBJECT_TYPE_FISHINGHOLE))
                 return;
 
-            uint32 const slots = uint32(go->loot.items.size() + go->loot.quest_items.size());
+            // every slot this player can see: the normal items plus their own quest items (what the core counts for the player)
+            uint32 const slots = go->loot.GetMaxSlotInLootFor(p);
             for (uint32 slot = 0; slot < slots; ++slot)
             {
                 WorldPacket pkt(CMSG_AUTOSTORE_LOOT_ITEM, 1);
@@ -104,7 +109,7 @@ namespace AutoCast
             if (done)
             {
                 WorldPacket pkt(CMSG_LOOT_RELEASE, 8);
-                pkt << bobberGuid;
+                pkt << lootGuid;
                 ses->HandleLootReleaseOpcode(pkt);
             }
         }
@@ -162,12 +167,11 @@ namespace AutoCast
                 if (st.biteMs >= AC_OPT(uint32, "AutoCast.Fish.ReactMs", 600))
                 {
                     st.biteMs = 0;
-                    ObjectGuid const bobberGuid = bobber->GetGUID();
                     st.fishDbg = 0;
                     Dbg(p, st, 2, "bite: clicking the bobber");
                     bobber->Use(p);                      // same as the client's right-click on the bobber
                     if (AC_OPT(bool, "AutoCast.Fish.AutoLoot", true))
-                        AutoLootBobber(p, bobberGuid);
+                        AutoLootBobber(p);
                 }
             }
             else

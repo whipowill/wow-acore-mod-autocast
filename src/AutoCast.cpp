@@ -178,6 +178,11 @@ public:
         if (spell == st->ownSpell)
         {
             st->ownSpell = nullptr;                       // AutoCast's own long cast finishing
+            if (ObjectGuid const target = spell->m_targets.GetUnitTargetGUID(); target && target != p->GetGUID())
+            {
+                st->openedTarget = target;                // the pull is over, even while the bolt is still in the air (Cond::Opening, Engine.cpp)
+                st->openedAtMs = uint32(GameTime::GetGameTimeMS().count());
+            }
             return;
         }
         if (spell->IsTriggered() || spell->IsAutoRepeat() || spell->GetSpellInfo()->IsPassive())

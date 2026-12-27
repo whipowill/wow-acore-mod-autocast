@@ -15,7 +15,8 @@
     "48996": "Raptor Strike",
     "49001": "Serpent Sting",
     "34490": "Silencing Shot",
-    "49052": "Steady Shot"
+    "49052": "Steady Shot",
+    "2974": "Wing Clip"
   },
   "profiles": [
     {
@@ -23,8 +24,9 @@
       "name": "Hunter / any spec (melee reach and ranged)",
       "meleeAutoAttack": false,
       "rotation": [
+        {"spell": 2974, "name": "Wing Clip", "aim": "target", "when": [{"if": "InMeleeRange"}, {"if": "SpecIsNot", "value": 2}, {"if": "TargetAuraMissingMine", "id": 2974, "name": "Wing Clip"}], "note": "Wing Clip first in melee, kept on the target so you can get away (not for Survival)"},
         {"spell": 75, "name": "Auto Shot", "aim": "target", "when": [{"if": "AutoShotIdle"}, {"if": "OutOfMeleeRange"}], "note": "keep Auto Shot running (out of melee reach)"},
-        {"spell": 53338, "name": "Hunter's Mark", "aim": "target", "when": [{"if": "TargetAuraRemainingBelowAnyMs", "id": 53338, "name": "Hunter's Mark", "value": 1500}], "note": "keep Hunter's Mark on the target"},
+        {"spell": 53338, "name": "Hunter's Mark", "aim": "target", "when": ["TargetWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 53338, "name": "Hunter's Mark", "value": 1500}], "note": "keep Hunter's Mark on the target (not on a nearly dead or trivial one)"},
         {"spell": 53339, "name": "Mongoose Bite", "aim": "target", "when": [{"if": "InMeleeRange"}], "note": "Mongoose Bite (the core only allows it right after a dodge)"},
         {"spell": 48996, "name": "Raptor Strike", "aim": "target", "when": [{"if": "InMeleeRange"}, {"if": "NoMeleeSpellQueued"}], "note": "Raptor Strike (next swing)"},
         {"spell": 61006, "name": "Kill Shot", "aim": "target", "note": "Kill Shot (core limits it to <20% hp)"},

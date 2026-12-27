@@ -18,11 +18,13 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Life Tap (57946) | yourself | power below 27% | Life Tap when low on mana |
-| 2 | Haunt (59164) | selected target | your Haunt (59164) on the target missing or under 3s | Haunt |
-| 3 | Corruption (47813) | selected target | your Corruption (47813) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Corruption |
-| 4 | Unstable Affliction (47843) | selected target | your Unstable Affliction (47843) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Unstable Affliction |
-| 5 | Drain Soul (47855) | selected target | target health below 25% | Drain Soul in the execute phase |
-| 6 | Shadow Bolt (47809) | selected target | always (if the spell is ready and castable) | Shadow Bolt |
+| 2 | Haunt (59164) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Haunt (talent) |
+| 3 | Shadow Bolt (47809) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Shadow Bolt without Haunt |
+| 4 | Haunt (59164) | selected target | your Haunt (59164) on the target missing or under 3s | Haunt |
+| 5 | Corruption (47813) | selected target | your Corruption (47813) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Corruption |
+| 6 | Unstable Affliction (47843) | selected target | your Unstable Affliction (47843) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Unstable Affliction |
+| 7 | Drain Soul (47855) | selected target | target health below 25% | Drain Soul in the execute phase |
+| 8 | Shadow Bolt (47809) | selected target | always (if the spell is ready and castable) | Shadow Bolt |
 
 ## Warlock / Demonology tree
 
@@ -31,11 +33,12 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Life Tap (57946) | yourself | power below 20% | Life Tap when low on mana |
-| 2 | Corruption (47813) | selected target | your Corruption (47813) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Corruption |
-| 3 | Immolate (47811) | selected target | your Immolate (47811) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Immolate |
-| 4 | Soul Fire (47825) | selected target | you have Decimation (63167) | Soul Fire on Decimation |
-| 5 | Incinerate (47838) | selected target | you have Molten Core (71165) | Incinerate on Molten Core |
-| 6 | Shadow Bolt (47809) | selected target | always (if the spell is ready and castable) | Shadow Bolt |
+| 2 | Shadow Bolt (47809) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Shadow Bolt |
+| 3 | Corruption (47813) | selected target | your Corruption (47813) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Corruption |
+| 4 | Immolate (47811) | selected target | your Immolate (47811) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Immolate |
+| 5 | Soul Fire (47825) | selected target | you have Decimation (63167) | Soul Fire on Decimation |
+| 6 | Incinerate (47838) | selected target | you have Molten Core (71165) | Incinerate on Molten Core |
+| 7 | Shadow Bolt (47809) | selected target | always (if the spell is ready and castable) | Shadow Bolt |
 
 ## Warlock / Destruction tree
 

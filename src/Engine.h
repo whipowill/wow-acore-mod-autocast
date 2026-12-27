@@ -78,6 +78,11 @@ namespace AutoCast
         CN_DK_DEF_PCT,             // AutoCast.Defensive.DeathKnightBelowPct         death knight: Rune Tap / Vampiric Blood below this % of your health
         CN_SHIFT_MIN_MANA_PCT,     // AutoCast.Druid.ShiftMinManaPct                 druid: SnareShift and bearweave stop below this % of your mana (AutoShift has no mana floor)
         CN_WEAVE_WAIT_MS,          // AutoCast.Druid.Bearweave.WaitMs   bearweave only: wait this long in a form before shifting out of it (time for the Bear to build rage)
+        CN_DEBUFF_SKIP_CASTERS,    // AutoCast.Debuff.SkipCasters       1 = Demoralizing Roar / Shout and Thunder Clap are not used on casters (they only weaken MELEE attacks)
+        CN_DEBUFF_MIN_HP_PCT,      // AutoCast.Debuff.MinTargetHpPct    ... nor on a target below this % health (it dies before the debuff pays off)
+        CN_DEBUFF_TRIVIAL_LEVELS,  // AutoCast.Debuff.TrivialLevels     ... nor on a target this many levels (or more) below you; 0 = never skip for level
+        CN_DEBUFF_ENEMIES,         // AutoCast.Debuff.EnemiesAlways     ... unless at least this many enemies are in combat around you (the debuff hits them all); 0 = never
+        CN_PRIEST_SHIELD_PCT,      // AutoCast.Defensive.PowerWordShieldBelowPct   priest: Power Word: Shield on yourself below this % of your health
         CN_COUNT
     };
 
@@ -108,7 +113,13 @@ namespace AutoCast
         InMeleeRange, OutOfMeleeRange,       // the selected target is / is not within melee reach of you
         NoMeleeSpellQueued,                  // no "next melee swing" ability (Heroic Strike, Cleave, Maul, Raptor Strike) is already waiting
         ManaPctAtLeast,                      // cfg number: mana (not the form's power) is at least this % of its maximum
-        SpellKnown, SpellUnknown             // id = a spell id: you do / do not know any rank of it (separates talent-only buttons in merged lists)
+        SpellKnown, SpellUnknown,            // id = a spell id: you do / do not know any rank of it (separates talent-only buttons in merged lists)
+        TargetAttackingOther,                // the target is fighting someone other than you (the taunt condition)
+        NotInBattleground,                   // you are not in a battleground or arena (Map::IsBattlegroundOrArena)
+        DebuffWorthIt,                       // an area weakening debuff (Demoralizing Roar / Shout, Thunder Clap) is worth its rage on this target: see AutoCast.Debuff.* (Engine.cpp)
+        TargetWorthIt,                       // a debuff that helps against any target (Hunter's Mark) is worth its cast: the target is not nearly dead and not trivial (AutoCast.Debuff.*)
+        SpecIs, SpecIsNot,                   // v = talent tree 0..2 (order of the talent UI): most of your talents are / are not in it (no talents yet = in none)
+        Opening                              // the pull: neither you nor the target is in combat yet, and AutoCast has not just cast at it (a bolt may still be in the air)
     };
 
     struct Condition
@@ -204,6 +215,9 @@ namespace AutoCast
             bool   seen = false;   // the aura was seen on the target after the last cast
         };
         std::vector<RefreshTry> refreshTries;
+        // the pull (Cond::Opening): the last enemy AutoCast finished a cast at, and when (game time ms)
+        ObjectGuid openedTarget;
+        uint32   openedAtMs = 0;
     };
 
     // profiles (Profiles.cpp loads them from rotations/*.json when the server starts)

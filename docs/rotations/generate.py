@@ -44,7 +44,7 @@ CFG_FLAGS = {
 CFG_NUMS = {
     "BEAR_ENTER_ENERGY": "`AutoCast.Druid.Bearweave.EnterEnergy`", "BEAR_LEAVE_RAGE": "`AutoCast.Druid.Bearweave.LeaveRage`",
     "FORM_MIN_MS": "`AutoCast.Druid.Bearweave.MinFormMs`", "PRED_HEAL_BELOW_PCT": "`AutoCast.Druid.PredatoryHeal.BelowPct`",
-    "AOE_MIN_ENEMIES": "`AutoCast.Aoe.MinEnemies`", "DK_DEF_PCT": "`AutoCast.Defensive.DeathKnightBelowPct` (default 50)", "BARKSKIN_PCT": "`AutoCast.Defensive.BarkskinBelowPct` (default 65)",
+    "AOE_MIN_ENEMIES": "`AutoCast.Aoe.MinEnemies`", "DK_DEF_PCT": "`AutoCast.Defensive.DeathKnightBelowPct` (default 50)", "BARKSKIN_PCT": "`AutoCast.Defensive.BarkskinBelowPct` (default 65)", "PRIEST_SHIELD_PCT": "`AutoCast.Defensive.PowerWordShieldBelowPct` (default 65)",
     "SHAMAN_RAGE_HP_PCT": "`AutoCast.Defensive.ShamanisticRageHpBelowPct` (default 50)", "SHAMAN_RAGE_MANA_PCT": "`AutoCast.Defensive.ShamanisticRageManaBelowPct` (default 20)",
     "HEAL_EMERGENCY_PCT": "`AutoCast.Heal.EmergencyPct`", "HEAL_BIG_PCT": "`AutoCast.Heal.BigPct`", "HEAL_TOPUP_PCT": "`AutoCast.Heal.TopUpPct`",
 }
@@ -99,6 +99,11 @@ def cond_text(c):
         "TargetCasting": "the target is casting a spell right now", "InMeleeRange": "the target is within melee reach", "OutOfMeleeRange": "the target is NOT within melee reach",
         "ManaPctAtLeast": f"mana at least {v}%",
         "SpellKnown": f"you have learned {aura}", "SpellUnknown": f"you have NOT learned {aura}",
+        "SpecIs": f"your talents are mostly in tree {int(c['v'] or 0) + 1}", "SpecIsNot": f"your talents are not mostly in tree {int(c['v'] or 0) + 1}",
+        "Opening": "the pull: nobody is in combat yet",
+        "TargetAttackingOther": "the target is attacking someone other than you", "NotInBattleground": "you are not in a battleground or arena",
+        "DebuffWorthIt": "the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`",
+        "TargetWorthIt": "the target is worth a debuff: not nearly dead, not trivial, see `AutoCast.Debuff.*`",
     }
     return table.get(t, f"{t}({c['id']}, {v})")
 
@@ -237,7 +242,7 @@ NOT_IN_ROTATION = {
               (["Feint"], "threat reduction: your decision"), (["Deadly Poison", "Instant Poison", "Wound Poison", "Crippling Poison"], R_BUFF + " (poisons are applied outside the fight)"),
               (["Disarm Trap", "Pick Pocket", "Pick Lock", "Tricks of the Trade"], R_UTIL), (["Shiv", "Expose Armor", "Deadly Throw"], R_LATER)],
     "HUNTER": [(["Disengage"], R_MOVE), (["Freezing Trap", "Frost Trap", "Snake Trap", "Immolation Trap", "Explosive Trap"], "trap: placed on the ground, your decision"),
-               (["Concussive Shot", "Scatter Shot", "Wing Clip", "Scare Beast"], R_CTRL), (["Distracting Shot", "Misdirection"], R_TAUNT + " (or threat transfer)"),
+               (["Concussive Shot", "Scatter Shot", "Scare Beast"], R_CTRL), (["Distracting Shot", "Misdirection"], R_TAUNT + " (or threat transfer)"),
                (["Aspect of the Hawk", "Aspect of the Dragonhawk", "Aspect of the Viper", "Aspect of the Monkey", "Aspect of the Pack", "Aspect of the Wild", "Trueshot Aura"], R_BUFF + " (mana swaps between aspects are yours)"),
                (["Mend Pet", "Call Pet", "Revive Pet", "Dismiss Pet"], R_PET), (["Feign Death", "Tranquilizing Shot", "Flare"], R_UTIL), (["Volley"], R_AOE), (["Kill Command"], R_LATER + " (a pet button)")],
     "PALADIN": [(["Repentance", "Turn Evil"], R_CTRL), (["Hand of Reckoning", "Righteous Defense"], R_TAUNT),
@@ -327,6 +332,7 @@ CLASS_NOTES = {
              "Evocation (a 4 minute cooldown) is not cast.", ""],
     "WARLOCK": ["**The talent tree is the tiebreaker for warlocks** (Shadow Bolt and Incinerate are known by everyone).", ""],
     "HUNTER": ["**One list for every spec.** Distance decides: in melee reach it uses Mongoose Bite and Raptor Strike (and swings), out of reach Auto Shot and the shots. "
+               "Unless you are Survival, Wing Clip comes first in melee and is kept on the target. "
                "Talent shots (Explosive, Chimera, Silencing, Black Arrow) are skipped when not learned.", ""],
     "SHAMAN": ["**One list for every spec.** Talent buttons sort themselves out (Lava Burst, Stormstrike, Lava Lash), and distance picks the filler: "
                "Lightning Bolt when out of melee reach. Earth Shock is only used by shamans who know Stormstrike.", ""],

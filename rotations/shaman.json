@@ -24,6 +24,7 @@
       "rotation": [
         {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "SHAMAN_RAGE_HP_PCT"}], "note": "Shamanistic Rage when your health is low (Enhancement)"},
         {"spell": 30823, "name": "Shamanistic Rage", "aim": "self", "when": [{"if": "PowerPctBelow", "config": "SHAMAN_RAGE_MANA_PCT"}], "note": "Shamanistic Rage when your mana is low (Enhancement)"},
+        {"spell": 49238, "name": "Lightning Bolt", "aim": "target", "when": [{"if": "Opening"}, {"if": "SpellUnknown", "id": 17364, "name": "Stormstrike"}, {"if": "OutOfMeleeRange"}], "note": "OPENER (before the enemy reacts): Lightning Bolt from range; not for Enhancement, which runs in"},
         {"spell": 49233, "name": "Flame Shock", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 49233, "name": "Flame Shock"}], "note": "keep Flame Shock up"},
         {"spell": 60043, "name": "Lava Burst", "aim": "target", "when": [{"if": "TargetAuraRemainingAtLeastMineMs", "id": 49233, "name": "Flame Shock", "value": 2000}], "note": "Lava Burst while Flame Shock is up (Elemental)"},
         {"spell": 49238, "name": "Lightning Bolt", "aim": "target", "when": [{"if": "SelfAuraStacksAtLeast", "id": 53817, "name": "Maelstrom Weapon", "value": 5}], "note": "Lightning Bolt at 5 Maelstrom stacks (Enhancement)"},

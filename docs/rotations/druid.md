@@ -21,9 +21,9 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Tiger's Fury (50213) | yourself | energy below 40 | Tiger's Fury when energy is low |
-| 2 | Faerie Fire (Feral) (16857) | selected target | Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
+| 2 | Faerie Fire (Feral) (16857) | selected target | the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
 | 3 | Savage Roar (52610) | yourself | 1+ combo points<br>Savage Roar (52610) on you missing or under 2s | keep Savage Roar |
-| 4 | Swipe (Cat) (62078) | yourself | at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe (Cat) when enough enemies are in front of you |
+| 4 | Swipe (Cat) (62078) | yourself | the target is within melee reach<br>at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe (Cat) when enough enemies are in front of you |
 | 5 | Rip (49800) | selected target | 5+ combo points<br>your Rip (49800) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Rip at 5 CP |
 | 6 | Ferocious Bite (48577) | selected target | 5+ combo points<br>energy below 67<br>your Rip (49800) on the target with at least 4s left<br>Savage Roar (52610) on you with at least 4s left | Bite when Rip and Roar are safe |
 | 7 | Mangle (Cat) (48566) | selected target | Mangle (Cat) (48566) (from anyone) on the target missing or under 1s | keep the Mangle debuff |
@@ -39,18 +39,19 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Bash (8983) | selected target | the target is casting a spell right now | Bash (60 s cooldown): stuns a target that is casting a spell |
-| 2 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick |
-| 3 | Enrage (5229) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode) |
-| 4 | Demoralizing Roar (48560) | yourself | Demoralizing Roar (48560) (from anyone) on the target missing or under 1.5s | Demoralizing Roar upkeep (also in Swipe mode) |
-| 5 | Swipe (Bear) (48562) | yourself | at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe, Swipe, Swipe while enough enemies are in front of you |
-| 6 | Faerie Fire (Feral) (16857) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
-| 7 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target at 5+ stacks<br>your Lacerate (48568) on the target missing or under 3s | keep 5-stack Lacerate up (refresh before it falls off) |
-| 8 | Mangle (Bear) (48564) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode) | Mangle (Bear) |
-| 9 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target below 5 stacks | build Lacerate stacks |
-| 10 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target missing or under 3s | keep Lacerate up at any stack count |
-| 11 | Swipe (Bear) (48562) | yourself | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in) | Swipe: filler, spends the rage as it comes in |
-| 12 | Maul (48480) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul: spends the rage as it comes in |
+| 1 | Growl (6795) | selected target | the target is attacking someone other than you<br>you are not in a battleground or arena | Growl (taunt, 10 s cooldown, no global cooldown) when the target is on someone else; never in a battleground or arena |
+| 2 | Bash (8983) | selected target | the target is casting a spell right now | Bash (60 s cooldown): stuns a target that is casting a spell |
+| 3 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick |
+| 4 | Enrage (5229) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode) |
+| 5 | Demoralizing Roar (48560) | yourself | the target is within melee reach<br>the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>Demoralizing Roar (48560) (from anyone) on the target missing or under 1.5s | Demoralizing Roar upkeep (also in Swipe mode) |
+| 6 | Swipe (Bear) (48562) | yourself | the target is within melee reach<br>at least `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (never when one of them has a breakable crowd control) | AoE: Swipe, Swipe, Swipe while enough enemies are in front of you |
+| 7 | Faerie Fire (Feral) (16857) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s<br>Faerie Fire (770) (from anyone) on the target missing or under 0s | Faerie Fire (Feral) ONLY when the target has neither Faerie Fire |
+| 8 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target at 5+ stacks<br>your Lacerate (48568) on the target missing or under 3s | keep 5-stack Lacerate up (refresh before it falls off) |
+| 9 | Mangle (Bear) (48564) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode) | Mangle (Bear) |
+| 10 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target below 5 stacks | build Lacerate stacks |
+| 11 | Lacerate (48568) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>your Lacerate (48568) on the target missing or under 3s | keep Lacerate up at any stack count |
+| 12 | Swipe (Bear) (48562) | yourself | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>the target is within melee reach<br>rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in) | Swipe: filler, spends the rage as it comes in |
+| 13 | Maul (48480) | selected target | fewer than `AutoCast.Aoe.MinEnemies` enemies in combat in front of you within `AutoCast.Aoe.Range` (single-target mode)<br>rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul: spends the rage as it comes in |
 
 ## Moonkin Form (or no form with an enemy selected)
 
@@ -60,12 +61,14 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 |---|---|---|---|---|
 | 1 | Barkskin (22812) | yourself | your health below `AutoCast.Defensive.BarkskinBelowPct` (default 65)% | Barkskin when your health is low (works in any form) |
 | 2 | Nature's Grasp (53312) | yourself | you do NOT have Nature's Grasp (53312) | Nature's Grasp on yourself whenever it is missing (works in any form) |
-| 3 | Faerie Fire (770) | selected target | Faerie Fire (770) (from anyone) on the target missing or under 0s<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s | Faerie Fire ONLY when the target has neither Faerie Fire |
-| 4 | Insect Swarm (48468) | selected target | your Insect Swarm (48468) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Insect Swarm |
-| 5 | Moonfire (48463) | selected target | you have NOT learned Starfire (48465)<br>your Moonfire (48463) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Moonfire (low level: before Starfire is learned) |
-| 6 | Starfire (48465) | selected target | you have Eclipse (Lunar) (48518) | Starfire in Lunar Eclipse |
-| 7 | Wrath (48461) | selected target | you have Eclipse (Solar) (48517) | Wrath in Solar Eclipse |
-| 8 | Wrath (48461) | selected target | always (if the spell is ready and castable) | Wrath filler |
+| 3 | Starfire (48465) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Starfire |
+| 4 | Wrath (48461) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Wrath, until Starfire is learned |
+| 5 | Faerie Fire (770) | selected target | Faerie Fire (770) (from anyone) on the target missing or under 0s<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s | Faerie Fire ONLY when the target has neither Faerie Fire |
+| 6 | Insect Swarm (48468) | selected target | your Insect Swarm (48468) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Insect Swarm |
+| 7 | Moonfire (48463) | selected target | you have NOT learned Starfire (48465)<br>your Moonfire (48463) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Moonfire (low level: before Starfire is learned) |
+| 8 | Starfire (48465) | selected target | you have Eclipse (Lunar) (48518) | Starfire in Lunar Eclipse |
+| 9 | Wrath (48461) | selected target | you have Eclipse (Solar) (48517) | Wrath in Solar Eclipse |
+| 10 | Wrath (48461) | selected target | always (if the spell is ready and castable) | Wrath filler |
 
 ## Tree of Life (or no form with a friend selected)
 
@@ -75,10 +78,11 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 |---|---|---|---|---|
 | 1 | Barkskin (22812) | yourself | your health below `AutoCast.Defensive.BarkskinBelowPct` (default 65)% | Barkskin when your health is low (works in any form) |
 | 2 | Nature's Grasp (53312) | yourself | you do NOT have Nature's Grasp (53312) | Nature's Grasp on yourself whenever it is missing (works in any form) |
-| 3 | Faerie Fire (770) | selected target | Faerie Fire (770) (from anyone) on the target missing or under 0s<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s | Faerie Fire ONLY when the target has neither Faerie Fire |
-| 4 | Moonfire (48463) | selected target | your Moonfire (48463) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Moonfire |
-| 5 | Insect Swarm (48468) | selected target | your Insect Swarm (48468) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Insect Swarm |
-| 6 | Wrath (48461) | selected target | always (if the spell is ready and castable) | Wrath filler |
+| 3 | Wrath (48461) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Wrath |
+| 4 | Faerie Fire (770) | selected target | Faerie Fire (770) (from anyone) on the target missing or under 0s<br>Faerie Fire (Feral) (16857) (from anyone) on the target missing or under 0s | Faerie Fire ONLY when the target has neither Faerie Fire |
+| 5 | Moonfire (48463) | selected target | your Moonfire (48463) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Moonfire |
+| 6 | Insect Swarm (48468) | selected target | your Insect Swarm (48468) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Insect Swarm |
+| 7 | Wrath (48461) | selected target | always (if the spell is ready and castable) | Wrath filler |
 
 ### Friendly player selected (healing: only the target you selected)
 

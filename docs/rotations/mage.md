@@ -31,11 +31,13 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 |---|---|---|---|---|
 | 1 | Counterspell (2139) | selected target | the target is casting a spell right now | Counterspell (24 s cooldown): interrupts a target that is casting |
 | 2 | Pyroblast (42891) | selected target | you have Hot Streak (48108) | Pyroblast on Hot Streak |
-| 3 | Scorch (42859) | selected target | you have learned Improved Scorch (11095)<br>Improved Scorch (22959) (from anyone) on the target missing or under 5s | Scorch: Improved Scorch debuff missing or about to run out (only with the talent) |
-| 4 | Scorch (42859) | selected target | you have learned Improved Scorch (11095)<br>your Improved Scorch (22959) on the target with at least 0.001s left<br>your Improved Scorch (22959) on the target below 5 stacks | Scorch: build my Improved Scorch to 5 stacks (only with the talent) |
-| 5 | Living Bomb (55360) | selected target | your Living Bomb (55360) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Living Bomb |
-| 6 | Fire Blast (42873) | selected target | always (if the spell is ready and castable) | Fire Blast (8 s cooldown, instant) whenever it is ready |
-| 7 | Fireball (42833) | selected target | always (if the spell is ready and castable) | Fireball |
+| 3 | Pyroblast (42891) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Pyroblast by hand (talent), the only time its long cast costs nothing |
+| 4 | Fireball (42833) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Fireball without the talent |
+| 5 | Scorch (42859) | selected target | you have learned Improved Scorch (11095)<br>Improved Scorch (22959) (from anyone) on the target missing or under 5s | Scorch: Improved Scorch debuff missing or about to run out (only with the talent) |
+| 6 | Scorch (42859) | selected target | you have learned Improved Scorch (11095)<br>your Improved Scorch (22959) on the target with at least 0.001s left<br>your Improved Scorch (22959) on the target below 5 stacks | Scorch: build my Improved Scorch to 5 stacks (only with the talent) |
+| 7 | Living Bomb (55360) | selected target | your Living Bomb (55360) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Living Bomb |
+| 8 | Fire Blast (42873) | selected target | always (if the spell is ready and castable) | Fire Blast (8 s cooldown, instant) whenever it is ready |
+| 9 | Fireball (42833) | selected target | always (if the spell is ready and castable) | Fireball |
 
 ## Mage / Frost tree
 

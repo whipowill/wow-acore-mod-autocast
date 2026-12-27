@@ -29,7 +29,7 @@ NEEDS_VALUE = {"TargetHpBelowPct", "TargetHpAtLeastPct", "SelfHpBelowPct", "Powe
                "SelfAuraStacksAtLeast", "SelfAuraStacksBelow", "SelfAuraRemainingBelowMs", "SelfAuraRemainingAtLeastMs",
                "TargetAuraRemainingBelowMs", "TargetAuraRemainingAtLeastMineMs", "TargetAuraRemainingBelowAnyMs",
                "TargetAuraStacksAtLeastMine", "TargetAuraStacksBelowMine", "ComboPointsAtLeast", "ComboPointsBelow",
-               "EnemiesNearTargetBelow", "EnemiesNearTargetAtLeast", "FormHeldAtLeastMs", "EnergyAtMost", "RageAtMost", "ManaPctAtLeast"}
+               "EnemiesNearTargetBelow", "EnemiesNearTargetAtLeast", "FormHeldAtLeastMs", "EnergyAtMost", "RageAtMost", "ManaPctAtLeast", "SpecIs", "SpecIsNot"}
 NEEDS_FLAG = {"ConfigOn", "ConfigOff"}
 
 

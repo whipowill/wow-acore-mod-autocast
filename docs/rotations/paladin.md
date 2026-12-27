@@ -20,17 +20,18 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Hammer of Justice (10308) | selected target | the target is casting a spell right now | Hammer of Justice (60 s cooldown): stuns a target that is casting a spell |
-| 2 | Holy Shield (48952) | yourself | always (if the spell is ready and castable) | Holy Shield (Protection) |
-| 3 | Shield of Righteousness (61411) | selected target | always (if the spell is ready and castable) | Shield of Righteousness (needs a shield) |
-| 4 | Hammer of the Righteous (53595) | selected target | always (if the spell is ready and castable) | Hammer of the Righteous (Protection) |
-| 5 | Hammer of Wrath (48806) | selected target | always (if the spell is ready and castable) | Hammer of Wrath (core limits it to <20% hp) |
-| 6 | Judgement of Wisdom (53408) | selected target | always (if the spell is ready and castable) | Judgement (needs a seal up) |
-| 7 | Crusader Strike (35395) | selected target | always (if the spell is ready and castable) | Crusader Strike (Retribution) |
-| 8 | Divine Storm (53385) | selected target | always (if the spell is ready and castable) | Divine Storm (Retribution) |
-| 9 | Exorcism (48801) | selected target | you have The Art of War (53489) | Exorcism on an Art of War proc (talent rank 1) |
-| 10 | Exorcism (48801) | selected target | you have The Art of War (59578) | Exorcism on an Art of War proc (talent rank 2) |
-| 11 | Holy Shock (48825) | selected target | always (if the spell is ready and castable) | Holy Shock (damages an enemy; Holy) |
-| 12 | Consecration (48819) | yourself | always (if the spell is ready and castable) | Consecration |
+| 2 | Exorcism (48801) | selected target | the pull: nobody is in combat yet<br>the target is NOT within melee reach | OPENER (before the enemy reacts): Exorcism from range; skipped while you are running in |
+| 3 | Holy Shield (48952) | yourself | always (if the spell is ready and castable) | Holy Shield (Protection) |
+| 4 | Shield of Righteousness (61411) | selected target | always (if the spell is ready and castable) | Shield of Righteousness (needs a shield) |
+| 5 | Hammer of the Righteous (53595) | selected target | always (if the spell is ready and castable) | Hammer of the Righteous (Protection) |
+| 6 | Hammer of Wrath (48806) | selected target | always (if the spell is ready and castable) | Hammer of Wrath (core limits it to <20% hp) |
+| 7 | Judgement of Wisdom (53408) | selected target | always (if the spell is ready and castable) | Judgement (needs a seal up) |
+| 8 | Crusader Strike (35395) | selected target | always (if the spell is ready and castable) | Crusader Strike (Retribution) |
+| 9 | Divine Storm (53385) | selected target | always (if the spell is ready and castable) | Divine Storm (Retribution) |
+| 10 | Exorcism (48801) | selected target | you have The Art of War (53489) | Exorcism on an Art of War proc (talent rank 1) |
+| 11 | Exorcism (48801) | selected target | you have The Art of War (59578) | Exorcism on an Art of War proc (talent rank 2) |
+| 12 | Holy Shock (48825) | selected target | always (if the spell is ready and castable) | Holy Shock (damages an enemy; Holy) |
+| 13 | Consecration (48819) | yourself | the target is within melee reach | Consecration |
 
 ### Friendly player selected (healing: only the target you selected)
 

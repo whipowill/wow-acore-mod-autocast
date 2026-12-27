@@ -124,6 +124,12 @@ Groups can be nested.
 | `InMeleeRange` / `OutOfMeleeRange` | | the selected target is / is not within melee reach |
 | `NoMeleeSpellQueued` | | no "next melee swing" ability (Heroic Strike, Cleave, Maul, Raptor Strike) is already waiting. Put it on those abilities so they are not queued twice. |
 | `ManaPctAtLeast` | value | mana (not the form's power) is at least this % of its maximum |
+| `TargetAttackingOther` | | the target is attacking someone other than you (the taunt condition) |
+| `NotInBattleground` | | you are not in a battleground or arena |
+| `DebuffWorthIt` | | an area weakening debuff (Demoralizing Roar / Shout, Thunder Clap) is worth its rage on this target: false for a caster (mage / priest / warlock class), a target below `AutoCast.Debuff.MinTargetHpPct`, or one `AutoCast.Debuff.TrivialLevels` or more levels below you; always true with `AutoCast.Debuff.EnemiesAlways` or more enemies near. See `AutoCast.conf.dist`. |
+| `TargetWorthIt` | | a debuff that helps against any target (Hunter's Mark) is worth its cast: false for a target below `AutoCast.Debuff.MinTargetHpPct`, or one `AutoCast.Debuff.TrivialLevels` or more below you |
+| `SpecIs` / `SpecIsNot` | value | most of the player's talents are / are not in this tree: 0, 1 or 2, in the order of the talent window (hunter: 0 Beast Mastery, 1 Marksmanship, 2 Survival). Without talents: in none. |
+| `Opening` | | the pull: neither you nor the target is in combat yet, and AutoCast has not just cast at it. Put a cast-time spell behind it: that one cast is free. Off with `AutoCast.Opener.Enable = 0`. |
 | `SpellKnown` / `SpellUnknown` | id | the player has / has not learned any rank of this spell (separates talent-only buttons in a shared list) |
 
 ### Config numbers (`"config": "NAME"`)
@@ -142,6 +148,7 @@ Groups can be nested.
 | `RAGE_DUMP_BEAR` | `AutoCast.Rage.BearDumpAbove` | BEAR: Maul and filler Swipe only above this much rage |
 | `RAGE_STARVED` | `AutoCast.Rage.StarvedBelow` | rage generators (Bloodrage) when rage is below this |
 | `BARKSKIN_PCT` | `AutoCast.Defensive.BarkskinBelowPct` | druid: Barkskin below this % of your health |
+| `PRIEST_SHIELD_PCT` | `AutoCast.Defensive.PowerWordShieldBelowPct` | priest: Power Word: Shield on yourself below this % of your health |
 | `SHAMAN_RAGE_HP_PCT` | `AutoCast.Defensive.ShamanisticRageHpBelowPct` | shaman: Shamanistic Rage below this % of your health |
 | `SHAMAN_RAGE_MANA_PCT` | `AutoCast.Defensive.ShamanisticRageManaBelowPct` | ... or below this % of your mana |
 | `DK_DEF_PCT` | `AutoCast.Defensive.DeathKnightBelowPct` | death knight: Rune Tap / Vampiric Blood below this % of your health |

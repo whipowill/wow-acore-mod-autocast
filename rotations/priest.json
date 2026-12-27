@@ -26,7 +26,10 @@
       "name": "Priest / no form (damage on enemies, heals on friends)",
       "meleeAutoAttack": false,
       "rotation": [
+        {"spell": 48066, "name": "Power Word: Shield", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "PRIEST_SHIELD_PCT"}, {"if": "SelfAuraMissing", "id": 48066, "name": "Power Word: Shield"}, {"if": "SelfAuraMissing", "id": 6788, "name": "Weakened Soul"}], "note": "Power Word: Shield on yourself when your health is low (not while shielded or Weakened Soul)"},
         {"spell": 15487, "name": "Silence", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting"},
+        {"spell": 48135, "name": "Holy Fire", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Holy Fire, the hardest hit for its cast time"},
+        {"spell": 48123, "name": "Smite", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Smite, until Holy Fire is learned or while it is on cooldown"},
         {"spell": 48125, "name": "Shadow Word: Pain", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48125, "name": "Shadow Word: Pain"}], "note": "Shadow Word: Pain"},
         {"spell": 48135, "name": "Holy Fire", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48135, "name": "Holy Fire"}], "note": "Holy Fire"},
         {"spell": 53007, "name": "Penance", "aim": "target", "note": "Penance (Discipline)"},
@@ -50,7 +53,9 @@
       "name": "Priest / Shadowform",
       "meleeAutoAttack": false,
       "rotation": [
+        {"spell": 48066, "name": "Power Word: Shield", "aim": "self", "when": [{"if": "SelfHpBelowPct", "config": "PRIEST_SHIELD_PCT"}, {"if": "SelfAuraMissing", "id": 48066, "name": "Power Word: Shield"}, {"if": "SelfAuraMissing", "id": 6788, "name": "Weakened Soul"}], "note": "Power Word: Shield on yourself when your health is low (not while shielded or Weakened Soul)"},
         {"spell": 15487, "name": "Silence", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting"},
+        {"spell": 48127, "name": "Mind Blast", "aim": "target", "when": [{"if": "Opening"}], "note": "OPENER (before the enemy reacts): Mind Blast"},
         {"spell": 48125, "name": "Shadow Word: Pain", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48125, "name": "Shadow Word: Pain"}], "note": "Shadow Word: Pain"},
         {"spell": 48160, "name": "Vampiric Touch", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48160, "name": "Vampiric Touch"}], "note": "Vampiric Touch (refreshed before it drops, allowing for its cast time)"},
         {"spell": 48300, "name": "Devouring Plague", "aim": "target", "when": [{"if": "TargetAuraMissingMine", "id": 48300, "name": "Devouring Plague"}], "note": "Devouring Plague"},
