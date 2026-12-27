@@ -33,6 +33,14 @@ AutoCast.DefaultOn = 0
 AutoCast.TickMs = 250
 
 #
+# AutoCast.Hunter.CancelTravelAspects
+#     Description: While a hunter is in combat, cancel their own Aspect of the Cheetah / Aspect of the Pack (both daze on every hit). No other aspect is put on: that stays
+#                  the player's choice. 0 = leave them on.
+#     Default:     1
+#
+AutoCast.Hunter.CancelTravelAspects = 1
+
+#
 # AutoCast.SkipImmune.Enable
 #     Description: Before casting at an enemy, ask whether it is immune to the spell (Serpent Sting on a mob that can not be poisoned, Frostbolt on a frost elemental ...) and
 #                  if so skip that row and go on with the next one. All classes and attack spells; area spells still go off when another enemy is near. 0 = cast anyway.
