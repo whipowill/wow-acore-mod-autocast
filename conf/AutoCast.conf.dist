@@ -41,6 +41,15 @@ AutoCast.TickMs = 250
 AutoCast.Hunter.CancelTravelAspects = 1
 
 #
+# AutoCast.Pet
+#     Description: Hunters: while AutoCast is on it also chooses the abilities of your pet, by the rules in rotations/pet/hunter.json, whatever is set to autocast on the
+#                  pet bar (the server would pick one of those at random). Your own presses always work. This is what a character starts with; each player changes
+#                  their own with .autocast pet [on|off|toggle|default]. 0 = the normal pet bar.
+#     Default:     1
+#
+AutoCast.Pet = 1
+
+#
 # AutoCast.SkipImmune.Enable
 #     Description: Before casting at an enemy, ask whether it is immune to the spell (Serpent Sting on a mob that can not be poisoned, Frostbolt on a frost elemental ...) and
 #                  if so skip that row and go on with the next one. All classes and attack spells; area spells still go off when another enemy is near. 0 = cast anyway.

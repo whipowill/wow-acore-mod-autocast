@@ -103,7 +103,7 @@ namespace
     bool IsSavedFlag(CfgFlag f)
     {
         return f == CF_DRUID_AUTOSHIFT || f == CF_DRUID_PREFER_BEAR || f == CF_DRUID_BEARWEAVE || f == CF_DRUID_SNARESHIFT || f == CF_DRUID_PREDATORY_HEAL ||
-               f == CF_AUTOLOOT || f == CF_AUTOLOOT_GREY || f == CF_AUTOLOOT_TRADE || f == CF_AUTOLOOT_ALL;
+               f == CF_AUTOLOOT || f == CF_AUTOLOOT_GREY || f == CF_AUTOLOOT_TRADE || f == CF_AUTOLOOT_ALL || f == CF_PET;
     }
     void SaveFlag(Player* p, CfgFlag f, int8 ov)
     {
@@ -113,6 +113,8 @@ namespace
             CharacterDatabase.Execute("REPLACE INTO autocast_flags (guid, flag, val) VALUES ({}, {}, {})", p->GetGUID().GetCounter(), uint32(f), uint32(ov ? 1 : 0));
     }
 }
+
+State* AutoCast::FindState(Player* player) { return player->CustomData.Get<State>(STATE_KEY); }
 
 class AutoCast_PlayerScript : public PlayerScript
 {
@@ -208,6 +210,7 @@ public:
         AutoLootTick(p, *st, diff);             // so does auto loot (.autoloot)
         if (!st->on)
             return;
+        PetTick(p, *st, diff);                  // a hunter's pet has its own rules and global cooldown (PetRotation.cpp)
         RetargetTick(p, *st, diff);             // part of AutoCast: needs AutoCast.Enable and .autocast on for this player
 
         // a held cast (see AutoCast_ServerScript): send it again as soon as the global cooldown / own cast is over, or after at most 1 s
@@ -270,6 +273,26 @@ public:
         if (!session)
             return true;
         uint16 const op = packet.GetOpcode();
+        if (op == CMSG_PET_ACTION || op == CMSG_PET_CAST_SPELL)          // your own pet button: PetRotation.cpp must let it through
+        {
+            if (Player* hunter = session->GetPlayer(); hunter && hunter->getClass() == CLASS_HUNTER)
+                if (State* st = FindState(hunter))
+                {
+                    WorldPacket pk(packet);
+                    pk.rpos(0);
+                    ObjectGuid pet;
+                    uint32 action = 0;
+                    pk >> pet;
+                    if (op == CMSG_PET_CAST_SPELL)
+                    {
+                        uint8 castCount = 0;
+                        pk >> castCount;
+                    }
+                    pk >> action;
+                    PetPressed(*st, op == CMSG_PET_ACTION ? UNIT_ACTION_BUTTON_ACTION(action) : action);
+                }
+            return true;
+        }
         if (op != CMSG_CAST_SPELL && op != CMSG_USE_ITEM && op != CMSG_CANCEL_AURA)
             return true;
         if (!ModuleEnabled())
@@ -511,6 +534,7 @@ public:
             handler->PSendSysMessage("AutoCast commands:");
             handler->PSendSysMessage("  .autocast [on||off||toggle]   turn the rotation on / off, or show whether it is on (remembered per character)");
             handler->PSendSysMessage("  .autocast debug [on||off||toggle]   show each spell AutoCast casts in your chat (not saved)");
+            handler->PSendSysMessage("  .autocast pet [on||off||toggle||default]   hunter: AutoCast chooses your pet's abilities, whatever is set to autocast on the pet bar (SAVED per character)");
             handler->PSendSysMessage("  .autocast druid bearweave [on||off||toggle||default]   druid: weave cat <-> bear by energy / rage (SAVED per character)");
             handler->PSendSysMessage("  .autocast druid autoshift [on||off||toggle||default]   druid: enter Cat / Bear Form when you have a target and no form; stops below the mana floor (SAVED per character)");
             handler->PSendSysMessage("  .autocast druid bear [on||off||toggle||default]   druid: AutoShift enters Bear Form instead of Cat Form (SAVED per character)");
@@ -520,6 +544,27 @@ public:
             handler->PSendSysMessage("  .autoloot [on||off||toggle]   take gold from corpses near you; .autoloot <grey||trade||all> [on||off||toggle||default] chooses the items (SAVED per character)");
             handler->PSendSysMessage("  'default' puts a druid switch back to the server config value; the config file sets what each one starts as.");
             handler->PSendSysMessage("  Your own key presses always pause AutoCast for a moment; a press that is a little early is held and sent right after the global cooldown.");
+            return true;
+        }
+
+        // .autocast pet [on|off|toggle|default]: AutoCast chooses a hunter pet's abilities (PetRotation.cpp). SAVED per character.
+        if (a == "pet" || a.rfind("pet ", 0) == 0)
+        {
+            std::string arg = a.size() > 3 ? a.substr(3) : "";
+            arg.erase(0, arg.find_first_not_of(' '));
+            int8& ov = st->flagOv[CF_PET];
+            if (arg == "on")            ov = 1;
+            else if (arg == "off")      ov = 0;
+            else if (arg == "toggle")   ov = FlagIsOn(*st, CF_PET) ? 0 : 1;
+            else if (arg == "default")  ov = -1;
+            else if (!arg.empty())
+            {
+                handler->PSendSysMessage("Usage: .autocast pet [on||off||toggle||default]");
+                return true;
+            }
+            if (!arg.empty())
+                SaveFlag(p, CF_PET, ov);
+            handler->PSendSysMessage("AutoCast for your hunter pet: {}{}", FlagIsOn(*st, CF_PET) ? "ON" : "OFF", st->on ? "" : " (AutoCast itself is off, so your pet bar works as usual)");
             return true;
         }
 
@@ -603,7 +648,7 @@ public:
         else if (a == "toggle")  st->on = !st->on;
         else if (!a.empty())
         {
-            handler->PSendSysMessage("Usage: .autocast [on||off||toggle||debug||druid||help]   (no argument = show the current state)   ||   auto fishing: .autofish [on||off||toggle]");
+            handler->PSendSysMessage("Usage: .autocast [on||off||toggle||debug||pet||druid||help]   (no argument = show the current state)   ||   auto fishing: .autofish [on||off||toggle]");
             return true;
         }
 
@@ -627,8 +672,11 @@ public:
     }
 };
 
+void AddAutoCastPetScripts();    // PetRotation.cpp
+
 void AddAutoCastScripts()
 {
+    AddAutoCastPetScripts();
     new AutoCast_PlayerScript();
     new AutoCast_WorldScript();
     new AutoCast_CommandScript();

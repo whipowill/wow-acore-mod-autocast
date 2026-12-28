@@ -57,6 +57,7 @@ namespace AutoCast
         CF_AUTOLOOT_GREY,          // AutoCast.AutoLoot.Grey            .autoloot grey: also grey (Poor quality) items
         CF_AUTOLOOT_TRADE,         // AutoCast.AutoLoot.Trade           .autoloot trade: also trade materials (trade goods and gems that stack)
         CF_AUTOLOOT_ALL,           // AutoCast.AutoLoot.All             .autoloot all: take EVERY item (default off)
+        CF_PET,                    // AutoCast.Pet                      .autocast pet: AutoCast chooses the abilities of a hunter's pet (PetRotation.cpp)
         CF_COUNT
     };
     enum CfgNum : int32
@@ -218,6 +219,15 @@ namespace AutoCast
         // the pull (Cond::Opening): the last enemy AutoCast finished a cast at, and when (game time ms)
         ObjectGuid openedTarget;
         uint32   openedAtMs = 0;
+        // hunter pet (PetRotation.cpp); times are game time ms, 0 = never
+        struct PetAreaHit { uint32 atMs; uint32 amount; };
+        std::vector<PetAreaHit> petAreaHits;     // area damage the pet took in the last seconds
+        uint32   petHitMs = 0;
+        uint32   ownerHitMs = 0;
+        uint32   petAccMs = 0;
+        uint32   petPressSpell = 0;              // the last pet ability the player pressed, and when
+        uint32   petPressMs = 0;
+        bool     petCasting = false;             // true while AutoCast itself makes the pet cast
     };
 
     // profiles (Profiles.cpp loads them from rotations/*.json when the server starts)
@@ -231,6 +241,11 @@ namespace AutoCast
     void AutoLootTick(Player* player, State& st, uint32 diffMs);   // AutoLoot.cpp: take gold / grey / trade items from corpses within loot distance
     bool FlagIsOn(State const& st, CfgFlag f);                      // a config switch with the player's own override applied
     void RetargetTick(Player* player, State& st, uint32 diffMs);   // Retarget.cpp: Warden Lua payload that picks a new target in combat
+    State* FindState(Player* player);                               // AutoCast.cpp: null when the player has none
+    std::string RotationsDir();                                     // Profiles.cpp
+    bool IsSpellBlocked(SpellInfo const* info);                     // Engine.cpp: on AutoCast.Blocklist
+    void PetTick(Player* player, State& st, uint32 diffMs);         // PetRotation.cpp: call every update while `on`
+    void PetPressed(State& st, uint32 spellId);                     // PetRotation.cpp: the player pressed a pet ability
     void FishTick(Player* player, State& st, uint32 diffMs);   // Fishing.cpp: call every update while the player has fishing on
 
     // engine (Engine.cpp)

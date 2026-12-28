@@ -43,6 +43,7 @@ namespace AutoCast
             { "AutoCast.AutoLoot.Grey",         true  },   // CF_AUTOLOOT_GREY
             { "AutoCast.AutoLoot.Trade",        true  },   // CF_AUTOLOOT_TRADE
             { "AutoCast.AutoLoot.All",          false },   // CF_AUTOLOOT_ALL
+            { "AutoCast.Pet",                   true  },   // CF_PET
         };
         struct NumDef { char const* key; int32 def; };
         // !! THE ORDER HERE MUST MATCH enum CfgNum IN Engine.h, ENTRY FOR ENTRY !!
@@ -582,6 +583,7 @@ namespace AutoCast
         return ok ? st.profile->friendlyActions : none;
     }
 
+    bool IsSpellBlocked(SpellInfo const* info) { return IsBlocked(info); }
     bool FlagIsOn(State const& st, CfgFlag f) { return FlagFor(st, int32(f)); }
 
     void Tick(Player* p, State& st, uint32 elapsedMs)

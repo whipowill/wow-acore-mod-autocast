@@ -61,7 +61,7 @@ namespace AutoCast
         constexpr IdxName kFlags[] =
         {
             AC_F(DRUID_AUTOSHIFT), AC_F(DRUID_PREFER_BEAR), AC_F(DRUID_BEARWEAVE), AC_F(DRUID_PREDATORY_HEAL), AC_F(HEAL_AOE_PULSE), AC_F(HEAL_SINGLE),
-            AC_F(DRUID_SNARESHIFT), AC_F(AUTOLOOT), AC_F(AUTOLOOT_GREY), AC_F(AUTOLOOT_TRADE), AC_F(AUTOLOOT_ALL),
+            AC_F(DRUID_SNARESHIFT), AC_F(AUTOLOOT), AC_F(AUTOLOOT_GREY), AC_F(AUTOLOOT_TRADE), AC_F(AUTOLOOT_ALL), AC_F(PET),
         };
 #undef AC_F
         static_assert(std::size(kFlags) == CF_COUNT, "kFlags must list every CfgFlag of Engine.h");
@@ -291,25 +291,6 @@ namespace AutoCast
                 all.push_back(std::move(p));
         }
 
-        // where the files are: AutoCast.Rotations.Path, else the rotations/ folder next to src/ of the module this binary was compiled from
-        std::string RotationsDir()
-        {
-            std::string dir = sConfigMgr->GetOption<std::string>("AutoCast.Rotations.Path", "");
-            if (dir.empty())
-            {
-                std::string src = __FILE__;                           // .../<module>/src/Profiles.cpp
-                for (int up = 0; up < 2; ++up)
-                {
-                    size_t const slash = src.find_last_of("/\\");
-                    src = slash == std::string::npos ? std::string(".") : src.substr(0, slash);
-                }
-                dir = src + "/rotations";
-            }
-            while (!dir.empty() && (dir.back() == '/' || dir.back() == '\\'))
-                dir.pop_back();
-            return dir;
-        }
-
         std::vector<Profile> Load()
         {
             std::vector<Profile> all;
@@ -325,6 +306,25 @@ namespace AutoCast
             static std::vector<Profile> const profiles = Load();
             return profiles;
         }
+    }
+
+    // where the files are: AutoCast.Rotations.Path, else the rotations/ folder next to src/ of the module this binary was compiled from
+    std::string RotationsDir()
+    {
+        std::string dir = sConfigMgr->GetOption<std::string>("AutoCast.Rotations.Path", "");
+        if (dir.empty())
+        {
+            std::string src = __FILE__;                           // .../<module>/src/Profiles.cpp
+            for (int up = 0; up < 2; ++up)
+            {
+                size_t const slash = src.find_last_of("/\\");
+                src = slash == std::string::npos ? std::string(".") : src.substr(0, slash);
+            }
+            dir = src + "/rotations";
+        }
+        while (!dir.empty() && (dir.back() == '/' || dir.back() == '\\'))
+            dir.pop_back();
+        return dir;
     }
 
     Profile const* FindProfile(uint8 classId, uint8 tree)

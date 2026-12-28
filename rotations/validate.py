@@ -221,6 +221,44 @@ def load_file(path, rep):
     return out
 
 
+def check_pet_file(path, rep):
+    """rotations/pet/*.json (hunter pet abilities, src/PetRotation.cpp); returns the number of rules"""
+    base = "pet/" + os.path.basename(path)
+    src = open(os.path.join(HERE, "..", "src", "PetRotation.cpp"), encoding="utf-8").read()
+    block = src[src.index("#define AC_PET_CONDS(X)"):src.index("enum class PC")]
+    conds = {m[0]: m[1] or "" for m in re.findall(r"X\((\w+)\)[ \t]*(/\*.*?\*/)?", block)}
+    try:
+        rules = json.load(open(path, encoding="utf-8"))["rules"]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        rep.err(base, "not valid: %s" % e)
+        return 0
+    for i, r in enumerate(rules):
+        w = "%s rules[%d] (%s)" % (base, i, r.get("note", "?"))
+        unknown = set(r) - {"note", "aim", "special", "petDead", "spells", "whenAny"}
+        if unknown:
+            rep.err(w, "unknown key(s): %s" % ", ".join(sorted(unknown)))
+        if not isinstance(r.get("note"), str):
+            rep.err(w, "\"note\" is missing")
+        if r.get("aim", "target") not in ("target", "self", "owner"):
+            rep.err(w, "\"aim\" must be target, self or owner")
+        if not r.get("spells") or not all(isinstance(s, dict) and is_int(s.get("spell")) for s in r["spells"]):
+            rep.err(w, "\"spells\" must be a list of { \"spell\": id, \"name\": ... }")
+        for g in r.get("whenAny", []):
+            if not isinstance(g, list) or not g:
+                rep.err(w, "\"whenAny\" must be a list of non-empty lists of conditions")
+                continue
+            for c in g:
+                c = {"if": c} if isinstance(c, str) else c
+                t = c.get("if")
+                if t not in conds:
+                    rep.err(w, "unknown condition %r (see the list at the top of src/PetRotation.cpp)" % t)
+                    continue
+                for key, mark in (("value", "/* v"), ("id", "/* id")):
+                    if conds[t].startswith(mark) != is_int(c.get(key)):
+                        rep.err(w, "%s: \"%s\" is %s" % (t, key, "missing" if conds[t].startswith(mark) else "not used"))
+    return len(rules)
+
+
 def main(argv):
     files = [os.path.join(HERE, a) if not os.path.isabs(a) and not os.path.exists(a) else a for a in argv] or \
             sorted(os.path.join(HERE, f) for f in os.listdir(HERE) if f.endswith(".json"))
@@ -230,6 +268,10 @@ def main(argv):
         ps = load_file(f, rep)
         if ps:
             total += sum(len(p["rotation"]) + len(p["friendly"]) for p in ps)
+    if not argv:
+        pets = [os.path.join(HERE, "pet", f) for f in sorted(os.listdir(os.path.join(HERE, "pet"))) if f.endswith(".json")]
+        total += sum(check_pet_file(f, rep) for f in pets)
+        files += pets
     for w in rep.warnings:
         print("warning:", w)
     for e in rep.errors:

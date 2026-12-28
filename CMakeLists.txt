@@ -6,6 +6,7 @@ AC_ADD_SCRIPT("${CMAKE_CURRENT_LIST_DIR}/src/Profiles.cpp")
 AC_ADD_SCRIPT("${CMAKE_CURRENT_LIST_DIR}/src/Fishing.cpp")
 AC_ADD_SCRIPT("${CMAKE_CURRENT_LIST_DIR}/src/Retarget.cpp")
 AC_ADD_SCRIPT("${CMAKE_CURRENT_LIST_DIR}/src/AutoLoot.cpp")
+AC_ADD_SCRIPT("${CMAKE_CURRENT_LIST_DIR}/src/PetRotation.cpp")
 
 AC_ADD_SCRIPT_LOADER("AutoCast" "${CMAKE_CURRENT_LIST_DIR}/src/AutoCast.h")
 

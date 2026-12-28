@@ -197,3 +197,8 @@ Also left out on purpose: cooldowns of a minute or more, trinkets, potions, buff
    class **no rotation** until it is fixed; the other classes are not affected.
 
 Where the files are read from: `AutoCast.Rotations.Path` in `AutoCast.conf`; when empty, the `rotations/` folder of the module the server was compiled from.
+
+## Hunter pets
+
+`pet/hunter.json` holds the rules for the abilities of a hunter's pet. They have their own, shorter format (explained in the file's `_help`) and their own conditions
+(listed at the top of `src/PetRotation.cpp`). `validate.py` checks this file too.
