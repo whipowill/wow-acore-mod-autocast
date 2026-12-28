@@ -209,7 +209,15 @@ public:
         FishTick(p, *st, diff);                 // auto fishing runs independently of the combat rotation
         AutoLootTick(p, *st, diff);             // so does auto loot (.autoloot)
         if (!st->on)
+        {
+            if (st->ourSwing)                   // switched off in a fight: nobody else would end the Auto Shot AutoCast started (the client does not know about it)
+            {
+                st->ourSwing = false;
+                if (p->getClass() == CLASS_HUNTER && p->GetCurrentSpell(CURRENT_AUTOREPEAT_SPELL))
+                    p->InterruptSpell(CURRENT_AUTOREPEAT_SPELL);
+            }
             return;
+        }
         PetTick(p, *st, diff);                  // a hunter's pet has its own rules and global cooldown (PetRotation.cpp)
         RetargetTick(p, *st, diff);             // part of AutoCast: needs AutoCast.Enable and .autocast on for this player
 

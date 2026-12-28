@@ -586,6 +586,14 @@ namespace AutoCast
     bool IsSpellBlocked(SpellInfo const* info) { return IsBlocked(info); }
     bool FlagIsOn(State const& st, CfgFlag f) { return FlagFor(st, int32(f)); }
 
+    // the core's own minimum range rule for bows, guns and crossbows (Spell::CheckRange), our "shoot at any range" option included
+    static bool TooCloseToShoot(Player* p, Unit* target, SpellInfo const* shot)
+    {
+        if (!shot->RangeEntry || shot->RangeEntry->Flags != SPELL_RANGE_RANGED || AC_OPT(bool, "Hunter.ShootAtAnyRange", false))
+            return false;
+        return p->IsWithinRange(target, p->GetSpellMinRangeForTarget(target, shot) + p->GetMeleeRange(target));
+    }
+
     void Tick(Player* p, State& st, uint32 elapsedMs)
     {
         st.aoeAgeMs = std::min<uint32>(st.aoeAgeMs + elapsedMs, 1000000);
@@ -630,6 +638,11 @@ namespace AutoCast
             st.ourSwing = false;
             return;
         }
+        // TOO CLOSE (hunter): the core keeps Auto Shot running when the enemy steps inside its minimum range, only without firing, and the client then holds the bow drawn
+        // for the rest of the fight. End it; the Auto Shot row starts it again once there is room. Before every pause below, so mashing Raptor Strike does not delay it.
+        if (Spell* shot = p->getClass() == CLASS_HUNTER ? p->GetCurrentSpell(CURRENT_AUTOREPEAT_SPELL) : nullptr)
+            if (Unit* at = shot->m_targets.GetUnitTarget(); at && TooCloseToShoot(p, at, shot->GetSpellInfo()))
+                p->InterruptSpell(CURRENT_AUTOREPEAT_SPELL);
         // mid-cast or channeling: do not interrupt (a repeating Auto Shot does not count)
         if (p->IsNonMeleeSpellCast(false, false, true))
             return;
