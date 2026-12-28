@@ -266,6 +266,13 @@ class AutoCast_WorldScript : public WorldScript
 public:
     AutoCast_WorldScript() : WorldScript("AutoCast_WorldScript") { }
     void OnAfterConfigLoad(bool /*reload*/) override { ++g_cfgGeneration; }
+
+    // switches of deleted characters: their numbers can be given to new ones after a restart
+    void OnStartup() override
+    {
+        for (char const* table : { "autocast_settings", "autocast_flags" })
+            CharacterDatabase.DirectExecute("DELETE FROM {} WHERE guid NOT IN (SELECT guid FROM characters)", table);
+    }
 };
 
 // The player's cast REQUEST arrives before the server decides whether it can start. A press that comes a few milliseconds before AutoCast's own spell ended
