@@ -487,7 +487,13 @@ public:
         {
             if (hunter->getClass() == CLASS_HUNTER)
                 if (State* st = FindState(hunter))
+                {
                     st->ownerHitMs = NowMs();
+                    // TRAVEL ASPECTS: Cheetah and Pack daze you (and with Pack your group) when you are hit, so your own one goes with the first damage
+                    if (st->on && AC_OPT(bool, "AutoCast.Hunter.CancelTravelAspects", true))
+                        for (uint32 aspect : { 5118u /*Cheetah*/, 13159u /*Pack*/ })
+                            hunter->RemoveAurasDueToSpell(aspect, hunter->GetGUID());
+                }
         }
         else if (Player* owner = HunterOf(victim))
             if (State* st = FindState(owner))

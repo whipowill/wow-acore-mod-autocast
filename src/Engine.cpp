@@ -44,7 +44,7 @@ namespace AutoCast
             { "AutoCast.AutoLoot.Trade",        true  },   // CF_AUTOLOOT_TRADE
             { "AutoCast.AutoLoot.All",          false },   // CF_AUTOLOOT_ALL
             { "AutoCast.Pet",                   true  },   // CF_PET
-            { "AutoCast.Hunter.Aspects",        true  },   // CF_HUNTER_ASPECTS
+            { "AutoCast.Hunter.Aspects",        false },   // CF_HUNTER_ASPECTS
         };
         struct NumDef { char const* key; int32 def; };
         // !! THE ORDER HERE MUST MATCH enum CfgNum IN Engine.h, ENTRY FOR ENTRY !!
@@ -627,10 +627,6 @@ namespace AutoCast
 
         if (!p->IsAlive() || p->IsMounted() || p->IsInFlight())
             return;
-        // TRAVEL ASPECTS (hunter): Cheetah and Pack daze you (and with Pack your group) on every hit, so your own one is cancelled in combat. Before every pause below: always.
-        if (p->getClass() == CLASS_HUNTER && p->IsInCombat() && AC_OPT(bool, "AutoCast.Hunter.CancelTravelAspects", true))
-            for (uint32 aspect : { 5118u /*Cheetah*/, 13159u /*Pack*/ })
-                p->RemoveAurasDueToSpell(aspect, p->GetGUID());
         // Stealth (Stealth, Prowl, Shadowmeld): do nothing at all, not even auto-attack, so nothing breaks the stealth or opens the fight for the player
         if (p->HasStealthAura() && AC_OPT(bool, "AutoCast.PauseInStealth", true))
         {

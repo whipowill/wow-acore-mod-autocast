@@ -73,8 +73,8 @@ These are not big cooldowns. AutoCast does not cast them because they are not pa
 | Aspect of the Wild | buff / seal / aura: set up before the fight, not part of a rotation |
 | Aspect of the Beast | buff / seal / aura: set up before the fight, not part of a rotation |
 | Trueshot Aura | buff / seal / aura: set up before the fight, not part of a rotation |
-| Aspect of the Cheetah | travel only: never cast, and cancelled as soon as you are in combat |
-| Aspect of the Pack | travel only: never cast, and cancelled as soon as you are in combat |
+| Aspect of the Cheetah | travel only: never cast, and cancelled as soon as you take damage |
+| Aspect of the Pack | travel only: never cast, and cancelled as soon as you take damage |
 | Mend Pet | pet / summon: set up before the fight |
 | Call Pet | pet / summon: set up before the fight |
 | Revive Pet | pet / summon: set up before the fight |

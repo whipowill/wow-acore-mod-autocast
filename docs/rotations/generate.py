@@ -246,7 +246,7 @@ NOT_IN_ROTATION = {
     "HUNTER": [(["Disengage"], R_MOVE), (["Freezing Trap", "Frost Trap", "Snake Trap", "Immolation Trap", "Explosive Trap"], "trap: placed on the ground, your decision"),
                (["Concussive Shot", "Scatter Shot", "Scare Beast"], R_CTRL), (["Distracting Shot", "Misdirection"], R_TAUNT + " (or threat transfer)"),
                (["Aspect of the Wild", "Aspect of the Beast", "Trueshot Aura"], R_BUFF),
-               (["Aspect of the Cheetah", "Aspect of the Pack"], "travel only: never cast, and cancelled as soon as you are in combat"),
+               (["Aspect of the Cheetah", "Aspect of the Pack"], "travel only: never cast, and cancelled as soon as you take damage"),
                (["Mend Pet", "Call Pet", "Revive Pet", "Dismiss Pet"], R_PET), (["Feign Death", "Tranquilizing Shot", "Flare"], R_UTIL), (["Volley"], R_AOE), (["Kill Command"], R_LATER + " (a pet button)")],
     "PALADIN": [(["Repentance", "Turn Evil"], R_CTRL), (["Hand of Reckoning", "Righteous Defense"], R_TAUNT),
                 (["Seal of Righteousness", "Seal of Command", "Seal of Vengeance", "Seal of Wisdom", "Seal of Light", "Seal of Justice", "Seal of Corruption"], "seal: the choice of seal is yours; Judgement needs one up"),
