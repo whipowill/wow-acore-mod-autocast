@@ -58,6 +58,7 @@ namespace AutoCast
         CF_AUTOLOOT_TRADE,         // AutoCast.AutoLoot.Trade           .autoloot trade: also trade materials (trade goods and gems that stack)
         CF_AUTOLOOT_ALL,           // AutoCast.AutoLoot.All             .autoloot all: take EVERY item (default off)
         CF_PET,                    // AutoCast.Pet                      .autocast pet: AutoCast chooses the abilities of a hunter's pet (PetRotation.cpp)
+        CF_HUNTER_ASPECTS,         // AutoCast.Hunter.Aspects           hunters: Hawk / Dragonhawk in a fight, Viper when low on mana, Monkey for Survival in melee
         CF_COUNT
     };
     enum CfgNum : int32
@@ -84,6 +85,8 @@ namespace AutoCast
         CN_DEBUFF_TRIVIAL_LEVELS,  // AutoCast.Debuff.TrivialLevels     ... nor on a target this many levels (or more) below you; 0 = never skip for level
         CN_DEBUFF_ENEMIES,         // AutoCast.Debuff.EnemiesAlways     ... unless at least this many enemies are in combat around you (the debuff hits them all); 0 = never
         CN_PRIEST_SHIELD_PCT,      // AutoCast.Defensive.PowerWordShieldBelowPct   priest: Power Word: Shield on yourself below this % of your health
+        CN_VIPER_BELOW_PCT,        // AutoCast.Hunter.ViperBelowPct     hunter: Aspect of the Viper below this % of your mana; 0 = never
+        CN_VIPER_UNTIL_PCT,        // AutoCast.Hunter.ViperUntilPct     ... and back to the normal aspect at this %
         CN_COUNT
     };
 
@@ -120,6 +123,7 @@ namespace AutoCast
         DebuffWorthIt,                       // an area weakening debuff (Demoralizing Roar / Shout, Thunder Clap) is worth its rage on this target: see AutoCast.Debuff.* (Engine.cpp)
         TargetWorthIt,                       // a debuff that helps against any target (Hunter's Mark) is worth its cast: the target is not nearly dead and not trivial (AutoCast.Debuff.*)
         SpecIs, SpecIsNot,                   // v = talent tree 0..2 (order of the talent UI): most of your talents are / are not in it (no talents yet = in none)
+        HasRangedWeapon,                     // a bow, gun, crossbow ... is equipped and not broken
         Opening                              // the pull: neither you nor the target is in combat yet, and AutoCast has not just cast at it (a bolt may still be in the air)
     };
 

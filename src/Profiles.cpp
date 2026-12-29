@@ -51,7 +51,7 @@ namespace AutoCast
             AC_C(ConfigOn), AC_C(ConfigOff),
             AC_C(AutoShotIdle), AC_C(TargetCasting), AC_C(InMeleeRange), AC_C(OutOfMeleeRange), AC_C(NoMeleeSpellQueued),
             AC_C(ManaPctAtLeast), AC_C(SpellKnown), AC_C(SpellUnknown), AC_C(TargetAttackingOther), AC_C(NotInBattleground), AC_C(DebuffWorthIt), AC_C(TargetWorthIt),
-            AC_C(SpecIs), AC_C(SpecIsNot), AC_C(Opening),
+            AC_C(SpecIs), AC_C(SpecIsNot), AC_C(HasRangedWeapon), AC_C(Opening),
         };
 #undef AC_C
         static_assert(std::size(kConds) == uint32(Cond::Opening) + 1, "kConds must list every Cond of Engine.h, in the same order");
@@ -61,7 +61,7 @@ namespace AutoCast
         constexpr IdxName kFlags[] =
         {
             AC_F(DRUID_AUTOSHIFT), AC_F(DRUID_PREFER_BEAR), AC_F(DRUID_BEARWEAVE), AC_F(DRUID_PREDATORY_HEAL), AC_F(HEAL_AOE_PULSE), AC_F(HEAL_SINGLE),
-            AC_F(DRUID_SNARESHIFT), AC_F(AUTOLOOT), AC_F(AUTOLOOT_GREY), AC_F(AUTOLOOT_TRADE), AC_F(AUTOLOOT_ALL), AC_F(PET),
+            AC_F(DRUID_SNARESHIFT), AC_F(AUTOLOOT), AC_F(AUTOLOOT_GREY), AC_F(AUTOLOOT_TRADE), AC_F(AUTOLOOT_ALL), AC_F(PET), AC_F(HUNTER_ASPECTS),
         };
 #undef AC_F
         static_assert(std::size(kFlags) == CF_COUNT, "kFlags must list every CfgFlag of Engine.h");
@@ -73,6 +73,7 @@ namespace AutoCast
             AC_N(HEAL_EMERGENCY_PCT), AC_N(HEAL_BIG_PCT), AC_N(HEAL_TOPUP_PCT), AC_N(RAGE_DUMP), AC_N(RAGE_DUMP_BEAR), AC_N(RAGE_STARVED),
             AC_N(BARKSKIN_PCT), AC_N(SHAMAN_RAGE_HP_PCT), AC_N(SHAMAN_RAGE_MANA_PCT), AC_N(DK_DEF_PCT), AC_N(SHIFT_MIN_MANA_PCT), AC_N(WEAVE_WAIT_MS),
             AC_N(DEBUFF_SKIP_CASTERS), AC_N(DEBUFF_MIN_HP_PCT), AC_N(DEBUFF_TRIVIAL_LEVELS), AC_N(DEBUFF_ENEMIES), AC_N(PRIEST_SHIELD_PCT),
+            AC_N(VIPER_BELOW_PCT), AC_N(VIPER_UNTIL_PCT),
         };
 #undef AC_N
         static_assert(std::size(kNums) == CN_COUNT, "kNums must list every CfgNum of Engine.h");

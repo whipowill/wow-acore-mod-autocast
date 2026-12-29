@@ -17,21 +17,32 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Wing Clip (2974) | selected target | the target is within melee reach<br>your talents are not mostly in tree 3<br>your Wing Clip (2974) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Wing Clip first in melee, kept on the target so you can get away (not for Survival) |
-| 2 | Auto Shot (75) | selected target | Auto Shot is not repeating<br>the target is NOT within melee reach | keep Auto Shot running (out of melee reach) |
-| 3 | Hunter's Mark (53338) | selected target | the target is worth a debuff: not nearly dead, not trivial, see `AutoCast.Debuff.*`<br>Hunter's Mark (53338) (from anyone) on the target missing or under 1.5s | keep Hunter's Mark on the target (not on a nearly dead or trivial one) |
-| 4 | Mongoose Bite (53339) | selected target | the target is within melee reach | Mongoose Bite (the core only allows it right after a dodge) |
-| 5 | Raptor Strike (48996) | selected target | the target is within melee reach<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Raptor Strike (next swing) |
-| 6 | Kill Shot (61006) | selected target | always (if the spell is ready and castable) | Kill Shot (core limits it to <20% hp) |
-| 7 | Explosive Shot (60053) | selected target | your Explosive Shot (60053) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Explosive Shot when its DoT is down (Survival) |
-| 8 | Serpent Sting (49001) | selected target | your Serpent Sting (49001) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Serpent Sting |
-| 9 | Black Arrow (63672) | selected target | always (if the spell is ready and castable) | Black Arrow (Survival) |
-| 10 | Chimera Shot (53209) | selected target | always (if the spell is ready and castable) | Chimera Shot (Marksmanship) |
-| 11 | Silencing Shot (34490) | selected target | always (if the spell is ready and castable) | Silencing Shot (Marksmanship: the sim uses it on cooldown) |
-| 12 | Aimed Shot (49050) | selected target | always (if the spell is ready and castable) | Aimed Shot |
-| 13 | Multi-Shot (49048) | selected target | always (if the spell is ready and castable) | Multi-Shot |
-| 14 | Arcane Shot (49045) | selected target | always (if the spell is ready and castable) | Arcane Shot |
-| 15 | Steady Shot (49052) | selected target | always (if the spell is ready and castable) | Steady Shot |
+| 1 | Aspect of the Viper (34074) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>power below `AutoCast.Hunter.ViperBelowPct` (default 20)%<br>you do NOT have Aspect of the Viper (34074) | low on mana: Viper (it halves your damage, so not for longer than needed) |
+| 2 | Aspect of the Monkey (13163) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you have Aspect of the Viper (34074)<br>power at least `AutoCast.Hunter.ViperUntilPct` (default 60)%<br>your talents are mostly in tree 3<br>the target is within melee reach<br>you have NOT learned Aspect of the Dragonhawk (61847) | Survival in melee: Monkey, its dodges allow Mongoose Bite, once Viper has done its work |
+| 3 | Aspect of the Dragonhawk (61847) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you have Aspect of the Viper (34074)<br>power at least `AutoCast.Hunter.ViperUntilPct` (default 60)% | Dragonhawk, once Viper has done its work |
+| 4 | Aspect of the Hawk (27044) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you have Aspect of the Viper (34074)<br>power at least `AutoCast.Hunter.ViperUntilPct` (default 60)%<br>you have NOT learned Aspect of the Dragonhawk (61847) | Hawk, once Viper has done its work |
+| 5 | Aspect of the Monkey (13163) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you do NOT have Aspect of the Viper (34074)<br>you do NOT have Aspect of the Monkey (13163)<br>you do NOT have Aspect of the Hawk (27044)<br>you do NOT have Aspect of the Dragonhawk (61847)<br>you do NOT have 49071 (49071)<br>you do NOT have 13161 (13161)<br>your talents are mostly in tree 3<br>the target is within melee reach<br>you have NOT learned Aspect of the Dragonhawk (61847) | Survival in melee: Monkey, its dodges allow Mongoose Bite when no aspect is on (one you chose yourself stays) |
+| 6 | Aspect of the Dragonhawk (61847) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you do NOT have Aspect of the Viper (34074)<br>you do NOT have Aspect of the Monkey (13163)<br>you do NOT have Aspect of the Hawk (27044)<br>you do NOT have Aspect of the Dragonhawk (61847)<br>you do NOT have 49071 (49071)<br>you do NOT have 13161 (13161) | Dragonhawk when no aspect is on (one you chose yourself stays) |
+| 7 | Aspect of the Hawk (27044) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you do NOT have Aspect of the Viper (34074)<br>you do NOT have Aspect of the Monkey (13163)<br>you do NOT have Aspect of the Hawk (27044)<br>you do NOT have Aspect of the Dragonhawk (61847)<br>you do NOT have 49071 (49071)<br>you do NOT have 13161 (13161)<br>you have NOT learned Aspect of the Dragonhawk (61847) | Hawk when no aspect is on (one you chose yourself stays) |
+| 8 | Aspect of the Monkey (13163) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>you do NOT have Aspect of the Viper (34074)<br>you do NOT have Aspect of the Monkey (13163)<br>you do NOT have Aspect of the Hawk (27044)<br>you do NOT have Aspect of the Dragonhawk (61847)<br>you do NOT have 49071 (49071)<br>you do NOT have 13161 (13161)<br>you have NOT learned Aspect of the Hawk (27044) | Monkey while you have not learned Hawk yet (it is the only one before level 10) |
+| 9 | Aspect of the Hawk (27044) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>the target is NOT within melee reach<br>you have Aspect of the Monkey (13163)<br>you have NOT learned Aspect of the Viper (34074) | a new hunter who has just learned Hawk: away from Monkey (once you know Viper, at level 20, a Monkey you chose stays) |
+| 10 | Aspect of the Monkey (13163) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>your talents are mostly in tree 3<br>the target is within melee reach<br>you have NOT learned Aspect of the Dragonhawk (61847)<br>you have Aspect of the Hawk (27044) | Survival: from Hawk to Monkey when the fight gets into melee |
+| 11 | Aspect of the Hawk (27044) | yourself | config `AutoCast.Hunter.Aspects` is ON<br>you have a ranged weapon equipped<br>your talents are mostly in tree 3<br>the target is NOT within melee reach<br>you have NOT learned Aspect of the Dragonhawk (61847)<br>you have Aspect of the Monkey (13163) | Survival: back to Hawk at range |
+| 12 | Wing Clip (2974) | selected target | the target is within melee reach<br>your talents are not mostly in tree 3<br>your Wing Clip (2974) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Wing Clip first in melee, kept on the target so you can get away (not for Survival) |
+| 13 | Auto Shot (75) | selected target | Auto Shot is not repeating<br>the target is NOT within melee reach | keep Auto Shot running (out of melee reach) |
+| 14 | Hunter's Mark (53338) | selected target | the target is worth a debuff: not nearly dead, not trivial, see `AutoCast.Debuff.*`<br>Hunter's Mark (53338) (from anyone) on the target missing or under 1.5s | keep Hunter's Mark on the target (not on a nearly dead or trivial one) |
+| 15 | Mongoose Bite (53339) | selected target | the target is within melee reach | Mongoose Bite (the core only allows it right after a dodge) |
+| 16 | Raptor Strike (48996) | selected target | the target is within melee reach<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Raptor Strike (next swing) |
+| 17 | Kill Shot (61006) | selected target | always (if the spell is ready and castable) | Kill Shot (core limits it to <20% hp) |
+| 18 | Explosive Shot (60053) | selected target | your Explosive Shot (60053) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Explosive Shot when its DoT is down (Survival) |
+| 19 | Serpent Sting (49001) | selected target | your Serpent Sting (49001) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Serpent Sting |
+| 20 | Black Arrow (63672) | selected target | always (if the spell is ready and castable) | Black Arrow (Survival) |
+| 21 | Chimera Shot (53209) | selected target | always (if the spell is ready and castable) | Chimera Shot (Marksmanship) |
+| 22 | Silencing Shot (34490) | selected target | always (if the spell is ready and castable) | Silencing Shot (Marksmanship: the sim uses it on cooldown) |
+| 23 | Aimed Shot (49050) | selected target | always (if the spell is ready and castable) | Aimed Shot |
+| 24 | Multi-Shot (49048) | selected target | always (if the spell is ready and castable) | Multi-Shot |
+| 25 | Arcane Shot (49045) | selected target | always (if the spell is ready and castable) | Arcane Shot |
+| 26 | Steady Shot (49052) | selected target | always (if the spell is ready and castable) | Steady Shot |
 
 ## Never cast, category 1: big cooldowns (longer than a minute)
 
@@ -59,12 +70,9 @@ These are not big cooldowns. AutoCast does not cast them because they are not pa
 | Scare Beast | control: who to control, and when, is your decision (it can also break other crowd control) |
 | Distracting Shot | threat: forcing a target onto you is your decision (or threat transfer) |
 | Misdirection | threat: forcing a target onto you is your decision (or threat transfer) |
-| Aspect of the Hawk | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
-| Aspect of the Dragonhawk | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
-| Aspect of the Viper | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
-| Aspect of the Monkey | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
-| Aspect of the Wild | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
-| Trueshot Aura | buff / seal / aura: set up before the fight, not part of a rotation (mana swaps between aspects are yours) |
+| Aspect of the Wild | buff / seal / aura: set up before the fight, not part of a rotation |
+| Aspect of the Beast | buff / seal / aura: set up before the fight, not part of a rotation |
+| Trueshot Aura | buff / seal / aura: set up before the fight, not part of a rotation |
 | Aspect of the Cheetah | travel only: never cast, and cancelled as soon as you are in combat |
 | Aspect of the Pack | travel only: never cast, and cancelled as soon as you are in combat |
 | Mend Pet | pet / summon: set up before the fight |

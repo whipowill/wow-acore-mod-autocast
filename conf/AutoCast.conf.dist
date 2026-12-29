@@ -34,11 +34,24 @@ AutoCast.TickMs = 250
 
 #
 # AutoCast.Hunter.CancelTravelAspects
-#     Description: While a hunter is in combat, cancel their own Aspect of the Cheetah / Aspect of the Pack (both daze on every hit). No other aspect is put on: that stays
-#                  the player's choice. 0 = leave them on.
+#     Description: While a hunter is in combat, cancel their own Aspect of the Cheetah / Aspect of the Pack (both daze on every hit). Which one goes
+#                  on instead: AutoCast.Hunter.Aspects. 0 = leave them on.
 #     Default:     1
 #
 AutoCast.Hunter.CancelTravelAspects = 1
+
+#
+# AutoCast.Hunter.Aspects / ViperBelowPct / ViperUntilPct
+#     Description: Hunters: AutoCast looks after your aspect in a fight. Aspect of the Hawk (Dragonhawk once you know it) when none is on; Aspect of the Viper below
+#                  ViperBelowPct percent of your mana, and back at ViperUntilPct percent (Viper halves your damage). Survival hunters get Aspect of the Monkey in melee range
+#                  and Hawk at range, until they know Dragonhawk. Monkey (not Survival), Wild or Beast, if you put it on yourself, stays until you run low on mana.
+#                  New hunters get Monkey until they learn Hawk (level 10); before level 20 (Viper) Hawk replaces a Monkey at range, whoever put it on.
+#                  Only with a ranged weapon equipped. Aspects = 0: aspects are yours. ViperBelowPct = 0: never Viper.
+#     Default:     Aspects 1, ViperBelowPct 20, ViperUntilPct 60
+#
+AutoCast.Hunter.Aspects = 1
+AutoCast.Hunter.ViperBelowPct = 20
+AutoCast.Hunter.ViperUntilPct = 60
 
 #
 # AutoCast.Pet

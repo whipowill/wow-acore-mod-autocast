@@ -44,6 +44,7 @@ namespace AutoCast
             { "AutoCast.AutoLoot.Trade",        true  },   // CF_AUTOLOOT_TRADE
             { "AutoCast.AutoLoot.All",          false },   // CF_AUTOLOOT_ALL
             { "AutoCast.Pet",                   true  },   // CF_PET
+            { "AutoCast.Hunter.Aspects",        true  },   // CF_HUNTER_ASPECTS
         };
         struct NumDef { char const* key; int32 def; };
         // !! THE ORDER HERE MUST MATCH enum CfgNum IN Engine.h, ENTRY FOR ENTRY !!
@@ -71,6 +72,8 @@ namespace AutoCast
             { "AutoCast.Debuff.TrivialLevels",           5    },   // CN_DEBUFF_TRIVIAL_LEVELS
             { "AutoCast.Debuff.EnemiesAlways",           2    },   // CN_DEBUFF_ENEMIES
             { "AutoCast.Defensive.PowerWordShieldBelowPct", 65 },  // CN_PRIEST_SHIELD_PCT
+            { "AutoCast.Hunter.ViperBelowPct",           20   },   // CN_VIPER_BELOW_PCT
+            { "AutoCast.Hunter.ViperUntilPct",           60   },   // CN_VIPER_UNTIL_PCT
         };
 
         // cached like AC_OPT (one entry per switch / number, re-read after `.reload config`)
@@ -412,6 +415,7 @@ namespace AutoCast
                 case Cond::TargetWorthIt:        return TargetWorthIt(p, victim);
                 case Cond::SpecIs:               return st.tree == uint8(v);
                 case Cond::SpecIsNot:            return st.tree != uint8(v);
+                case Cond::HasRangedWeapon:      return p->GetWeaponForAttack(RANGED_ATTACK, true) != nullptr;
                 case Cond::Opening:
                     // one free cast before the enemy reacts; not again while the first one is still flying at it (8 s)
                     return AC_OPT(bool, "AutoCast.Opener.Enable", true) && victim && !p->IsInCombat() && !victim->IsInCombat() &&

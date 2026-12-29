@@ -129,6 +129,7 @@ Groups can be nested.
 | `DebuffWorthIt` | | an area weakening debuff (Demoralizing Roar / Shout, Thunder Clap) is worth its rage on this target: false for a caster (mage / priest / warlock class), a target below `AutoCast.Debuff.MinTargetHpPct`, or one `AutoCast.Debuff.TrivialLevels` or more levels below you; always true with `AutoCast.Debuff.EnemiesAlways` or more enemies near. See `AutoCast.conf.dist`. |
 | `TargetWorthIt` | | a debuff that helps against any target (Hunter's Mark) is worth its cast: false for a target below `AutoCast.Debuff.MinTargetHpPct`, or one `AutoCast.Debuff.TrivialLevels` or more below you |
 | `SpecIs` / `SpecIsNot` | value | most of the player's talents are / are not in this tree: 0, 1 or 2, in the order of the talent window (hunter: 0 Beast Mastery, 1 Marksmanship, 2 Survival). Without talents: in none. |
+| `HasRangedWeapon` | | the player has a bow, gun, crossbow or other ranged weapon equipped, and it is not broken |
 | `Opening` | | the pull: neither you nor the target is in combat yet, and AutoCast has not just cast at it. Put a cast-time spell behind it: that one cast is free. Off with `AutoCast.Opener.Enable = 0`. |
 | `SpellKnown` / `SpellUnknown` | id | the player has / has not learned any rank of this spell (separates talent-only buttons in a shared list) |
 
@@ -149,6 +150,8 @@ Groups can be nested.
 | `RAGE_STARVED` | `AutoCast.Rage.StarvedBelow` | rage generators (Bloodrage) when rage is below this |
 | `BARKSKIN_PCT` | `AutoCast.Defensive.BarkskinBelowPct` | druid: Barkskin below this % of your health |
 | `PRIEST_SHIELD_PCT` | `AutoCast.Defensive.PowerWordShieldBelowPct` | priest: Power Word: Shield on yourself below this % of your health |
+| `VIPER_BELOW_PCT` | `AutoCast.Hunter.ViperBelowPct` | hunter: Aspect of the Viper below this % of your mana (0 = never) |
+| `VIPER_UNTIL_PCT` | `AutoCast.Hunter.ViperUntilPct` | hunter: back from Viper to the normal aspect at this % |
 | `SHAMAN_RAGE_HP_PCT` | `AutoCast.Defensive.ShamanisticRageHpBelowPct` | shaman: Shamanistic Rage below this % of your health |
 | `SHAMAN_RAGE_MANA_PCT` | `AutoCast.Defensive.ShamanisticRageManaBelowPct` | ... or below this % of your mana |
 | `DK_DEF_PCT` | `AutoCast.Defensive.DeathKnightBelowPct` | death knight: Rune Tap / Vampiric Blood below this % of your health |
@@ -164,6 +167,7 @@ Groups can be nested.
 | `DRUID_BEARWEAVE` | `AutoCast.Druid.Bearweave` | cat <-> bear weaving by energy/rage thresholds |
 | `DRUID_PREDATORY_HEAL` | `AutoCast.Druid.PredatoryHeal` | leave form to self-heal on a Predatory Swiftness proc |
 | `HEAL_AOE_PULSE` | `AutoCast.Heal.AoePulse` | healers pulse their AoE heal on a selected friendly target |
+| `HUNTER_ASPECTS` | `AutoCast.Hunter.Aspects` | AutoCast looks after a hunter's aspect in a fight |
 | `HEAL_SINGLE` | `AutoCast.Heal.SingleTarget` | healers heal the selected friendly target, sized to what it needs |
 | `DRUID_SNARESHIFT` | `AutoCast.Druid.SnareShift` | when snared / rooted, leave the current form and enter the SAME form again (breaks the snare) |
 

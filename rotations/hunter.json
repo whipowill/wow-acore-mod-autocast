@@ -4,6 +4,10 @@
   "spells": {
     "49050": "Aimed Shot",
     "49045": "Arcane Shot",
+    "61847": "Aspect of the Dragonhawk",
+    "27044": "Aspect of the Hawk",
+    "13163": "Aspect of the Monkey",
+    "34074": "Aspect of the Viper",
     "75": "Auto Shot",
     "63672": "Black Arrow",
     "53209": "Chimera Shot",
@@ -24,6 +28,23 @@
       "name": "Hunter / any spec (melee reach and ranged)",
       "meleeAutoAttack": false,
       "rotation": [
+        {"when": [{"if": "ConfigOn", "flag": "HUNTER_ASPECTS"}, "HasRangedWeapon"], "note": "aspects: no mana and no global cooldown, one second between two", "rows": [
+          {"spell": 34074, "name": "Aspect of the Viper", "aim": "self", "when": [{"if": "PowerPctBelow", "config": "VIPER_BELOW_PCT"}, {"if": "SelfAuraMissing", "id": 34074, "name": "Aspect of the Viper"}], "note": "low on mana: Viper (it halves your damage, so not for longer than needed)"},
+          {"when": [{"if": "SelfAuraPresent", "id": 34074, "name": "Aspect of the Viper"}, {"if": "PowerPctAtLeast", "config": "VIPER_UNTIL_PCT"}], "rows": [
+            {"spell": 13163, "name": "Aspect of the Monkey", "aim": "self", "when": [{"if": "SpecIs", "value": 2}, {"if": "InMeleeRange"}, {"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}], "note": "Survival in melee: Monkey, its dodges allow Mongoose Bite, once Viper has done its work"},
+            {"spell": 61847, "name": "Aspect of the Dragonhawk", "aim": "self", "when": [], "note": "Dragonhawk, once Viper has done its work"},
+            {"spell": 27044, "name": "Aspect of the Hawk", "aim": "self", "when": [{"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}], "note": "Hawk, once Viper has done its work"}
+          ]},
+          {"when": [{"if": "SelfAuraMissing", "id": 34074, "name": "Aspect of the Viper"}, {"if": "SelfAuraMissing", "id": 13163, "name": "Aspect of the Monkey"}, {"if": "SelfAuraMissing", "id": 27044, "name": "Aspect of the Hawk"}, {"if": "SelfAuraMissing", "id": 61847, "name": "Aspect of the Dragonhawk"}, {"if": "SelfAuraMissing", "id": 49071, "name": "Aspect of the Wild"}, {"if": "SelfAuraMissing", "id": 13161, "name": "Aspect of the Beast"}], "rows": [
+            {"spell": 13163, "name": "Aspect of the Monkey", "aim": "self", "when": [{"if": "SpecIs", "value": 2}, {"if": "InMeleeRange"}, {"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}], "note": "Survival in melee: Monkey, its dodges allow Mongoose Bite when no aspect is on (one you chose yourself stays)"},
+            {"spell": 61847, "name": "Aspect of the Dragonhawk", "aim": "self", "when": [], "note": "Dragonhawk when no aspect is on (one you chose yourself stays)"},
+            {"spell": 27044, "name": "Aspect of the Hawk", "aim": "self", "when": [{"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}], "note": "Hawk when no aspect is on (one you chose yourself stays)"},
+            {"spell": 13163, "name": "Aspect of the Monkey", "aim": "self", "when": [{"if": "SpellUnknown", "id": 27044, "name": "Aspect of the Hawk"}], "note": "Monkey while you have not learned Hawk yet (it is the only one before level 10)"}
+          ]},
+          {"spell": 27044, "name": "Aspect of the Hawk", "aim": "self", "when": [{"if": "OutOfMeleeRange"}, {"if": "SelfAuraPresent", "id": 13163, "name": "Aspect of the Monkey"}, {"if": "SpellUnknown", "id": 34074, "name": "Aspect of the Viper"}], "note": "a new hunter who has just learned Hawk: away from Monkey (once you know Viper, at level 20, a Monkey you chose stays)"},
+          {"spell": 13163, "name": "Aspect of the Monkey", "aim": "self", "when": [{"if": "SpecIs", "value": 2}, {"if": "InMeleeRange"}, {"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}, {"if": "SelfAuraPresent", "id": 27044, "name": "Aspect of the Hawk"}], "note": "Survival: from Hawk to Monkey when the fight gets into melee"},
+          {"spell": 27044, "name": "Aspect of the Hawk", "aim": "self", "when": [{"if": "SpecIs", "value": 2}, {"if": "OutOfMeleeRange"}, {"if": "SpellUnknown", "id": 61847, "name": "Aspect of the Dragonhawk"}, {"if": "SelfAuraPresent", "id": 13163, "name": "Aspect of the Monkey"}], "note": "Survival: back to Hawk at range"}
+        ]},
         {"spell": 2974, "name": "Wing Clip", "aim": "target", "when": [{"if": "InMeleeRange"}, {"if": "SpecIsNot", "value": 2}, {"if": "TargetAuraMissingMine", "id": 2974, "name": "Wing Clip"}], "note": "Wing Clip first in melee, kept on the target so you can get away (not for Survival)"},
         {"spell": 75, "name": "Auto Shot", "aim": "target", "when": [{"if": "AutoShotIdle"}, {"if": "OutOfMeleeRange"}], "note": "keep Auto Shot running (out of melee reach)"},
         {"spell": 53338, "name": "Hunter's Mark", "aim": "target", "when": ["TargetWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 53338, "name": "Hunter's Mark", "value": 1500}], "note": "keep Hunter's Mark on the target (not on a nearly dead or trivial one)"},

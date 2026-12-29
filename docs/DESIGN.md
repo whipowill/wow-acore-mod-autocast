@@ -58,7 +58,7 @@ All 10 classes. Tree order is the talent UI order. Healing specs have only an op
 | Warrior Arms / Fury / Prot | `ui/warrior/apls/{arms,fury}.apl.json`, `ui/protection_warrior/apls/default.apl.json` | stance dancing (Rend/Overpower sequences), Cleave/AoE, cooldowns/potions/trinkets, prepull, HS swing-timer gating (Arms) |
 | Druid Feral (Cat + Bear, one profile) | `sim/druid/feral/rotation.go` (hard-coded), `ui/feral_tank_druid/apls/default.apl.json` | Omen/clearcast, Berserk, FF timing, energy pooling, Rip/Roar clip math (thresholds instead), Bear "wait for Mangle" holds |
 | Druid Balance | `ui/balance_druid/apls/p4_starfire_glyph.apl.json` | Moonfire eclipse-fishing branch (needs Eclipse ICD state), Force of Nature, items |
-| Hunter BM / MM / SV | `ui/hunter/apls/{bm,mm,sv}.apl.json` | aspect swaps (player's job), Explosive Trap weaving (needs placement), cooldowns, Explosive Shot R3 downrank |
+| Hunter BM / MM / SV | `ui/hunter/apls/{bm,mm,sv}.apl.json` | Explosive Trap weaving (needs placement), cooldowns, Explosive Shot R3 downrank |
 | Mage Arcane / Fire / Frost | `ui/mage/apls/{arcane,fire,frost}.apl.json` | Improved Scorch refresh (would spam Scorch without the talent), Fire Blast/Scorch end-of-fight, cooldowns |
 | Death Knight Blood / Frost / Unholy | `ui/deathknight/apls/{blood_dps,frost_uh_pesti,unholy_dw_ss}.apl.json` | presences, Blood Tap, Dancing Rune Weapon, Gargoyle/Army/ERW, Unholy Frenzy, AoE (DnD, Blood Boil); several sim conditions were unreadable; **Blood tank list was not read**, a tanking Blood DK gets the DPS list |
 | Rogue Assassination / Combat | `ui/rogue/apls/{mutilate,combat}.apl.json` | Vanish/Cold Blood/Blade Flurry/Killing Spree/Adrenaline/Tricks (cooldown policy), openers; Subtlety has no sim list |
