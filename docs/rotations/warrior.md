@@ -20,8 +20,8 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Shield Bash (72) | selected target | the target is casting a spell right now | Shield Bash (12 s cooldown): interrupts a target that is casting (needs a shield: skipped without one) |
-| 2 | Spell Reflection (23920) | yourself | the target is casting a spell right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready (needs a shield) |
+| 1 | Shield Bash (72) | selected target | the target is casting a spell with a cast timer right now | Shield Bash (12 s cooldown): interrupts a target that is casting (needs a shield: skipped without one) |
+| 2 | Spell Reflection (23920) | yourself | the target is casting a spell with a cast timer right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready (needs a shield) |
 | 3 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
 | 4 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
 | 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |
@@ -46,7 +46,7 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Pummel (6552) | selected target | the target is casting a spell right now | Pummel (10 s cooldown): interrupts a target that is casting |
+| 1 | Pummel (6552) | selected target | the target is casting a spell with a cast timer right now | Pummel (10 s cooldown): interrupts a target that is casting |
 | 2 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
 | 3 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty |
 | 4 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready |
@@ -68,8 +68,8 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Shield Bash (72) | selected target | the target is casting a spell right now | Shield Bash (12 s cooldown): interrupts a target that is casting |
-| 2 | Spell Reflection (23920) | yourself | the target is casting a spell right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready |
+| 1 | Shield Bash (72) | selected target | the target is casting a spell with a cast timer right now | Shield Bash (12 s cooldown): interrupts a target that is casting |
+| 2 | Spell Reflection (23920) | yourself | the target is casting a spell with a cast timer right now | Spell Reflection (10 s cooldown) while the target is casting and the interrupt is not ready |
 | 3 | Victory Rush (34428) | selected target | always (if the spell is ready and castable) | Victory Rush (reactive: only right after you killed something) |
 | 4 | Bloodrage (2687) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Bloodrage when rage is almost empty (threat needs rage) |
 | 5 | Berserker Rage (18499) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Berserker Rage (30 s cooldown) when rage is almost empty and Bloodrage is not ready (skipped where the stance does not allow it) |

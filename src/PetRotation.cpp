@@ -45,7 +45,7 @@ namespace AutoCast
         X(TargetAttackingOwner)          /* the pet's target is attacking you */ \
         X(TargetAttackingOwnerOrPet)     /* ... you or the pet */ \
         X(TargetIsCreature)              /* not a player */ \
-        X(TargetCasting)                 /* the target is casting something */ \
+        X(TargetCasting)                 /* a cast or channel with a timer */ \
         X(TargetCastingInterruptible)    /* ... that an interrupt can stop */ \
         X(TargetFleeing)                 /* the target is running away */ \
         X(TargetNotHeld)                 /* not already stunned or rooted */ \
@@ -260,7 +260,7 @@ namespace AutoCast
                 case PC::TargetAttackingOwner:       return t && t->GetVictim() == s.owner;
                 case PC::TargetAttackingOwnerOrPet:  return t && (t->GetVictim() == s.owner || t->GetVictim() == s.pet);
                 case PC::TargetIsCreature:           return t && t->IsCreature();
-                case PC::TargetCasting:              return t && t->IsNonMeleeSpellCast(false);
+                case PC::TargetCasting:              return t && t->IsNonMeleeSpellCast(false, false, true);   // not Auto Shot, not a wand
                 case PC::TargetCastingInterruptible: return t && Interruptible(t);
                 case PC::TargetFleeing:              return t && Fleeing(t, s.owner, s.pet);
                 case PC::TargetNotHeld:              return t && !t->HasUnitState(UNIT_STATE_ROOT | UNIT_STATE_STUNNED);

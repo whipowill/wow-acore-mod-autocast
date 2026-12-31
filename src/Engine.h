@@ -113,7 +113,7 @@ namespace AutoCast
         EnergyAtMost, RageAtMost,            // raw energy / displayed rage, whatever the current form
         ConfigOn, ConfigOff,                 // id = CfgFlag
         AutoShotIdle,                        // hunter: Auto Shot is not currently repeating
-        TargetCasting,                       // the target is casting a spell right now (a stun / interrupt can stop it)
+        TargetCasting,                       // the target is casting or channeling a spell with a cast timer right now (not Auto Shot, not a wand)
         InMeleeRange, OutOfMeleeRange,       // the selected target is / is not within melee reach of you
         NoMeleeSpellQueued,                  // no "next melee swing" ability (Heroic Strike, Cleave, Maul, Raptor Strike) is already waiting
         ManaPctAtLeast,                      // cfg number: mana (not the form's power) is at least this % of its maximum

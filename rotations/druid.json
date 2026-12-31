@@ -83,7 +83,7 @@
         { "when": [{"if": "InBearForm"}],
           "rows": [
             {"spell": 6795, "name": "Growl", "aim": "target", "when": [{"if": "TargetAttackingOther"}, {"if": "NotInBattleground"}], "note": "Growl (taunt, 10 s cooldown, no global cooldown) when the target is on someone else; never in a battleground or arena"},
-            {"spell": 8983, "name": "Bash", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Bash (60 s cooldown): stuns a target that is casting a spell"},
+            {"spell": 8983, "name": "Bash", "aim": "target", "when": [{"if": "TargetCasting"}], "note": "Bash (60 s cooldown, 30 s with the Brutal Impact talent): only on a target that is casting a spell with a cast timer"},
             {"spell": 48480, "name": "Maul", "aim": "target", "when": [{"if": "PowerAtLeast", "config": "RAGE_DUMP_BEAR"}, {"if": "NoMeleeSpellQueued"}], "note": "Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick"},
             {"spell": 5229, "name": "Enrage", "aim": "self", "when": [{"if": "PowerBelow", "config": "RAGE_STARVED"}], "note": "Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode)"},
             {"spell": 48560, "name": "Demoralizing Roar", "aim": "self", "when": [{"if": "InMeleeRange"}, "DebuffWorthIt", {"if": "TargetAuraRemainingBelowAnyMs", "id": 48560, "name": "Demoralizing Roar", "value": 1500}], "note": "Demoralizing Roar upkeep (also in Swipe mode)"},

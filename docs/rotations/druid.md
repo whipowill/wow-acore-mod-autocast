@@ -40,7 +40,7 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Growl (6795) | selected target | the target is attacking someone other than you<br>you are not in a battleground or arena | Growl (taunt, 10 s cooldown, no global cooldown) when the target is on someone else; never in a battleground or arena |
-| 2 | Bash (8983) | selected target | the target is casting a spell right now | Bash (60 s cooldown): stuns a target that is casting a spell |
+| 2 | Bash (8983) | selected target | the target is casting a spell with a cast timer right now | Bash (60 s cooldown, 30 s with the Brutal Impact talent): only on a target that is casting a spell with a cast timer |
 | 3 | Maul (48480) | selected target | rage at least `AutoCast.Rage.BearDumpAbove` (default 0: spent as it comes in)<br>no other next-swing ability (Heroic Strike, Maul, Raptor Strike) is already waiting | Maul first (also in Swipe mode): it is a next-swing ability with no global cooldown, and once it is queued this row is skipped and Swipe goes out on the next tick |
 | 4 | Enrage (5229) | yourself | rage below `AutoCast.Rage.StarvedBelow` (default 15) | Enrage: the bear's Bloodrage, when rage is almost empty (also in Swipe mode) |
 | 5 | Demoralizing Roar (48560) | yourself | the target is within melee reach<br>the debuff is worth its rage: target is not a caster, not nearly dead, not trivial (or several enemies are near), see `AutoCast.Debuff.*`<br>Demoralizing Roar (48560) (from anyone) on the target missing or under 1.5s | Demoralizing Roar upkeep (also in Swipe mode) |

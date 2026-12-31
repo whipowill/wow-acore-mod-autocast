@@ -18,7 +18,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Power Word: Shield (48066) | yourself | your health below `AutoCast.Defensive.PowerWordShieldBelowPct` (default 65)%<br>you do NOT have Power Word: Shield (48066)<br>you do NOT have Weakened Soul (6788) | Power Word: Shield on yourself when your health is low (not while shielded or Weakened Soul) |
-| 2 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
+| 2 | Silence (15487) | selected target | the target is casting a spell with a cast timer right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
 | 3 | Holy Fire (48135) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Holy Fire, the hardest hit for its cast time |
 | 4 | Smite (48123) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Smite, until Holy Fire is learned or while it is on cooldown |
 | 5 | Shadow Word: Pain (48125) | selected target | your Shadow Word: Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
@@ -48,7 +48,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
 | 1 | Power Word: Shield (48066) | yourself | your health below `AutoCast.Defensive.PowerWordShieldBelowPct` (default 65)%<br>you do NOT have Power Word: Shield (48066)<br>you do NOT have Weakened Soul (6788) | Power Word: Shield on yourself when your health is low (not while shielded or Weakened Soul) |
-| 2 | Silence (15487) | selected target | the target is casting a spell right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
+| 2 | Silence (15487) | selected target | the target is casting a spell with a cast timer right now | Silence (45 s cooldown, Shadow talent: skipped without it): stops a target that is casting |
 | 3 | Mind Blast (48127) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Mind Blast |
 | 4 | Shadow Word: Pain (48125) | selected target | your Shadow Word: Pain (48125) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Shadow Word: Pain |
 | 5 | Vampiric Touch (48160) | selected target | your Vampiric Touch (48160) is NOT on the target, or about to run out (`AutoCast.RefreshMs` + its cast time) | Vampiric Touch (refreshed before it drops, allowing for its cast time) |

@@ -19,7 +19,7 @@ While you are in the fight it keeps your auto-attack switched on and aimed at th
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Hammer of Justice (10308) | selected target | the target is casting a spell right now | Hammer of Justice (60 s cooldown): stuns a target that is casting a spell |
+| 1 | Hammer of Justice (10308) | selected target | the target is casting a spell with a cast timer right now | Hammer of Justice (60 s cooldown): stuns a target that is casting a spell |
 | 2 | Exorcism (48801) | selected target | the pull: nobody is in combat yet<br>the target is NOT within melee reach | OPENER (before the enemy reacts): Exorcism from range; skipped while you are running in |
 | 3 | Holy Shield (48952) | yourself | always (if the spell is ready and castable) | Holy Shield (Protection) |
 | 4 | Shield of Righteousness (61411) | selected target | always (if the spell is ready and castable) | Shield of Righteousness (needs a shield) |

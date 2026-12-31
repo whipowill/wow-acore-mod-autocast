@@ -17,7 +17,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Counterspell (2139) | selected target | the target is casting a spell right now | Counterspell (24 s cooldown): interrupts a target that is casting |
+| 1 | Counterspell (2139) | selected target | the target is casting a spell with a cast timer right now | Counterspell (24 s cooldown): interrupts a target that is casting |
 | 2 | Arcane Blast (42897) | selected target | Arcane Blast (36032) on you below 4 stacks | build Arcane Blast stacks |
 | 3 | Arcane Missiles (42846) | selected target | you have Missile Barrage (44401) | Missiles on Missile Barrage |
 | 4 | Arcane Blast (42897) | selected target | power at least 26% | Arcane Blast while mana lasts |
@@ -29,7 +29,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Counterspell (2139) | selected target | the target is casting a spell right now | Counterspell (24 s cooldown): interrupts a target that is casting |
+| 1 | Counterspell (2139) | selected target | the target is casting a spell with a cast timer right now | Counterspell (24 s cooldown): interrupts a target that is casting |
 | 2 | Pyroblast (42891) | selected target | you have Hot Streak (48108) | Pyroblast on Hot Streak |
 | 3 | Pyroblast (42891) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Pyroblast by hand (talent), the only time its long cast costs nothing |
 | 4 | Fireball (42833) | selected target | the pull: nobody is in combat yet | OPENER (before the enemy reacts): Fireball without the talent |
@@ -45,7 +45,7 @@ Rules that apply to every row below (see `README.md` in this folder and `docs/DE
 
 | # | Spell | Target | Only when | Why / note |
 |---|---|---|---|---|
-| 1 | Counterspell (2139) | selected target | the target is casting a spell right now | Counterspell (24 s cooldown): interrupts a target that is casting |
+| 1 | Counterspell (2139) | selected target | the target is casting a spell with a cast timer right now | Counterspell (24 s cooldown): interrupts a target that is casting |
 | 2 | Deep Freeze (44572) | selected target | you have Fingers of Frost (44544) | Deep Freeze on Fingers of Frost |
 | 3 | Frostfire Bolt (47610) | selected target | you have Fireball! (57761) | Frostfire Bolt on Brain Freeze |
 | 4 | Frostbolt (42842) | selected target | always (if the spell is ready and castable) | Frostbolt |

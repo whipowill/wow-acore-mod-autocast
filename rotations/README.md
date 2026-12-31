@@ -120,7 +120,7 @@ Groups can be nested.
 | `EnergyAtMost` / `RageAtMost` | value | raw energy / displayed rage, whatever form the player is in |
 | `ConfigOn` / `ConfigOff` | flag | that on/off switch of `AutoCast.conf` is on / off |
 | `AutoShotIdle` | | hunter: Auto Shot is not currently repeating |
-| `TargetCasting` | | the target is casting a spell right now (use it for interrupts and stuns) |
+| `TargetCasting` | | the target is casting or channeling a spell with a cast timer right now; Auto Shot, wands and instant spells do not count (use it for interrupts and stuns) |
 | `InMeleeRange` / `OutOfMeleeRange` | | the selected target is / is not within melee reach |
 | `NoMeleeSpellQueued` | | no "next melee swing" ability (Heroic Strike, Cleave, Maul, Raptor Strike) is already waiting. Put it on those abilities so they are not queued twice. |
 | `ManaPctAtLeast` | value | mana (not the form's power) is at least this % of its maximum |

@@ -97,7 +97,7 @@ def cond_text(c):
         "InCatForm": "in Cat Form", "InBearForm": "in Bear Form", "NoForm": "in no form",
         "FormHeldAtLeastMs": f"current form held at least {v}", "EnergyAtMost": f"energy at most {v}", "RageAtMost": f"rage at most {v}",
         "AutoShotIdle": "Auto Shot is not repeating",
-        "TargetCasting": "the target is casting a spell right now", "InMeleeRange": "the target is within melee reach", "OutOfMeleeRange": "the target is NOT within melee reach",
+        "TargetCasting": "the target is casting a spell with a cast timer right now", "InMeleeRange": "the target is within melee reach", "OutOfMeleeRange": "the target is NOT within melee reach",
         "ManaPctAtLeast": f"mana at least {v}%",
         "SpellKnown": f"you have learned {aura}", "SpellUnknown": f"you have NOT learned {aura}",
         "SpecIs": f"your talents are mostly in tree {int(c['v'] or 0) + 1}", "SpecIsNot": f"your talents are not mostly in tree {int(c['v'] or 0) + 1}",

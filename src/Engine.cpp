@@ -401,7 +401,7 @@ namespace AutoCast
                 }
                 case Cond::ConfigOn:             return FlagFor(st, int32(c.id));
                 case Cond::ConfigOff:            return !FlagFor(st, int32(c.id));
-                case Cond::TargetCasting:        return victim && victim->IsNonMeleeSpellCast(false);
+                case Cond::TargetCasting:        return victim && victim->IsNonMeleeSpellCast(false, false, true);   // a cast or channel with a timer: not Auto Shot, not a wand
                 case Cond::InMeleeRange:         return victim && p->IsWithinMeleeRange(victim);
                 case Cond::OutOfMeleeRange:      return victim && !p->IsWithinMeleeRange(victim);
                 case Cond::NoMeleeSpellQueued:   return p->GetCurrentSpell(CURRENT_MELEE_SPELL) == nullptr;
